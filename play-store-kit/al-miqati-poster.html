@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>ملصق تعريفي — تطبيق المِيقَاتي · المَنجَانة لمساجد الجزائر</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Cairo", system-ui, sans-serif;
+      background: #04130f;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .poster {
+      width: 210mm;
+      min-height: 297mm;
+      background: radial-gradient(ellipse 85% 50% at 50% 0%, #0d3d2e 0%, #04130f 70%);
+      border: 3px solid #f4c95d;
+      border-radius: 20px;
+      padding: 18mm 16mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+    }
+    .top-tag {
+      padding: 6px 22px;
+      border-radius: 999px;
+      background: rgba(244, 201, 93, 0.16);
+      border: 1px solid rgba(244, 201, 93, 0.5);
+      color: #f4c95d;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .icon-hero {
+      width: 150px;
+      height: 150px;
+      border-radius: 34px;
+      border: 3px solid #f4c95d;
+      box-shadow: 0 20px 50px rgba(244, 201, 93, 0.35);
+      margin: 14px 0 10px;
+    }
+    h1 {
+      font-family: "Amiri", serif;
+      font-size: 3.1rem;
+      color: #f4c95d;
+      line-height: 1.15;
+    }
+    .subtitle {
+      font-size: 1.25rem;
+      color: #d6ebe2;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .screen-shot {
+      width: 100%;
+      border-radius: 16px;
+      border: 2px solid rgba(244, 201, 93, 0.5);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      margin: 16px 0;
+    }
+    .features {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      text-align: right;
+    }
+    .feat {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(244, 201, 93, 0.25);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+    .feat strong { color: #f4c95d; font-size: 1.02rem; display: block; margin-bottom: 3px; }
+    .feat span { color: #cde3da; font-size: 0.88rem; font-weight: 600; }
+    .footer-note {
+      width: 100%;
+      padding-top: 14px;
+      border-top: 1px solid rgba(244, 201, 93, 0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+      color: #bfe0d4;
+      font-weight: 700;
+    }
+    .print-btn {
+      position: fixed; top: 18px; left: 18px;
+      padding: 10px 22px; border-radius: 999px; border: none;
+      background: #f4c95d; color: #051812; font-family: inherit; font-weight: 900; cursor: pointer;
+    }
+    @media print {
+      body { padding: 0; background: #04130f; }
+      .print-btn { display: none; }
+      .poster { border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <button class="print-btn" onclick="window.print()">🖨️ طباعة / حفظ كـ PDF (A4)</button>
+  <div class="poster">
+    <div class="top-tag">الجمهورية الجزائرية الديمقراطية الشعبية · 58 ولاية</div>
+    <img src="./graphics/app-icon-512x512.png" alt="أيقونة الميقاتي المنجانة" class="icon-hero" />
+    <div>
+      <h1>المِيقَاتي · المَنجَانة</h1>
+      <p class="subtitle">أفضل شاشة تلفاز ذكية لعرض مواقيت الصلاة في المساجد الجزائرية</p>
+    </div>
+
+    <img src="./screenshots/01-al-miqati-tv-main-4k.png" alt="لقطة شاشة الميقاتي" class="screen-shot" />
+
+    <div class="features">
+      <div class="feat">
+        <strong>🕌 متوافق 100% مع وزارة الشؤون الدينية</strong>
+        <span>جميع الولايات الـ 58 (18° / 17°) مع دعم استيراد الرزنامة السنوية الرسمية CSV.</span>
+      </div>
+      <div class="feat">
+        <strong>👁️ وضوح استثنائي من آخر صف (40 متراً)</strong>
+        <span>5 محاريب مضيئة وأسطرلاب زمني و26 قالباً إسلامياً (منها 6 قوالب بيضاء كاملة).</span>
+      </div>
+      <div class="feat">
+        <strong>🌑 إطفاء تام أثناء الصلاة + أذكار بعد الصلاة</strong>
+        <span>سواد كامل OLED بمدة مستقلة لكل صلاة، ثم أذكار ما بعد الفريضة تلقائياً.</span>
+      </div>
+      <div class="feat">
+        <strong>📱 تحكم عن بُعد من هاتف الإمام (QR Wi-Fi)</strong>
+        <span>بثّ التنبيهات العاجلة، برنامج الدروس، حساب CCP، الجنازة، والعيد بضغطة واحدة.</span>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <span>يعمل دون إنترنت · مجاني بدون إعلانات</span>
+      <span>متاح لـ Android TV · Smart TV · Windows Kiosk</span>
+    </div>
+  </div>
+</body>
+</html>

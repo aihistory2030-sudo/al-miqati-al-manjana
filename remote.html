@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>المِيقَاتي · المَنجَانة — ريموت الإمام بالهاتف</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Cairo", system-ui, sans-serif;
+      background: #04130f;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .hdr {
+      background: linear-gradient(135deg, #0b2d22, #071e17);
+      border: 1px solid rgba(244, 201, 93, 0.35);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+    .hdr h1 { font-size: 1.35rem; color: #f4c95d; }
+    .hdr p { font-size: 0.9rem; color: #b7d3c8; margin-top: 4px; }
+    .status-dot {
+      display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+      background: #10b981; margin-left: 6px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .btn {
+      padding: 15px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(244, 201, 93, 0.28);
+      background: rgba(12, 42, 33, 0.85);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.2s ease;
+    }
+    .btn:active { transform: scale(0.96); background: rgba(244, 201, 93, 0.22); }
+    .btn.primary { background: #f4c95d; color: #051912; border-color: #f4c95d; }
+    .btn.danger { background: rgba(153, 27, 27, 0.55); border-color: rgba(248, 113, 113, 0.5); }
+    .card {
+      background: rgba(11, 36, 28, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card h2 { font-size: 1rem; color: #f4c95d; }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #04100d;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #03150f;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hdr">
+      <h1>📱 المِيقَاتي · المَنجَانة — ريموت الإمام</h1>
+      <p><span class="status-dot"></span><span id="mosque-info">متصل بشاشة المسجد عبر Wi-Fi المحلي</span></p>
+    </div>
+
+    <div class="grid">
+      <button class="btn primary" onclick="sendCmd('mode', 'normal')">🏠 العودة للشاشة الرئيسية</button>
+      <button class="btn danger" onclick="sendCmd('mode', 'prayer')">🌑 إطفاء الشاشة فوراً</button>
+      <button class="btn" onclick="sendCmd('mode', 'adhkar')">📿 تشغيل أذكار بعد الصلاة</button>
+      <button class="btn" onclick="sendCmd('mode', 'khutbah')">🕌 شاشة خطبة الجمعة</button>
+      <button class="btn" onclick="sendCmd('mode', 'lessons')">📖 برنامج دروس المسجد</button>
+      <button class="btn" onclick="sendCmd('mode', 'charity')">🤝 حساب المسجد CCP</button>
+      <button class="btn" onclick="sendCmd('mode', 'eid')">✨ إعلان صلاة العيد</button>
+      <button class="btn" onclick="sendCmd('mode', 'janazah')">🤲 إعلان صلاة الجنازة</button>
+      <button class="btn" onclick="sendCmd('iqama_plus1', '')">⏱️ تأخير الإقامة +1 د</button>
+      <button class="btn" onclick="sendCmd('cycle_theme', '')">🎨 تبديل القالب اللوني</button>
+      <button class="btn" onclick="sendCmd('cycle_white', '')">⬜ قوالب الخلفية البيضاء</button>
+      <button class="btn" onclick="sendCmd('cycle_scene', '')">🖼️ تبديل الخلفية 4K</button>
+      <button class="btn" onclick="sendCmd('toggle_layout', '')">📐 تبديل التخطيط الأفقي (16:9)</button>
+      <button class="btn" onclick="sendCmd('toggle_kiosk', '')">🔒 تفعيل/إلغاء وضع القفل</button>
+    </div>
+
+    <div class="card">
+      <h2>📢 بثّ تنبيه عاجل بملء شاشة التلفاز</h2>
+      <input id="urgent-text" type="text" placeholder="مثال: يُرجى إبعاد السيارة البيضاء من أمام باب المسجد..." />
+      <button class="btn primary" onclick="sendUrgent()">بثّ التنبيه الآن على التلفاز</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">تم إرسال الأمر إلى شاشة التلفاز ✓</div>
+
+  <script>
+    async function loadInfo() {
+      try {
+        const res = await fetch("/api/info");
+        const data = await res.json();
+        if (data?.state?.mosqueName) {
+          document.getElementById("mosque-info").textContent =
+            `${data.state.mosqueName} — ${data.state.wilaya || "الجزائر"}`;
+        }
+      } catch {}
+    }
+
+    async function sendCmd(action, value) {
+      try {
+        await fetch("/api/command", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action, value })
+        });
+        showToast("تم تنفيذ الأمر على شاشة التلفاز ✓");
+      } catch {
+        showToast("تعذر الاتصال بشاشة التلفاز");
+      }
+    }
+
+    function sendUrgent() {
+      const inp = document.getElementById("urgent-text");
+      const val = inp.value.trim();
+      if (!val) return;
+      sendCmd("urgent", val);
+      inp.value = "";
+    }
+
+    let t = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(t);
+      t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    loadInfo();
+  </script>
+</body>
+</html>

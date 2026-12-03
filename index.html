@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="emerald" data-sky="isha">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#04130f" />
+  <title>المِيقَاتي · المَنجَانة — مواقيت الصلاة للمساجد الجزائرية</title>
+  <link rel="icon" type="image/png" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-512.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@600;700;800;900&family=Changa:wght@700;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css?v=18" />
+</head>
+<body>
+  <!-- طبقات الخلفية السينمائية (صورة معمارية 4K حقيقية + سماء نجوم حية + مشهد 8K + زليج) -->
+  <div id="bg-photo-layer" class="bg-photo-layer" aria-hidden="true"></div>
+  <div class="bg-photo-scrim" aria-hidden="true"></div>
+  <canvas id="starlight-canvas" class="starlight-canvas" aria-hidden="true"></canvas>
+  <div id="bg-scene-layer" class="bg-scene-layer" aria-hidden="true"></div>
+  <div class="bg-pattern" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="tv-frame-ornament" aria-hidden="true"></div>
+
+  <!-- إشعار عائم هادئ عند التبديل السريع بين القوالب الـ 26 -->
+  <div id="theme-toast" class="theme-toast" role="status" aria-live="polite"></div>
+
+  <!-- طبقة التعتيم الليلي التلقائي (Auto-Dimming بين العشاء والفجر) -->
+  <div id="night-dim-layer" class="night-dim-layer" aria-hidden="true"></div>
+
+  <!-- الشاشة الرئيسية للتلفاز (16:9 بدون تمرير + حماية شاشة OLED من الاحتراق) -->
+  <main id="tv-stage" class="tv-stage layout-sanctuary">
+    <!-- 1. شريط الهوية العلوي الخفيف (بدون ازدحام) -->
+    <header class="top-bar">
+      <div class="mosque-identity">
+        <div class="mosque-emblem" aria-hidden="true">
+          <img src="./assets/icon-192.png" alt="شعار الميقاتي" class="mosque-emblem-img" />
+        </div>
+        <div class="mosque-text">
+          <h1 id="mosque-name" class="mosque-name">مسجد الرحمة</h1>
+          <div class="wilaya-line">
+            <span class="dz-flag-bar" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span id="wilaya-display">ولاية الجزائر العاصمة · 16</span>
+            <span class="dot-sep">•</span>
+            <span class="ministry-tag">وزارة الشؤون الدينية والأوقاف</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-right-tools">
+        <!-- طقس الولاية الحي -->
+        <div id="weather-badge" class="info-pill weather-pill hidden" title="حالة الطقس الحالية في الولاية">
+          <span id="weather-icon" aria-hidden="true">🌤️</span>
+          <strong id="weather-temp" class="tabular-nums">--°</strong>
+        </div>
+
+        <!-- كبسولة الشروق والنوافل -->
+        <div class="info-pill shuruq-badge" title="الشروق ومواقيت النوافل">
+          <span id="secondary-time-icon" class="shuruq-icon" aria-hidden="true">☀</span>
+          <span id="secondary-time-label" class="shuruq-label">الشروق</span>
+          <strong id="secondary-time-value" class="tabular-nums">--:--</strong>
+        </div>
+
+        <div class="tv-controls" id="tv-controls">
+          <button id="btn-scene-cycle" class="ctrl-btn" title="تبديل الخلفية المعمارية للمسجد 4K (B)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </button>
+          <button id="btn-layout-toggle" class="ctrl-btn" title="تبديل تخطيط الشاشة (التاج المركزي / المنبر) (L)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          </button>
+          <button id="btn-theme-cycle" class="ctrl-btn" title="تبديل قالب الألوان مباشرة (C)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </button>
+          <button id="btn-quick-imam" class="ctrl-btn" title="لوحة التحكم السريعة للإمام (Q)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </button>
+          <button id="btn-roznama" class="ctrl-btn" title="الرزنامة الشهرية للولاية والطباعة (R)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </button>
+          <button id="btn-preview-cycle" class="ctrl-btn" title="معاينة أوضاع المسجد (T)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </button>
+          <button id="btn-fullscreen" class="ctrl-btn" title="ملء الشاشة (F)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          </button>
+          <button id="btn-settings" class="ctrl-btn" title="إعدادات المسجد (S)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. المسرح القيادي المفتوح (بدون مربعات أو مستطيلات): الأسطرلاب الزمني المضيء + جناحا التاريخ والعدّ التنازلي -->
+    <section class="hero-stage-unified">
+      <!-- الجناح الأيمن: اليوم والتاريخ الهجري والميلادي الجزائري بخط معماري مفتوح -->
+      <div class="hero-wing wing-date">
+        <div class="wing-eyebrow">التقويم الهجري والميلادي</div>
+        <div id="day-name-hero" class="day-name-hero">الخميس</div>
+        <div id="hijri-date" class="hijri-date-hero">—</div>
+        <div id="gregorian-date" class="gregorian-date-hero">—</div>
+        <div id="occasion-pill" class="occasion-pill hidden">—</div>
+      </div>
+
+      <!-- التاج المركزي: الأسطرلاب الزمني المضيء (الساعة العملاقة داخل هالة فلكية متحركة) -->
+      <div class="hero-center-clock">
+        <div class="astrolabe-halo" aria-hidden="true">
+          <svg class="astrolabe-svg" viewBox="0 0 360 190" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="astrolabeGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="transparent" />
+                <stop offset="25%" stop-color="var(--accent-gold)" stop-opacity="0.7" />
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.95" />
+                <stop offset="75%" stop-color="var(--accent-gold)" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="transparent" />
+              </linearGradient>
+            </defs>
+            <!-- قوس علوي وسفلي مفتوح كالأسطرلاب -->
+            <path d="M24 95 A156 82 0 0 1 336 95" fill="none" stroke="url(#astrolabeGold)" stroke-width="2" />
+            <path d="M336 95 A156 82 0 0 1 24 95" fill="none" stroke="url(#astrolabeGold)" stroke-width="1.4" stroke-dasharray="4 6" opacity="0.65" />
+            <path id="astrolabe-sec-arc" d="M38 95 A142 74 0 0 1 322 95" fill="none" stroke="var(--accent-gold)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="365" stroke-dashoffset="365" />
+            <!-- معينات زخرفية عند القطبين -->
+            <polygon points="180,6 186,13 180,20 174,13" fill="var(--accent-gold)" />
+            <polygon points="180,170 185,176 180,182 175,176" fill="var(--accent-gold)" opacity="0.7" />
+          </svg>
+        </div>
+
+        <div class="clock-time tabular-nums">
+          <span id="clock-hours">--</span><span class="clock-colon">:</span><span id="clock-minutes">--</span>
+          <div class="clock-meta">
+            <span id="clock-seconds" class="clock-seconds">--</span>
+            <span id="clock-period" class="clock-period"></span>
+          </div>
+        </div>
+
+        <div id="ramadan-ribbon" class="ramadan-ribbon hidden">
+          <span>🌙 رمضان كريم</span>
+          <span>•</span>
+          <span>الإمساك <strong id="ramadan-imsak" class="tabular-nums">--:--</strong></span>
+          <span>•</span>
+          <span>الإفطار <strong id="ramadan-iftar" class="tabular-nums">--:--</strong></span>
+        </div>
+      </div>
+
+      <!-- الجناح الأيسر: العدّ التنازلي للصلاة القادمة بتصميم مفتوح ومشع -->
+      <div class="hero-wing wing-countdown">
+        <div class="next-label-row">
+          <span class="live-dot"></span>
+          <span id="countdown-caption">الصلاة القادمة</span>
+          <strong id="next-prayer-name" class="next-prayer-title">—</strong>
+        </div>
+        <div id="countdown-timer" class="countdown-timer tabular-nums">--:--:--</div>
+        <div class="linear-progress-wrap">
+          <div class="linear-progress-track">
+            <div id="linear-progress-fill" class="linear-progress-fill"></div>
+          </div>
+          <span id="ring-percent" class="linear-percent tabular-nums">0%</span>
+        </div>
+        <div class="next-sub-row">
+          <span id="next-iqama-hint">الإقامة بعد -- دقيقة من الأذان</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. قوس الشمس والقمر الفلكي الحيّ + رواق الصلوات الخمس الزجاجي بأسلوب MAWAQIT -->
+    <section class="prayers-section" aria-label="أوقات الصلوات الخمس">
+      <div class="celestial-arc-wrap" aria-hidden="true">
+        <svg class="celestial-arc-svg" viewBox="0 0 1200 54" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="celestialLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="var(--accent-gold)" stop-opacity="0.15"/>
+              <stop offset="50%" stop-color="var(--accent-gold)" stop-opacity="0.75"/>
+              <stop offset="100%" stop-color="var(--accent-gold)" stop-opacity="0.15"/>
+            </linearGradient>
+          </defs>
+          <!-- مسار القوس الفلكي المحدّب -->
+          <path d="M40,46 Q600,-18 1160,46" fill="none" stroke="url(#celestialLineGrad)" stroke-width="2" stroke-dasharray="6 6"/>
+          <path id="celestial-active-path" d="M40,46 Q600,-18 1160,46" fill="none" stroke="var(--accent-gold)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1160" stroke-dashoffset="1160"/>
+          <!-- الجرم الفلكي المتحرك حياً (الشمس نهاراً / الهلال ليلاً) -->
+          <g id="celestial-orb" transform="translate(600, 14)">
+            <circle r="13" fill="var(--accent-gold)" opacity="0.28"/>
+            <circle r="7" fill="var(--accent-gold)" stroke="#ffffff" stroke-width="1.8"/>
+          </g>
+        </svg>
+        <div class="arc-nodes" id="arc-nodes">
+          <span class="arc-node" data-prayer="fajr"></span>
+          <span class="arc-node" data-prayer="dhuhr"></span>
+          <span class="arc-node" data-prayer="asr"></span>
+          <span class="arc-node" data-prayer="maghrib"></span>
+          <span class="arc-node" data-prayer="isha"></span>
+        </div>
+        <div id="arc-fill" class="hidden"></div>
+      </div>
+
+      <div id="prayers-grid" class="prayers-grid"></div>
+    </section>
+
+    <!-- 4. الشريط السفلي الهادئ للتوجيهات والآيات المختارة -->
+    <footer class="bottom-bar">
+      <div class="announcement-pill">
+        <span id="announcement-badge" class="announcement-badge">تنبيه المسجد</span>
+        <p id="announcement-text" class="announcement-text">—</p>
+      </div>
+      <div class="method-pill">
+        <span id="jumuah-indicator" class="jumuah-chip hidden">يوم الجمعة المبارك</span>
+        <span id="csv-active-chip" class="jumuah-chip hidden">رزنامة رسمية CSV</span>
+        <span>المعيار الجزائري (18° / 17°)</span>
+        <div id="worshipper-qr-pill" class="worshipper-qr-pill hidden" title="امسح الرمز بهاتفك لمواقيت المسجد"></div>
+      </div>
+    </footer>
+
+    <!-- شريط التنقل السفلي الخاص بالهواتف (يظهر فقط في الوضع العمودي على الهواتف) -->
+    <nav id="mobile-nav" class="mobile-nav" aria-label="التنقل السريع للهاتف">
+      <button type="button" class="mnav-btn active" data-mnav="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+        <span>المواقيت</span>
+      </button>
+      <button type="button" class="mnav-btn" data-mnav="adhkar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <span>الأذكار</span>
+      </button>
+      <button type="button" class="mnav-btn" data-mnav="roznama">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>الرزنامة</span>
+      </button>
+      <button type="button" class="mnav-btn" data-mnav="quick">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>الإمام</span>
+      </button>
+      <button type="button" class="mnav-btn" data-mnav="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+        <span>الإعدادات</span>
+      </button>
+    </nav>
+  </main>
+
+  <!-- ============ الشاشات التلقائية الكاملة لأوضاع المسجد ============ -->
+
+  <!-- 1. وضع الأذان -->
+  <div id="overlay-adhan" class="mosque-overlay overlay-adhan hidden" role="dialog" aria-modal="true">
+    <div class="overlay-inner">
+      <div class="overlay-badge">اللهُ أَكْبَرُ · حَيَّ عَلَى الصَّلَاةِ</div>
+      <h2 class="overlay-title">حان الآن موعد أذان صلاة</h2>
+      <div id="adhan-prayer-name" class="overlay-hero-word">المغرب</div>
+      <div id="adhan-clock" class="overlay-big-digits tabular-nums">18:12</div>
+      <p class="overlay-sub">«إِذَا سَمِعْتُمُ النِّدَاءَ فَقُولُوا مِثْلَ مَا يَقُولُ الْمُؤَذِّنُ»</p>
+      <button class="overlay-exit-btn" data-close-overlay>العودة للشاشة الرئيسية (Esc)</button>
+    </div>
+  </div>
+
+  <!-- 2. وضع العد التنازلي للإقامة (مطور مع دعاء ما بين الأذان والإقامة وتنبيه الدقيقة الأخيرة) -->
+  <div id="overlay-iqama" class="mosque-overlay overlay-iqama hidden" role="dialog" aria-modal="true">
+    <div class="overlay-inner">
+      <div id="iqama-top-badge" class="overlay-badge">استعدّوا لإقامة الصلاة</div>
+      <h2 class="overlay-title">تبقى على إقامة صلاة <span id="iqama-prayer-name">العشاء</span></h2>
+      <div class="iqama-ring-container">
+        <svg class="iqama-ring-svg" viewBox="0 0 220 220">
+          <circle class="iqama-ring-track" cx="110" cy="110" r="98" />
+          <circle id="iqama-ring-fill" class="iqama-ring-fill" cx="110" cy="110" r="98" />
+        </svg>
+        <div id="iqama-countdown-big" class="iqama-countdown-big tabular-nums">04:59</div>
+      </div>
+      <div id="iqama-dua-banner" class="iqama-dua-banner">«الدُّعَاءُ لَا يُرَدُّ بَيْنَ الأَذَانِ وَالإِقَامَةِ» — اغتنم هذه الدقائق المباركة بالدعاء</div>
+      <div class="iqama-reminders">
+        <span>📵 يُرجى إغلاق الهواتف النقالة</span>
+        <span>•</span>
+        <span>سوّوا صفوفكم وتراصّوا فإن تسوية الصفوف من تمام الصلاة</span>
+      </div>
+      <div class="iqama-quick-actions">
+        <button id="btn-iqama-plus1" class="overlay-exit-btn">+1 دقيقة تأخير</button>
+        <button id="btn-iqama-start-now" class="overlay-exit-btn">بدء الصلاة (إطفاء الشاشة) الآن</button>
+        <button class="overlay-exit-btn" data-close-overlay>إنهاء (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. وضع إطفاء الشاشة أثناء الصلاة (يدعم السواد التام 100% OLED أو الشاشة الخاشعة الخافتة) -->
+  <div id="overlay-prayer" class="mosque-overlay overlay-prayer hidden" role="dialog" aria-modal="true">
+    <div id="silent-content" class="overlay-inner silent-inner">
+      <div class="silent-icon" aria-hidden="true">📵</div>
+      <h2 class="silent-title">الصلاة قائمة</h2>
+      <p class="silent-sub">يُرجى إغلاق الهاتف النقال والخشوع في الصلاة</p>
+      <div id="silent-clock" class="silent-clock tabular-nums">--:--</div>
+      <div id="silent-remaining" class="silent-remaining">تُفتح الشاشة تلقائياً بعد انتهاء الصلاة لعرض الأذكار</div>
+      <button class="overlay-exit-btn subtle" data-close-overlay>إيقاظ الشاشة (Esc)</button>
+    </div>
+  </div>
+
+  <!-- 4. وضع خطبة الجمعة -->
+  <div id="overlay-khutbah" class="mosque-overlay overlay-khutbah hidden" role="dialog" aria-modal="true">
+    <div class="overlay-inner">
+      <div class="overlay-badge">خطبة الجمعة المباركة</div>
+      <h2 class="overlay-hero-word khutbah-word">الإنصات للخطبة</h2>
+      <p class="overlay-sub khutbah-hadith">قال رسول الله ﷺ: «إِذَا قُلْتَ لِصَاحِبِكَ يَوْمَ الْجُمُعَةِ أَنْصِتْ وَالْإِمَامُ يَخْطُبُ فَقَدْ لَغَوْتَ»</p>
+      <div class="iqama-reminders">
+        <span>📵 يُرجى إغلاق الهواتف النقالة والإنصات التام</span>
+      </div>
+      <div id="khutbah-clock" class="silent-clock tabular-nums">--:--</div>
+      <button class="overlay-exit-btn" data-close-overlay>العودة للشاشة الرئيسية (Esc)</button>
+    </div>
+  </div>
+
+  <!-- 5. وضع أذكار بعد الصلاة المفروضة (مع مؤشر الخطوات وشريط التقدّم) -->
+  <div id="overlay-adhkar" class="mosque-overlay overlay-adhkar hidden" role="dialog" aria-modal="true">
+    <div class="overlay-inner adhkar-inner">
+      <div class="adhkar-header-row">
+        <div id="dhikr-title" class="overlay-badge">أذكار بعد الصلاة المفروضة</div>
+        <div id="dhikr-step-counter" class="dhikr-step-counter tabular-nums">1 / 6</div>
+      </div>
+      <div id="dhikr-main" class="dhikr-main">—</div>
+      <div id="dhikr-sub" class="dhikr-sub">—</div>
+      <div id="dhikr-count" class="dhikr-count">—</div>
+      <div id="dhikr-dots" class="dhikr-dots" aria-hidden="true"></div>
+      <div class="dhikr-progress-track">
+        <div id="dhikr-progress-fill" class="dhikr-progress-fill"></div>
+      </div>
+      <button class="overlay-exit-btn" data-close-overlay>العودة للشاشة الرئيسية (Esc)</button>
+    </div>
+  </div>
+
+  <!-- 6. شاشة التنبيه الطارئ / صلاة الجنازة -->
+  <div id="overlay-urgent" class="mosque-overlay overlay-urgent hidden" role="dialog" aria-modal="true">
+    <div class="overlay-inner">
+      <div id="urgent-badge" class="overlay-badge">تنبيه هام للمصلين</div>
+      <h2 id="urgent-title" class="overlay-hero-word khutbah-word">—</h2>
+      <p id="urgent-body" class="overlay-sub khutbah-hadith">—</p>
+      <button class="overlay-exit-btn" data-close-overlay>إغلاق التنبيه (Esc)</button>
+    </div>
+  </div>
+
+  <!-- 7. لوحة برنامج الدروس الدينية وحلقات تحفيظ القرآن (اختصار D) -->
+  <div id="overlay-lessons" class="mosque-overlay overlay-adhkar hidden" role="dialog" aria-modal="true">
+    <div class="overlay-inner lessons-board-inner">
+      <div class="overlay-badge">برنامج الدروس الدينية والمدرسة القرآنية</div>
+      <h2 id="lessons-board-mosque" class="overlay-title">مسجد الرحمة — البرنامج الأسبوعي</h2>
+      <div id="lessons-board-grid" class="lessons-board-grid"></div>
+      <button class="overlay-exit-btn" data-close-overlay>العودة للشاشة الرئيسية (Esc)</button>
+    </div>
+  </div>
+
+  <!-- 8. شاشة نداء الخير وحساب المسجد (CCP / BaridiMob) -->
+  <div id="overlay-charity" class="mosque-overlay overlay-adhan hidden" role="dialog" aria-modal="true">
+    <div class="overlay-inner">
+      <div class="overlay-badge">﴿مَّن ذَا الَّذِي يُقْرِضُ اللَّهَ قَرْضًا حَسَنًا فَيُضَاعِفَهُ لَهُ أَضْعَافًا كَثِيرَةً﴾</div>
+      <h2 id="charity-title-display" class="overlay-title">حملة صيانة وعمارة بيت الله</h2>
+      <div class="charity-box">
+        <div class="charity-row">
+          <span>رقم الحساب البريدي (CCP):</span>
+          <strong id="charity-ccp-display" class="tabular-nums">—</strong>
+        </div>
+        <div class="charity-row">
+          <span>رقم بريدي موب (RIP / BaridiMob):</span>
+          <strong id="charity-rip-display" class="tabular-nums">—</strong>
+        </div>
+      </div>
+      <p id="charity-note-display" class="overlay-sub">«مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ» — جزاكم الله خيراً وتقبّل الله منكم</p>
+      <button class="overlay-exit-btn" data-close-overlay>العودة للشاشة الرئيسية (Esc)</button>
+    </div>
+  </div>
+
+  <!-- 9. شاشة صلاة العيد وتكبيرات العيد -->
+  <div id="overlay-eid" class="mosque-overlay overlay-adhan hidden" role="dialog" aria-modal="true">
+    <div class="overlay-inner">
+      <div class="overlay-badge">عِيدٌ مُبَارَكٌ · تَقَبَّلَ اللهُ مِنَّا وَمِنْكُمْ</div>
+      <h2 class="overlay-title">موعد صلاة العيد المبارك</h2>
+      <div id="eid-time-display" class="overlay-hero-word tabular-nums">07:00</div>
+      <p class="dhikr-main eid-takbir">اللهُ أَكْبَرُ · اللهُ أَكْبَرُ · اللهُ أَكْبَرُ · لَا إِلَهَ إِلَّا اللهُ · اللهُ أَكْبَرُ · اللهُ أَكْبَرُ · وَلِلَّهِ الْحَمْدُ</p>
+      <button class="overlay-exit-btn" data-close-overlay>العودة للشاشة الرئيسية (Esc)</button>
+    </div>
+  </div>
+
+  <!-- ============ لوحة التحكم السريعة للإمام (اختصار Q أو زر ⚡) ============ -->
+  <div id="quick-modal" class="settings-modal hidden" role="dialog" aria-modal="true" aria-label="لوحة التحكم السريعة للإمام">
+    <div class="settings-panel quick-panel">
+      <div class="settings-header">
+        <div>
+          <h2>⚡ لوحة التحكم السريعة للإمام</h2>
+          <p>إجراءات فورية بضغطة واحدة أثناء الصلاة، الدروس، التبرعات، أو المناسبات</p>
+        </div>
+        <button id="btn-close-quick" class="close-btn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="settings-body">
+        <div class="quick-grid quick-grid-3">
+          <button type="button" id="q-blackout-now" class="quick-card">
+            <span class="qc-icon">🌑</span>
+            <strong>إطفاء الشاشة فوراً (سواد تام)</strong>
+            <small>للخشوع أثناء الصلاة أو الجنازة أو الدرس</small>
+          </button>
+          <button type="button" id="q-adhkar-now" class="quick-card">
+            <span class="qc-icon">📿</span>
+            <strong>أذكار بعد الصلاة الآن</strong>
+            <small>عرض متسلسل لأذكار ما بعد الفريضة</small>
+          </button>
+          <button type="button" id="q-khutbah-now" class="quick-card">
+            <span class="qc-icon">🕌</span>
+            <strong>شاشة خطبة الجمعة</strong>
+            <small>تذكير المصلين بالإنصات وإغلاق الهواتف</small>
+          </button>
+          <button type="button" id="q-lessons-now" class="quick-card">
+            <span class="qc-icon">📖</span>
+            <strong>برنامج دروس المسجد (D)</strong>
+            <small>عرض جدول الدروس وحلقات التحفيظ</small>
+          </button>
+          <button type="button" id="q-charity-now" class="quick-card">
+            <span class="qc-icon">🤝</span>
+            <strong>حساب المسجد (CCP / بريدي موب)</strong>
+            <small>عرض نداء الخير وعمارة المسجد</small>
+          </button>
+          <button type="button" id="q-eid-now" class="quick-card">
+            <span class="qc-icon">✨</span>
+            <strong>إعلان صلاة العيد والتكبيرات</strong>
+            <small>شاشة العيد السعيد وموعد الصلاة</small>
+          </button>
+          <button type="button" id="q-janazah-now" class="quick-card">
+            <span class="qc-icon">🤲</span>
+            <strong>إعلان صلاة الجنازة</strong>
+            <small>إعلان موقّر بصلاة الجنازة بعد الفريضة</small>
+          </button>
+        </div>
+
+        <div class="urgent-composer">
+          <h3>📢 بثّ تنبيه عاجل بملء الشاشة للمصلين:</h3>
+          <div class="urgent-row">
+            <input id="inp-urgent-msg" type="text" placeholder="مثال: يُرجى من صاحب السيارة البيضاء إبعادها عن مدخل المسجد..." />
+            <button type="button" id="btn-send-urgent" class="btn-primary">عرض على الشاشة</button>
+          </div>
+        </div>
+
+        <!-- بطاقة ربط هاتف الإمام بالـ QR Code عبر Wi-Fi المحلي -->
+        <div class="remote-qr-box">
+          <div id="imam-remote-qr" class="remote-qr-slot"></div>
+          <div class="remote-qr-info">
+            <h3>📱 التحكم بشاشة المسجد من هاتف الإمام (بدون لمس التلفاز)</h3>
+            <p>امسح الرمز بهاتفك المتصل بنفس شبكة الـ Wi-Fi، أو افتح الرابط:</p>
+            <code id="imam-remote-url">http://localhost:8765/remote.html</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ نافذة التحقق من الرقم السري (PIN) لحماية الإعدادات ============ -->
+  <div id="pin-modal" class="settings-modal hidden" role="dialog" aria-modal="true" aria-label="الرقم السري للإعدادات">
+    <div class="settings-panel pin-panel">
+      <div class="settings-header">
+        <div>
+          <h2>🔒 حماية إعدادات المسجد</h2>
+          <p>أدخل الرقم السري (PIN) لفتح لوحة التحكم</p>
+        </div>
+        <button id="btn-close-pin" class="close-btn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="settings-body pin-body">
+        <input id="inp-pin-verify" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="pin-input" />
+        <div id="pin-error" class="pin-error hidden">الرقم السري غير صحيح</div>
+        <button id="btn-submit-pin" class="btn-primary">تأكيد وفتح</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ نافذة الرزنامة الشهرية الرسمية القابلة للطباعة ============ -->
+  <div id="roznama-modal" class="settings-modal hidden" role="dialog" aria-modal="true" aria-label="الرزنامة الشهرية لمواقيت الصلاة">
+    <div class="settings-panel roznama-panel">
+      <div class="settings-header">
+        <div>
+          <h2 id="roznama-title">الرزنامة الشهرية الرسمية لمواقيت الصلاة</h2>
+          <p id="roznama-subtitle">الجمهورية الجزائرية الديمقراطية الشعبية — وزارة الشؤون الدينية والأوقاف</p>
+        </div>
+        <div class="roznama-head-actions">
+          <button id="btn-print-roznama" class="btn-primary">🖨️ طباعة / حفظ PDF</button>
+          <button id="btn-close-roznama" class="close-btn" aria-label="إغلاق">✕</button>
+        </div>
+      </div>
+      <div class="roznama-body">
+        <table class="roznama-table">
+          <thead>
+            <tr>
+              <th>اليوم</th>
+              <th>التاريخ الميلادي</th>
+              <th>التاريخ الهجري</th>
+              <th>الفجر</th>
+              <th>الشروق</th>
+              <th>الظهر</th>
+              <th>العصر</th>
+              <th>المغرب</th>
+              <th>العشاء</th>
+            </tr>
+          </thead>
+          <tbody id="roznama-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ لوحة إعدادات المسجد الشاملة ============ -->
+  <div id="settings-modal" class="settings-modal hidden" role="dialog" aria-modal="true" aria-label="إعدادات شاشة المسجد">
+    <div class="settings-panel">
+      <div class="settings-header">
+        <div>
+          <h2>إعدادات «المِيقَاتي · المَنجَانة» — منجانة الجزائر الرقمية</h2>
+          <p>اضبط الولاية، الرزنامة، أوقات الإقامة، المظهر، والنسخ الاحتياطي لشاشات المسجد</p>
+        </div>
+        <button id="btn-close-settings" class="close-btn" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="settings-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tab-mosque">الهوية والولاية</button>
+        <button class="tab-btn" data-tab="tab-times">الإقامة والرزنامة</button>
+        <button class="tab-btn" data-tab="tab-display">المظهر والوضوح</button>
+        <button class="tab-btn" data-tab="tab-modes">أوضاع المسجد والمعاينة</button>
+        <button class="tab-btn" data-tab="tab-community">الدروس والوقف والعيد</button>
+        <button class="tab-btn" data-tab="tab-pro">الأمان والصوت وCSV</button>
+      </div>
+
+      <div class="settings-body">
+        <!-- تبويب 1: الهوية والولاية -->
+        <div id="tab-mosque" class="tab-pane active">
+          <div class="form-grid">
+            <label class="form-field">
+              <span>اسم المسجد</span>
+              <input id="inp-mosque-name" type="text" placeholder="مسجد الرحمة" />
+            </label>
+
+            <label class="form-field">
+              <span>الولاية الجزائرية (58 ولاية)</span>
+              <select id="inp-wilaya"></select>
+            </label>
+
+            <label class="form-field">
+              <span>تعديل التاريخ الهجري (لجنة الأهلة)</span>
+              <select id="inp-hijri-offset">
+                <option value="-2">-2 يومان</option>
+                <option value="-1">-1 يوم واحد</option>
+                <option value="0">0 (تلقائي)</option>
+                <option value="1">+1 يوم واحد</option>
+                <option value="2">+2 يومان</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>تسمية صلاة الظهر يوم الجمعة</span>
+              <select id="inp-jumuah-label">
+                <option value="true">عرض «الجمعة» تلقائياً يوم الجمعة</option>
+                <option value="false">إبقاء التسمية «الظهر»</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>وضع شهر رمضان (الإمساك والإفطار)</span>
+              <select id="inp-ramadan-mode">
+                <option value="auto">تلقائي في شهر رمضان فقط</option>
+                <option value="on">مفعّل دائماً (للمعاينة أو رمضان)</option>
+                <option value="off">معطّل</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>عرض حالة الطقس الحية للولاية</span>
+              <select id="inp-weather">
+                <option value="true">مفعّل (يتحدث تلقائياً عند توفر الإنترنت)</option>
+                <option value="false">مخفي</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="backup-bar">
+            <span>مزامنة عدة شاشات في نفس المسجد (قاعة الرجال / النساء):</span>
+            <div class="backup-actions">
+              <button type="button" id="btn-export-json" class="btn-preview">⬇ تصدير الإعدادات (JSON)</button>
+              <button type="button" id="btn-import-json" class="btn-preview">⬆ استيراد إعدادات</button>
+              <input type="file" id="inp-import-file" accept=".json" class="hidden" />
+            </div>
+          </div>
+        </div>
+
+        <!-- تبويب 2: الإقامة وتعديلات الرزنامة ومدة إطفاء الشاشة لكل صلاة -->
+        <div id="tab-times" class="tab-pane">
+          <p class="tab-note">يمكنك ضبط الإقامة لكل صلاة إما بعدد دقائق بعد الأذان أو بوقت ثابت (مثلاً 06:30)، مع تحديد مدة إطفاء الشاشة أثناء كل صلاة وتعديل الرزنامة المحلية (± دقيقة).</p>
+          <div class="prayer-config-table pct-5col">
+            <div class="pct-head">
+              <span>الصلاة</span>
+              <span>نوع الإقامة</span>
+              <span>قيمة الإقامة</span>
+              <span>إطفاء الشاشة (د)</span>
+              <span>الرزنامة (±د)</span>
+            </div>
+            <div class="pct-row">
+              <strong>الفجر</strong>
+              <select id="iqama-mode-fajr" class="pct-select"><option value="relative">+ دقائق</option><option value="fixed">وقت ثابت</option></select>
+              <input id="iqama-val-fajr" type="text" placeholder="20 أو 06:30" />
+              <input id="dur-fajr" type="number" min="3" max="45" />
+              <input id="offset-fajr" type="number" min="-15" max="15" />
+            </div>
+            <div class="pct-row">
+              <strong>الظهر</strong>
+              <select id="iqama-mode-dhuhr" class="pct-select"><option value="relative">+ دقائق</option><option value="fixed">وقت ثابت</option></select>
+              <input id="iqama-val-dhuhr" type="text" placeholder="15 أو 13:00" />
+              <input id="dur-dhuhr" type="number" min="3" max="45" />
+              <input id="offset-dhuhr" type="number" min="-15" max="15" />
+            </div>
+            <div class="pct-row">
+              <strong>العصر</strong>
+              <select id="iqama-mode-asr" class="pct-select"><option value="relative">+ دقائق</option><option value="fixed">وقت ثابت</option></select>
+              <input id="iqama-val-asr" type="text" placeholder="15 أو 15:45" />
+              <input id="dur-asr" type="number" min="3" max="45" />
+              <input id="offset-asr" type="number" min="-15" max="15" />
+            </div>
+            <div class="pct-row">
+              <strong>المغرب</strong>
+              <select id="iqama-mode-maghrib" class="pct-select"><option value="relative">+ دقائق</option><option value="fixed">وقت ثابت</option></select>
+              <input id="iqama-val-maghrib" type="text" placeholder="5 أو 17:45" />
+              <input id="dur-maghrib" type="number" min="3" max="45" />
+              <input id="offset-maghrib" type="number" min="-15" max="15" />
+            </div>
+            <div class="pct-row">
+              <strong>العشاء</strong>
+              <select id="iqama-mode-isha" class="pct-select"><option value="relative">+ دقائق</option><option value="fixed">وقت ثابت</option></select>
+              <input id="iqama-val-isha" type="text" placeholder="15 أو 19:30" />
+              <input id="dur-isha" type="number" min="3" max="45" />
+              <input id="offset-isha" type="number" min="-15" max="15" />
+            </div>
+          </div>
+        </div>
+
+        <!-- تبويب 3: المظهر والوضوح (الخلفيات المعمارية 4K + معرض 26 قالباً) -->
+        <div id="tab-display" class="tab-pane">
+          <div class="theme-gallery-title">الخلفية المعمارية للمسجد (اضغط B للتبديل المباشر أو ارفع صورة مسجدك الحقيقية):</div>
+          <div id="scene-gallery" class="scene-gallery"></div>
+          <div class="custom-photo-bar">
+            <button type="button" id="btn-upload-photo" class="btn-preview">🖼️ رفع صورة حقيقية لمسجدك كخلفية 4K</button>
+            <button type="button" id="btn-clear-photo" class="btn-secondary">إزالة الصورة المخصّصة</button>
+            <input type="file" id="inp-custom-photo" accept="image/*" class="hidden" />
+          </div>
+
+          <div class="theme-gallery-title">اختر قالباً إسلامياً (26 قالباً — تشمل 6 قوالب بخلفية بيضاء كاملة «W» + تبديل الكل «C»):</div>
+          <div id="theme-gallery" class="theme-gallery"></div>
+          <input type="hidden" id="inp-theme" value="emerald" />
+
+          <div class="form-grid">
+            <label class="form-field">
+              <span>تخطيط شاشة التلفاز الأفقية (16:9 — اختصار L)</span>
+              <select id="inp-layout">
+                <option value="sanctuary">التاج المركزي المتناظر (أفقي 16:9)</option>
+                <option value="minbar">تخطيط المنبر الجانبي (أفقي 16:9 — أشرطة مثمّنة)</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>التبديل التلقائي (نهاري / ليلي)</span>
+              <select id="inp-auto-theme">
+                <option value="false">يدوي (حسب القالب المختار أعلاه)</option>
+                <option value="true">تلقائي (رخام نهاري بعد الشروق / زمردي بعد المغرب)</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>وضع الصفوف الخلفية (تكبير فائق للأرقام)</span>
+              <select id="inp-backrow-zoom">
+                <option value="false">قياسي متوازن</option>
+                <option value="true">فائق الوضوح (للمساجد الكبيرة +25 متر)</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>نظام الأرقام</span>
+              <select id="inp-digits">
+                <option value="western">أرقام قياسية (0123 — الشائعة في الجزائر)</option>
+                <option value="arabic">أرقام عربية مشرقية (٠١٢٣)</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>صيغة الوقت</span>
+              <select id="inp-24h">
+                <option value="true">نظام 24 ساعة (18:30)</option>
+                <option value="false">نظام 12 ساعة (06:30 م)</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>تضمين آيات وأحاديث في الشريط السفلي</span>
+              <select id="inp-spiritual">
+                <option value="true">نعم (بالتناوب مع تنبيهات المسجد)</option>
+                <option value="false">تنبيهات المسجد فقط</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- تبويب 4: أوضاع المسجد والمعاينة -->
+        <div id="tab-modes" class="tab-pane">
+          <div class="form-grid">
+            <label class="form-field">
+              <span>نمط إطفاء الشاشة أثناء الصلاة</span>
+              <select id="inp-blackout-style">
+                <option value="true-black">إطفاء تام — سواد كامل 100% (الأفضل للخشوع وOLED)</option>
+                <option value="dim-silent">شاشة خاشعة خافتة جداً (مع تنبيه إغلاق الهواتف)</option>
+                <option value="off">معطّل (إبقاء الشاشة الرئيسية)</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>شاشة أذكار بعد الصلاة تلقائياً</span>
+              <select id="inp-adhkar-mode">
+                <option value="true">مفعّلة (تظهر مباشرة بعد انتهاء الصلاة)</option>
+                <option value="false">معطّلة</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>مدة عرض أذكار بعد الصلاة (بالدقائق)</span>
+              <input id="inp-adhkar-duration" type="number" min="2" max="20" />
+            </label>
+
+            <label class="form-field">
+              <span>مدة عرض كل ذِكر قبل الانتقال للتالي (بالثواني)</span>
+              <select id="inp-adhkar-speed">
+                <option value="12">12 ثانية</option>
+                <option value="18">18 ثانية (موصى به للصفوف الخلفية)</option>
+                <option value="25">25 ثانية (قراءة متأنّية)</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>تنبيه صوتي هادئ (الأذان + قبل الإقامة بـ 30 ثانية)</span>
+              <select id="inp-sound">
+                <option value="true">مفعّل (نغمة مسجدية هادئة)</option>
+                <option value="false">صامت</option>
+              </select>
+            </label>
+
+            <label class="form-field full-span">
+              <span>إعلانات المسجد (كل سطر يظهر كتنبيه في الشريط السفلي)</span>
+              <textarea id="inp-announcements" rows="3"></textarea>
+            </label>
+          </div>
+
+          <div class="preview-box">
+            <h3>معاينة فورية لجميع أوضاع الشاشة التلقائية:</h3>
+            <div class="preview-actions">
+              <button type="button" class="btn-preview" data-preview="adhan">معاينة وقت الأذان</button>
+              <button type="button" class="btn-preview" data-preview="iqama">معاينة العد التنازلي للإقامة</button>
+              <button type="button" class="btn-preview" data-preview="prayer">معاينة إطفاء الشاشة أثناء الصلاة</button>
+              <button type="button" class="btn-preview" data-preview="khutbah">معاينة خطبة الجمعة</button>
+              <button type="button" class="btn-preview" data-preview="adhkar">معاينة أذكار بعد الصلاة</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- تبويب 5: الدروس وحساب المسجد CCP وموعد صلاة العيد -->
+        <div id="tab-community" class="tab-pane">
+          <div class="form-grid">
+            <label class="form-field">
+              <span>عنوان حملة الخير / صيانة المسجد</span>
+              <input id="inp-charity-title" type="text" placeholder="حملة صيانة وعمارة بيت الله" />
+            </label>
+            <label class="form-field">
+              <span>موعد صلاة العيد (لشاشة العيد)</span>
+              <input id="inp-eid-time" type="text" placeholder="07:00" />
+            </label>
+            <label class="form-field">
+              <span>رقم الحساب البريدي (CCP)</span>
+              <input id="inp-charity-ccp" type="text" placeholder="0023456789 مفتاح 45" />
+            </label>
+            <label class="form-field">
+              <span>رقم بريدي موب (RIP / BaridiMob)</span>
+              <input id="inp-charity-rip" type="text" placeholder="00799999 0023456789 45" />
+            </label>
+            <label class="form-field full-span">
+              <span>برنامج دروس المسجد (كل سطر بصيغة: اليوم | الوقت | عنوان الدرس | الأستاذ)</span>
+              <textarea id="inp-lessons-list" rows="5"></textarea>
+            </label>
+          </div>
+        </div>
+
+        <!-- تبويب 6: الأمان (PIN/Kiosk) + الأذان MP3 + الرزنامة السنوية CSV + اللغة المساعدة + QR -->
+        <div id="tab-pro" class="tab-pane">
+          <div class="form-grid">
+            <label class="form-field">
+              <span>الرقم السري لحماية الإعدادات (PIN — اتركه فارغاً للإلغاء)</span>
+              <input id="inp-pin-code" type="text" inputmode="numeric" maxlength="6" placeholder="مثال: 1234" />
+            </label>
+
+            <label class="form-field">
+              <span>وضع القفل الدائم (Kiosk Mode — إخفاء شريط الأزرار العلوي)</span>
+              <select id="inp-kiosk-mode">
+                <option value="false">معطّل (إظهار أزرار التحكم)</option>
+                <option value="true">مفعّل (شاشة نقية 100% — افتح الإعدادات بـ S أو بالهاتف)</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>خفض السطوع الليلي التلقائي (بين العشاء والفجر)</span>
+              <select id="inp-night-dim">
+                <option value="0">0% (بدون خفض سطوع)</option>
+                <option value="20">20% (خفيف ومريح)</option>
+                <option value="35">35% (متوسط موفّر للطاقة)</option>
+                <option value="50">50% (تعتيم ليلي عميق)</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>لغة مساعدة ثانوية تحت أسماء الصلوات</span>
+              <select id="inp-sub-lang">
+                <option value="none">العربية فقط (الافتراضي)</option>
+                <option value="fr">العربية + الفرنسية (Fajr / Dohr...)</option>
+                <option value="tzm">العربية + الأمازيغية (ⵜⴰⴼⵊⵔⵉⵜ...)</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>إظهار رمز QR للمصلين في الشريط السفلي</span>
+              <select id="inp-show-qr">
+                <option value="false">مخفي</option>
+                <option value="true">مفعّل (يمسحه المصلي بهاتفه)</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>رابط رمز QR للمصلين (اتركه فارغاً لرابط المسجد المحلي)</span>
+              <input id="inp-qr-url" type="text" placeholder="https://... أو اتركه فارغاً" />
+            </label>
+
+            <label class="form-field">
+              <span>إيقاف صوت الأذان الآلي يوم الجمعة (اعتماداً على المؤذن الحي)</span>
+              <select id="inp-mute-friday">
+                <option value="false">لا (تشغيل التنبيه دائماً)</option>
+                <option value="true">نعم (كتم الأذان الآلي يوم الجمعة)</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>إيقاف صوت الأذان الآلي لصلاة الفجر</span>
+              <select id="inp-mute-fajr">
+                <option value="false">لا</option>
+                <option value="true">نعم (كتم أذان الفجر الآلي)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="backup-bar">
+            <span>🔊 صوت الأذان الحقيقي (MP3 — يُحفظ محلياً دون إنترنت):</span>
+            <div class="backup-actions">
+              <button type="button" id="btn-upload-adhan" class="btn-preview">🎵 رفع ملف أذان MP3</button>
+              <button type="button" id="btn-test-adhan" class="btn-preview">▶ تجربة الصوت</button>
+              <button type="button" id="btn-clear-adhan" class="btn-secondary">حذف MP3</button>
+              <input type="file" id="inp-adhan-file" accept="audio/*" class="hidden" />
+            </div>
+          </div>
+
+          <div class="backup-bar">
+            <span id="csv-status-label">📅 الرزنامة السنوية الرسمية لوزارة الشؤون الدينية (CSV — 365 يوماً): غير مرفوعة</span>
+            <div class="backup-actions">
+              <button type="button" id="btn-upload-csv" class="btn-preview">⬆ استيراد رزنامة CSV</button>
+              <button type="button" id="btn-download-csv-sample" class="btn-preview">⬇ تحميل نموذج الولاية (365 يوماً)</button>
+              <button type="button" id="btn-clear-csv" class="btn-secondary">إلغاء CSV</button>
+              <input type="file" id="inp-csv-file" accept=".csv,text/csv" class="hidden" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-footer">
+        <button id="btn-reset-defaults" class="btn-secondary">استعادة الافتراضي</button>
+        <div class="footer-right">
+          <button id="btn-cancel-settings" class="btn-secondary">إلغاء</button>
+          <button id="btn-save-settings" class="btn-primary">حفظ وتطبيق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js?v=18"></script>
+</body>
+</html>

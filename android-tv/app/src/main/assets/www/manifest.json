@@ -1,0 +1,16 @@
+{
+  "name": "المِيقَاتي · المَنجَانة — منجانة الجزائر الرقمية للمساجد",
+  "short_name": "المِيقَاتي · المَنجَانة",
+  "description": "المِيقَاتي · المَنجَانة: شاشة عرض مواقيت الصلاة للمساجد المتوافقة مع الجمهورية الجزائرية ووزارة الشؤون الدينية والأوقاف",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#061612",
+  "theme_color": "#061612",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

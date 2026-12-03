@@ -1,0 +1,3833 @@
+/* ==========================================================================
+   شاشة مواقيت الصلاة للمساجد — الجمهورية الجزائرية
+   تصميم مخصص لشاشات التلفاز (16:9) فائق الوضوح من الصفوف الخلفية (20 - 40 متراً)
+   ========================================================================== */
+
+:root {
+  --font-main: "Cairo", system-ui, -apple-system, sans-serif;
+  --font-digits: "Changa", "Cairo", sans-serif;
+  --font-serif: "Amiri", serif;
+
+  /* 1. الجامع الأعظم (زمردي ملكي وذهبي أندلسي) */
+  --bg-base: #04130f;
+  --bg-elevated: #082019;
+  --bg-bar: linear-gradient(180deg, rgba(14, 48, 38, 0.92) 0%, rgba(7, 26, 20, 0.88) 100%);
+  --bg-hero: radial-gradient(ellipse 90% 80% at 50% 0%, rgba(19, 66, 51, 0.72), rgba(7, 25, 19, 0.92) 85%);
+  --bg-card: linear-gradient(180deg, rgba(12, 42, 33, 0.92) 0%, rgba(6, 22, 17, 0.95) 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(8, 28, 22, 0.72) 0%, rgba(5, 18, 14, 0.78) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #14533e 0%, #092c21 58%, #061e16 100%);
+  --border-subtle: rgba(244, 201, 93, 0.22);
+  --border-active: #f4c95d;
+
+  --text-primary: #ffffff;
+  --text-secondary: #c7dfd5;
+  --text-muted: #7da396;
+  --clock-grad: linear-gradient(180deg, #ffffff 30%, #f3e6c8 100%);
+  --accent-gold: #f4c95d;
+  --accent-gold-soft: rgba(244, 201, 93, 0.16);
+  --accent-emerald: #10b981;
+  --accent-emerald-soft: rgba(16, 185, 129, 0.18);
+
+  --iqama-bg: rgba(244, 201, 93, 0.14);
+  --iqama-text: #fde68a;
+  --iqama-active-bg: #f4c95d;
+  --iqama-active-text: #061812;
+
+  --shadow-active: 0 22px 55px -10px rgba(244, 201, 93, 0.38), 0 0 0 1px rgba(244, 201, 93, 0.5), inset 0 1px 18px rgba(244, 201, 93, 0.16);
+  --pattern-opacity: 0.06;
+  --radius-lg: clamp(14px, 1.3vw, 24px);
+  --radius-md: clamp(10px, 0.9vw, 16px);
+}
+
+/* 2. ليل الصحراء (أسود فائق التباين OLED وكهرماني) */
+html[data-theme="obsidian"] {
+  --bg-base: #04060a;
+  --bg-elevated: #0b1019;
+  --bg-bar: linear-gradient(180deg, rgba(16, 22, 34, 0.95) 0%, rgba(8, 11, 18, 0.95) 100%);
+  --bg-hero: radial-gradient(ellipse 90% 80% at 50% 0%, rgba(28, 36, 52, 0.7), rgba(7, 10, 16, 0.96) 85%);
+  --bg-card: linear-gradient(180deg, rgba(16, 22, 34, 0.94) 0%, rgba(9, 12, 20, 0.96) 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(10, 14, 22, 0.72) 0%, rgba(6, 9, 14, 0.78) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #3b2d0c 0%, #17130a 60%, #0b0d14 100%);
+  --border-subtle: rgba(251, 191, 36, 0.22);
+  --border-active: #fbbf24;
+  --text-primary: #ffffff;
+  --text-secondary: #d1d5db;
+  --text-muted: #8490a3;
+  --accent-gold: #fbbf24;
+  --accent-gold-soft: rgba(251, 191, 36, 0.18);
+  --accent-emerald: #34d399;
+  --iqama-bg: rgba(251, 191, 36, 0.15);
+  --iqama-text: #fde68a;
+  --iqama-active-bg: #fbbf24;
+  --iqama-active-text: #05070b;
+  --shadow-active: 0 22px 55px -10px rgba(251, 191, 36, 0.42), 0 0 0 1px #fbbf24;
+}
+
+/* 3. الرخام الأندلسي (نهاري مضيء فائق الوضوح) */
+html[data-theme="ivory"] {
+  --bg-base: #f3efe4;
+  --bg-elevated: #ffffff;
+  --bg-bar: linear-gradient(180deg, #ffffff 0%, #f8f5ec 100%);
+  --bg-hero: linear-gradient(180deg, #ffffff 0%, #f7f3e8 100%);
+  --bg-card: linear-gradient(180deg, #ffffff 0%, #f6f2e7 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(238, 233, 221, 0.85) 0%, rgba(229, 223, 209, 0.9) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #065f46 0%, #043d2d 100%);
+  --border-subtle: rgba(4, 120, 87, 0.2);
+  --border-active: #d97706;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --clock-grad: linear-gradient(180deg, #064e3b 0%, #0f172a 100%);
+  --accent-gold: #b45309;
+  --accent-gold-soft: rgba(180, 83, 9, 0.12);
+  --accent-emerald: #047857;
+  --accent-emerald-soft: rgba(4, 120, 87, 0.12);
+  --iqama-bg: rgba(4, 120, 87, 0.11);
+  --iqama-text: #065f46;
+  --iqama-active-bg: #f4c95d;
+  --iqama-active-text: #052e22;
+  --shadow-active: 0 20px 45px -10px rgba(6, 78, 59, 0.35), 0 0 0 2px #f4c95d;
+}
+
+/* 4. أزرق المتوسط (كحلي ملكي وسماوي) */
+html[data-theme="sapphire"] {
+  --bg-base: #051021;
+  --bg-elevated: #0b1d38;
+  --bg-bar: linear-gradient(180deg, rgba(14, 37, 72, 0.92) 0%, rgba(8, 22, 44, 0.9) 100%);
+  --bg-hero: radial-gradient(ellipse 90% 80% at 50% 0%, rgba(20, 56, 108, 0.72), rgba(7, 20, 42, 0.94) 85%);
+  --bg-card: linear-gradient(180deg, rgba(14, 38, 74, 0.92) 0%, rgba(8, 21, 43, 0.95) 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(10, 25, 49, 0.74) 0%, rgba(6, 16, 33, 0.8) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #154d96 0%, #0a254d 65%, #071936 100%);
+  --border-subtle: rgba(56, 189, 248, 0.24);
+  --border-active: #38bdf8;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #7c95b3;
+  --clock-grad: linear-gradient(180deg, #ffffff 30%, #bae6fd 100%);
+  --accent-gold: #38bdf8;
+  --accent-gold-soft: rgba(56, 189, 248, 0.16);
+  --accent-emerald: #22d3ee;
+  --accent-emerald-soft: rgba(34, 211, 238, 0.16);
+  --iqama-bg: rgba(56, 189, 248, 0.16);
+  --iqama-text: #bae6fd;
+  --iqama-active-bg: #38bdf8;
+  --iqama-active-text: #041224;
+  --shadow-active: 0 22px 55px -10px rgba(56, 189, 248, 0.4), 0 0 0 1px #38bdf8;
+}
+
+/* 5. قصر الحمراء (ياقوتي عنابي ملكي وذهبي أندلسي) */
+html[data-theme="alhambra"] {
+  --bg-base: #1a060b;
+  --bg-elevated: #2a0b13;
+  --bg-bar: linear-gradient(180deg, rgba(56, 14, 24, 0.94) 0%, rgba(30, 7, 13, 0.92) 100%);
+  --bg-hero: radial-gradient(ellipse 90% 80% at 50% 0%, rgba(88, 20, 36, 0.72), rgba(28, 7, 12, 0.95) 85%);
+  --bg-card: linear-gradient(180deg, rgba(52, 13, 23, 0.92) 0%, rgba(28, 7, 13, 0.96) 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(36, 9, 16, 0.74) 0%, rgba(22, 5, 10, 0.8) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #7c1830 0%, #440d1a 60%, #270710 100%);
+  --border-subtle: rgba(244, 201, 93, 0.26);
+  --border-active: #f4c95d;
+  --text-primary: #fff8f0;
+  --text-secondary: #f2cfd6;
+  --text-muted: #b5848f;
+  --clock-grad: linear-gradient(180deg, #ffffff 30%, #fde68a 100%);
+  --accent-gold: #f4c95d;
+  --accent-gold-soft: rgba(244, 201, 93, 0.18);
+  --accent-emerald: #fb7185;
+  --accent-emerald-soft: rgba(244, 63, 94, 0.18);
+  --iqama-bg: rgba(244, 201, 93, 0.16);
+  --iqama-text: #fde68a;
+  --iqama-active-bg: #f4c95d;
+  --iqama-active-text: #2a0710;
+  --shadow-active: 0 22px 55px -10px rgba(244, 201, 93, 0.36), 0 0 0 1px #f4c95d;
+}
+
+/* 6. كسوة الكعبة (أسود مخملي وذهب خالص 24 قيراط) */
+html[data-theme="kaaba"] {
+  --bg-base: #070707;
+  --bg-elevated: #12110e;
+  --bg-bar: linear-gradient(180deg, rgba(24, 21, 16, 0.96) 0%, rgba(12, 11, 9, 0.96) 100%);
+  --bg-hero: radial-gradient(ellipse 90% 80% at 50% 0%, rgba(44, 36, 18, 0.65), rgba(10, 9, 8, 0.97) 85%);
+  --bg-card: linear-gradient(180deg, rgba(22, 20, 16, 0.95) 0%, rgba(11, 10, 8, 0.97) 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(16, 15, 13, 0.76) 0%, rgba(9, 9, 8, 0.82) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #4d3b10 0%, #211907 60%, #100d05 100%);
+  --border-subtle: rgba(212, 175, 55, 0.3);
+  --border-active: #e6c15a;
+  --text-primary: #fffdf7;
+  --text-secondary: #dfd6be;
+  --text-muted: #968c74;
+  --clock-grad: linear-gradient(180deg, #fff9e6 25%, #e6c15a 100%);
+  --accent-gold: #e6c15a;
+  --accent-gold-soft: rgba(230, 193, 90, 0.18);
+  --accent-emerald: #d4af37;
+  --accent-emerald-soft: rgba(212, 175, 55, 0.16);
+  --iqama-bg: rgba(230, 193, 90, 0.16);
+  --iqama-text: #f7e199;
+  --iqama-active-bg: #e6c15a;
+  --iqama-active-text: #0b0904;
+  --shadow-active: 0 22px 55px -10px rgba(230, 193, 90, 0.42), 0 0 0 1px #e6c15a;
+}
+
+/* 7. القبة الخضراء (أخضر نبوي غني وعاجي دافئ) */
+html[data-theme="nabawi"] {
+  --bg-base: #061b10;
+  --bg-elevated: #0c2c1b;
+  --bg-bar: linear-gradient(180deg, rgba(16, 56, 34, 0.94) 0%, rgba(8, 32, 19, 0.92) 100%);
+  --bg-hero: radial-gradient(ellipse 90% 80% at 50% 0%, rgba(22, 82, 48, 0.72), rgba(8, 30, 18, 0.94) 85%);
+  --bg-card: linear-gradient(180deg, rgba(15, 52, 31, 0.92) 0%, rgba(8, 29, 17, 0.95) 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(10, 35, 21, 0.74) 0%, rgba(6, 22, 13, 0.8) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #157342 0%, #0b3e23 62%, #072816 100%);
+  --border-subtle: rgba(234, 210, 140, 0.25);
+  --border-active: #f0d27a;
+  --text-primary: #ffffff;
+  --text-secondary: #cde8d8;
+  --text-muted: #82b097;
+  --clock-grad: linear-gradient(180deg, #ffffff 30%, #e7f6ec 100%);
+  --accent-gold: #f0d27a;
+  --accent-gold-soft: rgba(240, 210, 122, 0.17);
+  --accent-emerald: #4ade80;
+  --accent-emerald-soft: rgba(74, 222, 128, 0.16);
+  --iqama-bg: rgba(240, 210, 122, 0.15);
+  --iqama-text: #fef08a;
+  --iqama-active-bg: #f0d27a;
+  --iqama-active-text: #062112;
+  --shadow-active: 0 22px 55px -10px rgba(74, 222, 128, 0.32), 0 0 0 1px #f0d27a;
+}
+
+/* 8. غروب الطاسيلي (بني صحراوي دافئ وذهبي الغروب) */
+html[data-theme="tassili"] {
+  --bg-base: #190e08;
+  --bg-elevated: #29170d;
+  --bg-bar: linear-gradient(180deg, rgba(54, 30, 17, 0.94) 0%, rgba(30, 16, 9, 0.92) 100%);
+  --bg-hero: radial-gradient(ellipse 90% 80% at 50% 0%, rgba(88, 46, 22, 0.72), rgba(29, 15, 8, 0.95) 85%);
+  --bg-card: linear-gradient(180deg, rgba(50, 27, 15, 0.92) 0%, rgba(27, 14, 8, 0.95) 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(35, 19, 11, 0.74) 0%, rgba(22, 12, 7, 0.8) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #8c4116 0%, #4a210b 62%, #291206 100%);
+  --border-subtle: rgba(251, 146, 60, 0.28);
+  --border-active: #fb923c;
+  --text-primary: #fff9f2;
+  --text-secondary: #f2d8c2;
+  --text-muted: #b59279;
+  --clock-grad: linear-gradient(180deg, #ffffff 30%, #fed7aa 100%);
+  --accent-gold: #fb923c;
+  --accent-gold-soft: rgba(251, 146, 60, 0.18);
+  --accent-emerald: #fbbf24;
+  --accent-emerald-soft: rgba(251, 191, 36, 0.16);
+  --iqama-bg: rgba(251, 146, 60, 0.16);
+  --iqama-text: #fed7aa;
+  --iqama-active-bg: #fb923c;
+  --iqama-active-text: #1c0c04;
+  --shadow-active: 0 22px 55px -10px rgba(251, 146, 60, 0.38), 0 0 0 1px #fb923c;
+}
+
+/* 9. فسيفساء تلمسان (فيروزي طاووسي ونحاسي ذهبي) */
+html[data-theme="andalus-teal"] {
+  --bg-base: #04161a;
+  --bg-elevated: #08262d;
+  --bg-bar: linear-gradient(180deg, rgba(12, 52, 61, 0.94) 0%, rgba(6, 29, 35, 0.92) 100%);
+  --bg-hero: radial-gradient(ellipse 90% 80% at 50% 0%, rgba(16, 76, 89, 0.72), rgba(6, 27, 32, 0.95) 85%);
+  --bg-card: linear-gradient(180deg, rgba(11, 48, 56, 0.92) 0%, rgba(6, 26, 31, 0.95) 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(8, 33, 39, 0.74) 0%, rgba(5, 20, 24, 0.8) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #0f6875 0%, #083942 62%, #052329 100%);
+  --border-subtle: rgba(45, 212, 191, 0.26);
+  --border-active: #2dd4bf;
+  --text-primary: #f5ffff;
+  --text-secondary: #c2e7eb;
+  --text-muted: #76a6ad;
+  --clock-grad: linear-gradient(180deg, #ffffff 30%, #99f6e4 100%);
+  --accent-gold: #f5b971;
+  --accent-gold-soft: rgba(245, 185, 113, 0.18);
+  --accent-emerald: #2dd4bf;
+  --accent-emerald-soft: rgba(45, 212, 191, 0.16);
+  --iqama-bg: rgba(45, 212, 191, 0.16);
+  --iqama-text: #99f6e4;
+  --iqama-active-bg: #f5b971;
+  --iqama-active-text: #04191e;
+  --shadow-active: 0 22px 55px -10px rgba(45, 212, 191, 0.36), 0 0 0 1px #2dd4bf;
+}
+
+/* 10. ليل قسنطينة (بنفسجي ملكي ليلي وذهبي شمباني) */
+html[data-theme="amethyst"] {
+  --bg-base: #10081c;
+  --bg-elevated: #1c1030;
+  --bg-bar: linear-gradient(180deg, rgba(37, 20, 64, 0.94) 0%, rgba(20, 10, 36, 0.92) 100%);
+  --bg-hero: radial-gradient(ellipse 90% 80% at 50% 0%, rgba(58, 30, 99, 0.72), rgba(19, 10, 34, 0.95) 85%);
+  --bg-card: linear-gradient(180deg, rgba(35, 19, 61, 0.92) 0%, rgba(19, 10, 34, 0.95) 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(24, 13, 42, 0.74) 0%, rgba(15, 8, 26, 0.8) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #5b21b6 0%, #311263 62%, #1d0b3b 100%);
+  --border-subtle: rgba(233, 213, 255, 0.22);
+  --border-active: #e9b949;
+  --text-primary: #fbf8ff;
+  --text-secondary: #dfd0f5;
+  --text-muted: #9882ba;
+  --clock-grad: linear-gradient(180deg, #ffffff 30%, #e9d5ff 100%);
+  --accent-gold: #f0c969;
+  --accent-gold-soft: rgba(240, 201, 105, 0.18);
+  --accent-emerald: #c084fc;
+  --accent-emerald-soft: rgba(192, 132, 252, 0.16);
+  --iqama-bg: rgba(240, 201, 105, 0.16);
+  --iqama-text: #fde68a;
+  --iqama-active-bg: #f0c969;
+  --iqama-active-text: #160929;
+  --shadow-active: 0 22px 55px -10px rgba(192, 132, 252, 0.38), 0 0 0 1px #f0c969;
+}
+
+/* 11. رمال غرداية (قالب نهاري دافئ بتباين عالٍ) */
+html[data-theme="sand-day"] {
+  --bg-base: #efe6d5;
+  --bg-elevated: #faf5eb;
+  --bg-bar: linear-gradient(180deg, #fcf9f2 0%, #f3ead8 100%);
+  --bg-hero: linear-gradient(180deg, #fdfaf4 0%, #f4ebd9 100%);
+  --bg-card: linear-gradient(180deg, #fdfaf4 0%, #f1e6d2 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(232, 219, 198, 0.85) 0%, rgba(221, 206, 181, 0.9) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #7c3aed 0%, #4c1d95 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #78350f 0%, #451a03 100%);
+  --border-subtle: rgba(120, 53, 15, 0.22);
+  --border-active: #d97706;
+  --text-primary: #291509;
+  --text-secondary: #5c3a21;
+  --text-muted: #8a6448;
+  --clock-grad: linear-gradient(180deg, #451a03 0%, #78350f 100%);
+  --accent-gold: #b45309;
+  --accent-gold-soft: rgba(180, 83, 9, 0.14);
+  --accent-emerald: #92400e;
+  --accent-emerald-soft: rgba(146, 64, 14, 0.12);
+  --iqama-bg: rgba(120, 53, 15, 0.12);
+  --iqama-text: #78350f;
+  --iqama-active-bg: #fbbf24;
+  --iqama-active-text: #291002;
+  --shadow-active: 0 20px 45px -10px rgba(120, 53, 15, 0.36), 0 0 0 2px #fbbf24;
+}
+
+/* 12. لؤلؤة وهران (قالب نهاري أبيض لؤلؤي وأزرق ملكي) */
+html[data-theme="pearl-blue"] {
+  --bg-base: #eaf1f8;
+  --bg-elevated: #ffffff;
+  --bg-bar: linear-gradient(180deg, #ffffff 0%, #f1f6fc 100%);
+  --bg-hero: linear-gradient(180deg, #ffffff 0%, #eff5fb 100%);
+  --bg-card: linear-gradient(180deg, #ffffff 0%, #edf4fb 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(226, 236, 246, 0.85) 0%, rgba(215, 228, 242, 0.9) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #1e40af 0%, #172554 100%);
+  --border-subtle: rgba(30, 64, 175, 0.18);
+  --border-active: #0284c7;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --clock-grad: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+  --accent-gold: #0369a1;
+  --accent-gold-soft: rgba(3, 105, 161, 0.12);
+  --accent-emerald: #0284c7;
+  --accent-emerald-soft: rgba(2, 132, 199, 0.12);
+  --iqama-bg: rgba(3, 105, 161, 0.11);
+  --iqama-text: #0c4a6e;
+  --iqama-active-bg: #38bdf8;
+  --iqama-active-text: #082f49;
+  --shadow-active: 0 20px 45px -10px rgba(30, 64, 175, 0.34), 0 0 0 2px #38bdf8;
+}
+
+/* 13. قبة الصخرة — القدس الشريف (لازوردي مقدسي وذهب القبة المشرفة) */
+html[data-theme="aqsa"] {
+  --bg-base: #061426;
+  --bg-elevated: #0b223e;
+  --bg-bar: linear-gradient(180deg, rgba(13, 41, 74, 0.94) 0%, rgba(7, 23, 44, 0.92) 100%);
+  --bg-hero: radial-gradient(ellipse 90% 80% at 50% 0%, rgba(19, 62, 110, 0.72), rgba(7, 22, 42, 0.95) 85%);
+  --bg-card: linear-gradient(180deg, rgba(12, 38, 69, 0.92) 0%, rgba(7, 21, 40, 0.96) 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(9, 27, 50, 0.74) 0%, rgba(5, 16, 31, 0.8) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #5c4308 0%, #173459 58%, #0a1f3b 100%);
+  --border-subtle: rgba(245, 197, 66, 0.28);
+  --border-active: #f5c542;
+  --text-primary: #ffffff;
+  --text-secondary: #d2e4f7;
+  --text-muted: #7fa2c9;
+  --clock-grad: linear-gradient(180deg, #fffdf0 25%, #f5c542 100%);
+  --accent-gold: #f5c542;
+  --accent-gold-soft: rgba(245, 197, 66, 0.18);
+  --accent-emerald: #2dd4bf;
+  --accent-emerald-soft: rgba(45, 212, 191, 0.16);
+  --iqama-bg: rgba(245, 197, 66, 0.16);
+  --iqama-text: #fde68a;
+  --iqama-active-bg: #f5c542;
+  --iqama-active-text: #07172b;
+  --shadow-active: 0 22px 55px -10px rgba(245, 197, 66, 0.42), 0 0 0 1px #f5c542;
+}
+
+/* 14. جامع قرطبة (قرميدي أندلسي عتيق وذهبي دافئ) */
+html[data-theme="cordoba"] {
+  --bg-base: #1b0b08;
+  --bg-elevated: #2c130e;
+  --bg-bar: linear-gradient(180deg, rgba(58, 23, 16, 0.94) 0%, rgba(32, 12, 8, 0.92) 100%);
+  --bg-hero: radial-gradient(ellipse 90% 80% at 50% 0%, rgba(92, 34, 23, 0.72), rgba(30, 12, 8, 0.95) 85%);
+  --bg-card: linear-gradient(180deg, rgba(53, 21, 15, 0.92) 0%, rgba(28, 11, 8, 0.96) 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(38, 15, 11, 0.74) 0%, rgba(22, 8, 6, 0.8) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #8a2c17 0%, #4d170c 60%, #2a0d07 100%);
+  --border-subtle: rgba(240, 196, 117, 0.28);
+  --border-active: #f0c475;
+  --text-primary: #fff8f0;
+  --text-secondary: #f0d4c7;
+  --text-muted: #b58d7c;
+  --clock-grad: linear-gradient(180deg, #ffffff 30%, #f5d8a0 100%);
+  --accent-gold: #f0c475;
+  --accent-gold-soft: rgba(240, 196, 117, 0.18);
+  --accent-emerald: #f59e0b;
+  --accent-emerald-soft: rgba(245, 158, 11, 0.16);
+  --iqama-bg: rgba(240, 196, 117, 0.16);
+  --iqama-text: #fde68a;
+  --iqama-active-bg: #f0c475;
+  --iqama-active-text: #240b06;
+  --shadow-active: 0 22px 55px -10px rgba(240, 196, 117, 0.38), 0 0 0 1px #f0c475;
+}
+
+/* 15. جامع القيروان (زيتوني مغاربي عريق وذهب شمس المغرب العربي) */
+html[data-theme="qayrawan"] {
+  --bg-base: #10170a;
+  --bg-elevated: #1b2612;
+  --bg-bar: linear-gradient(180deg, rgba(35, 49, 23, 0.94) 0%, rgba(19, 27, 12, 0.92) 100%);
+  --bg-hero: radial-gradient(ellipse 90% 80% at 50% 0%, rgba(54, 76, 34, 0.7), rgba(18, 25, 11, 0.95) 85%);
+  --bg-card: linear-gradient(180deg, rgba(32, 45, 21, 0.92) 0%, rgba(17, 25, 11, 0.96) 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(23, 33, 15, 0.74) 0%, rgba(14, 20, 9, 0.8) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #4d6b22 0%, #2a3b12 62%, #18220a 100%);
+  --border-subtle: rgba(232, 190, 90, 0.28);
+  --border-active: #e8be5a;
+  --text-primary: #fbfdf7;
+  --text-secondary: #dbe6cc;
+  --text-muted: #93a67c;
+  --clock-grad: linear-gradient(180deg, #ffffff 30%, #f0e2b6 100%);
+  --accent-gold: #e8be5a;
+  --accent-gold-soft: rgba(232, 190, 90, 0.18);
+  --accent-emerald: #a3e635;
+  --accent-emerald-soft: rgba(163, 230, 53, 0.14);
+  --iqama-bg: rgba(232, 190, 90, 0.16);
+  --iqama-text: #fef08a;
+  --iqama-active-bg: #e8be5a;
+  --iqama-active-text: #121a08;
+  --shadow-active: 0 22px 55px -10px rgba(232, 190, 90, 0.36), 0 0 0 1px #e8be5a;
+}
+
+/* 16. الجامع الأزهر (برونزي فاطمي وقور وكهرمان ذهبي) */
+html[data-theme="azhar"] {
+  --bg-base: #141210;
+  --bg-elevated: #221e1a;
+  --bg-bar: linear-gradient(180deg, rgba(44, 39, 34, 0.94) 0%, rgba(24, 21, 18, 0.94) 100%);
+  --bg-hero: radial-gradient(ellipse 90% 80% at 50% 0%, rgba(68, 58, 46, 0.68), rgba(22, 19, 16, 0.95) 85%);
+  --bg-card: linear-gradient(180deg, rgba(41, 36, 31, 0.92) 0%, rgba(22, 19, 16, 0.96) 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(29, 26, 22, 0.75) 0%, rgba(18, 16, 14, 0.82) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #6b4e1e 0%, #3a2a10 62%, #211809 100%);
+  --border-subtle: rgba(242, 184, 75, 0.26);
+  --border-active: #f2b84b;
+  --text-primary: #fdfbf7;
+  --text-secondary: #e2d8cb;
+  --text-muted: #9e9182;
+  --clock-grad: linear-gradient(180deg, #ffffff 30%, #f5deb3 100%);
+  --accent-gold: #f2b84b;
+  --accent-gold-soft: rgba(242, 184, 75, 0.18);
+  --accent-emerald: #e0a94c;
+  --accent-emerald-soft: rgba(224, 169, 76, 0.16);
+  --iqama-bg: rgba(242, 184, 75, 0.16);
+  --iqama-text: #fde68a;
+  --iqama-active-bg: #f2b84b;
+  --iqama-active-text: #1c1408;
+  --shadow-active: 0 22px 55px -10px rgba(242, 184, 75, 0.38), 0 0 0 1px #f2b84b;
+}
+
+/* 17. المسجد الأزرق — إسطنبول (خزف إزنيق كوبالت وفيروزي عثماني) */
+html[data-theme="sultan-ahmet"] {
+  --bg-base: #061626;
+  --bg-elevated: #0b2640;
+  --bg-bar: linear-gradient(180deg, rgba(13, 47, 79, 0.94) 0%, rgba(7, 26, 46, 0.92) 100%);
+  --bg-hero: radial-gradient(ellipse 90% 80% at 50% 0%, rgba(18, 72, 118, 0.72), rgba(7, 24, 42, 0.95) 85%);
+  --bg-card: linear-gradient(180deg, rgba(12, 44, 74, 0.92) 0%, rgba(7, 24, 42, 0.96) 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(9, 31, 53, 0.74) 0%, rgba(5, 18, 32, 0.8) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #0e6f8c 0%, #093d54 62%, #062536 100%);
+  --border-subtle: rgba(56, 217, 192, 0.28);
+  --border-active: #38d9c0;
+  --text-primary: #f7fcff;
+  --text-secondary: #cde7f5;
+  --text-muted: #7aa5c2;
+  --clock-grad: linear-gradient(180deg, #ffffff 30%, #a5f3fc 100%);
+  --accent-gold: #f3c868;
+  --accent-gold-soft: rgba(243, 200, 104, 0.18);
+  --accent-emerald: #38d9c0;
+  --accent-emerald-soft: rgba(56, 217, 192, 0.16);
+  --iqama-bg: rgba(56, 217, 192, 0.16);
+  --iqama-text: #a5f3fc;
+  --iqama-active-bg: #38d9c0;
+  --iqama-active-text: #051c26;
+  --shadow-active: 0 22px 55px -10px rgba(56, 217, 192, 0.4), 0 0 0 1px #38d9c0;
+}
+
+/* 18. الجامع الأموي — دمشق (جوزي دمشقي وفسيفساء زمردية ذهبية) */
+html[data-theme="umayyad"] {
+  --bg-base: #150f0a;
+  --bg-elevated: #241911;
+  --bg-bar: linear-gradient(180deg, rgba(46, 33, 22, 0.94) 0%, rgba(25, 18, 12, 0.94) 100%);
+  --bg-hero: radial-gradient(ellipse 90% 80% at 50% 0%, rgba(72, 51, 32, 0.7), rgba(23, 16, 11, 0.95) 85%);
+  --bg-card: linear-gradient(180deg, rgba(42, 30, 20, 0.92) 0%, rgba(22, 16, 11, 0.96) 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(30, 21, 14, 0.74) 0%, rgba(18, 13, 9, 0.8) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #145c44 0%, #2b2013 65%, #1a130b 100%);
+  --border-subtle: rgba(217, 179, 95, 0.28);
+  --border-active: #d9b35f;
+  --text-primary: #fdfaf3;
+  --text-secondary: #e5d7c1;
+  --text-muted: #9e8c73;
+  --clock-grad: linear-gradient(180deg, #ffffff 30%, #ebd4a0 100%);
+  --accent-gold: #d9b35f;
+  --accent-gold-soft: rgba(217, 179, 95, 0.18);
+  --accent-emerald: #34d399;
+  --accent-emerald-soft: rgba(52, 211, 153, 0.16);
+  --iqama-bg: rgba(217, 179, 95, 0.16);
+  --iqama-text: #fde68a;
+  --iqama-active-bg: #d9b35f;
+  --iqama-active-text: #1c140b;
+  --shadow-active: 0 22px 55px -10px rgba(217, 179, 95, 0.36), 0 0 0 1px #d9b35f;
+}
+
+/* 19. ليالي رمضان المباركة (نيلي ليلي مرصّع ووهج فوانيس ذهبية) */
+html[data-theme="ramadan-night"] {
+  --bg-base: #070b21;
+  --bg-elevated: #0f163b;
+  --bg-bar: linear-gradient(180deg, rgba(20, 29, 74, 0.94) 0%, rgba(10, 15, 42, 0.94) 100%);
+  --bg-hero: radial-gradient(ellipse 90% 80% at 50% 0%, rgba(33, 47, 114, 0.72), rgba(9, 14, 38, 0.96) 85%);
+  --bg-card: linear-gradient(180deg, rgba(18, 27, 68, 0.92) 0%, rgba(9, 14, 38, 0.96) 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(13, 19, 48, 0.74) 0%, rgba(7, 11, 29, 0.8) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #3730a3 0%, #1e1b66 60%, #100f3d 100%);
+  --border-subtle: rgba(255, 209, 102, 0.28);
+  --border-active: #ffd166;
+  --text-primary: #ffffff;
+  --text-secondary: #d8dff8;
+  --text-muted: #8492c7;
+  --clock-grad: linear-gradient(180deg, #ffffff 25%, #ffd166 100%);
+  --accent-gold: #ffd166;
+  --accent-gold-soft: rgba(255, 209, 102, 0.2);
+  --accent-emerald: #818cf8;
+  --accent-emerald-soft: rgba(129, 140, 248, 0.18);
+  --iqama-bg: rgba(255, 209, 102, 0.18);
+  --iqama-text: #ffe59e;
+  --iqama-active-bg: #ffd166;
+  --iqama-active-text: #0a0f2c;
+  --shadow-active: 0 22px 55px -10px rgba(255, 209, 102, 0.42), 0 0 0 1px #ffd166;
+}
+
+/* 20. رخام الحرم المكي (قالب نهاري أبيض ناصع بلمسة كسوة وذهب) */
+html[data-theme="makkah-marble"] {
+  --bg-base: #eef1f4;
+  --bg-elevated: #ffffff;
+  --bg-bar: linear-gradient(180deg, #ffffff 0%, #f4f6f8 100%);
+  --bg-hero: linear-gradient(180deg, #ffffff 0%, #f3f5f8 100%);
+  --bg-card: linear-gradient(180deg, #ffffff 0%, #f2f4f7 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(230, 234, 240, 0.88) 0%, rgba(220, 225, 232, 0.92) 100%);
+  --bg-card-active: radial-gradient(ellipse 100% 80% at 50% 0%, #241f14 0%, #0f0d09 100%);
+  --border-subtle: rgba(184, 134, 11, 0.24);
+  --border-active: #c8961e;
+  --text-primary: #111317;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+  --clock-grad: linear-gradient(180deg, #111317 0%, #3a2d0d 100%);
+  --accent-gold: #a87908;
+  --accent-gold-soft: rgba(184, 134, 11, 0.12);
+  --accent-emerald: #1f2937;
+  --accent-emerald-soft: rgba(31, 41, 55, 0.1);
+  --iqama-bg: rgba(184, 134, 11, 0.13);
+  --iqama-text: #7c5806;
+  --iqama-active-bg: #e6c15a;
+  --iqama-active-text: #0f0d09;
+  --shadow-active: 0 20px 45px -10px rgba(17, 19, 23, 0.36), 0 0 0 2px #e6c15a;
+}
+
+/* ==========================================================================
+   6 قوالب ذات خلفية بيضاء كاملة (#FFFFFF) مع تغيير لون الخط والزخارف بالكامل
+   ========================================================================== */
+
+/* 21. بياض زمردي (خلفية بيضاء ناصعة + خط زمردي ملكي) */
+html[data-theme="white-emerald"] {
+  --bg-base: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-bar: linear-gradient(180deg, #ffffff 0%, #f8fdfb 100%);
+  --bg-hero: transparent;
+  --bg-card: linear-gradient(180deg, #ffffff 0%, #f6fbf8 100%);
+  --bg-card-past: linear-gradient(180deg, #ffffff 0%, #f4f7f5 100%);
+  --bg-card-active: linear-gradient(180deg, #065f46 0%, #043d2d 100%);
+  --border-subtle: rgba(6, 95, 70, 0.28);
+  --border-active: #047857;
+  --text-primary: #064e3b;
+  --text-secondary: #047857;
+  --text-muted: #3b7a67;
+  --clock-grad: linear-gradient(180deg, #064e3b 0%, #047857 100%);
+  --accent-gold: #047857;
+  --accent-gold-soft: rgba(4, 120, 87, 0.1);
+  --accent-emerald: #059669;
+  --accent-emerald-soft: rgba(5, 150, 105, 0.12);
+  --iqama-bg: rgba(6, 95, 70, 0.1);
+  --iqama-text: #064e3b;
+  --iqama-active-bg: #f4c95d;
+  --iqama-active-text: #042f23;
+  --shadow-active: 0 18px 40px -10px rgba(6, 78, 59, 0.35), 0 0 0 2px #047857;
+}
+
+/* 22. بياض وحبر أسود فاحم (أعلى تباين ممكن 21:1 للمساجد المضيئة) */
+html[data-theme="white-obsidian"] {
+  --bg-base: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-bar: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+  --bg-hero: transparent;
+  --bg-card: linear-gradient(180deg, #ffffff 0%, #f9f9f9 100%);
+  --bg-card-past: linear-gradient(180deg, #ffffff 0%, #f5f5f5 100%);
+  --bg-card-active: linear-gradient(180deg, #111111 0%, #000000 100%);
+  --border-subtle: rgba(15, 15, 15, 0.24);
+  --border-active: #000000;
+  --text-primary: #09090b;
+  --text-secondary: #27272a;
+  --text-muted: #52525b;
+  --clock-grad: linear-gradient(180deg, #000000 0%, #27272a 100%);
+  --accent-gold: #b45309;
+  --accent-gold-soft: rgba(180, 83, 9, 0.1);
+  --accent-emerald: #09090b;
+  --accent-emerald-soft: rgba(9, 9, 11, 0.08);
+  --iqama-bg: rgba(9, 9, 11, 0.08);
+  --iqama-text: #09090b;
+  --iqama-active-bg: #f4c95d;
+  --iqama-active-text: #09090b;
+  --shadow-active: 0 18px 40px -10px rgba(0, 0, 0, 0.32), 0 0 0 2px #000000;
+}
+
+/* 23. بياض أزرق ملكي (خلفية بيضاء كاملة + خط أزرق كحلي عميق) */
+html[data-theme="white-royal-blue"] {
+  --bg-base: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-bar: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+  --bg-hero: transparent;
+  --bg-card: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+  --bg-card-past: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
+  --bg-card-active: linear-gradient(180deg, #1e3a8a 0%, #172554 100%);
+  --border-subtle: rgba(30, 58, 138, 0.26);
+  --border-active: #1d4ed8;
+  --text-primary: #172554;
+  --text-secondary: #1e40af;
+  --text-muted: #4768a8;
+  --clock-grad: linear-gradient(180deg, #172554 0%, #1d4ed8 100%);
+  --accent-gold: #1d4ed8;
+  --accent-gold-soft: rgba(29, 78, 216, 0.1);
+  --accent-emerald: #0284c7;
+  --accent-emerald-soft: rgba(2, 132, 199, 0.12);
+  --iqama-bg: rgba(29, 78, 216, 0.1);
+  --iqama-text: #172554;
+  --iqama-active-bg: #38bdf8;
+  --iqama-active-text: #0c1b44;
+  --shadow-active: 0 18px 40px -10px rgba(30, 58, 138, 0.34), 0 0 0 2px #1d4ed8;
+}
+
+/* 24. بياض وعنابي أندلسي (خلفية بيضاء كاملة + خط عنابي ياقوتي) */
+html[data-theme="white-burgundy"] {
+  --bg-base: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-bar: linear-gradient(180deg, #ffffff 0%, #fff8f9 100%);
+  --bg-hero: transparent;
+  --bg-card: linear-gradient(180deg, #ffffff 0%, #fdf6f7 100%);
+  --bg-card-past: linear-gradient(180deg, #ffffff 0%, #f9f4f5 100%);
+  --bg-card-active: linear-gradient(180deg, #881337 0%, #4c0519 100%);
+  --border-subtle: rgba(136, 19, 55, 0.26);
+  --border-active: #9f1239;
+  --text-primary: #5c0a21;
+  --text-secondary: #881337;
+  --text-muted: #9e4b62;
+  --clock-grad: linear-gradient(180deg, #4c0519 0%, #9f1239 100%);
+  --accent-gold: #9f1239;
+  --accent-gold-soft: rgba(159, 18, 57, 0.1);
+  --accent-emerald: #be123c;
+  --accent-emerald-soft: rgba(190, 18, 60, 0.1);
+  --iqama-bg: rgba(136, 19, 55, 0.1);
+  --iqama-text: #5c0a21;
+  --iqama-active-bg: #f4c95d;
+  --iqama-active-text: #3d0413;
+  --shadow-active: 0 18px 40px -10px rgba(136, 19, 55, 0.34), 0 0 0 2px #9f1239;
+}
+
+/* 25. بياض وفيروزي تلمساني (خلفية بيضاء كاملة + خط فيروزي داكن) */
+html[data-theme="white-teal"] {
+  --bg-base: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-bar: linear-gradient(180deg, #ffffff 0%, #f4fcfc 100%);
+  --bg-hero: transparent;
+  --bg-card: linear-gradient(180deg, #ffffff 0%, #f2fafa 100%);
+  --bg-card-past: linear-gradient(180deg, #ffffff 0%, #f3f7f7 100%);
+  --bg-card-active: linear-gradient(180deg, #115e59 0%, #083344 100%);
+  --border-subtle: rgba(15, 118, 110, 0.26);
+  --border-active: #0f766e;
+  --text-primary: #083344;
+  --text-secondary: #0f766e;
+  --text-muted: #458588;
+  --clock-grad: linear-gradient(180deg, #083344 0%, #0f766e 100%);
+  --accent-gold: #0f766e;
+  --accent-gold-soft: rgba(15, 118, 110, 0.1);
+  --accent-emerald: #0d9488;
+  --accent-emerald-soft: rgba(13, 148, 136, 0.12);
+  --iqama-bg: rgba(15, 118, 110, 0.1);
+  --iqama-text: #083344;
+  --iqama-active-bg: #f5b971;
+  --iqama-active-text: #04222b;
+  --shadow-active: 0 18px 40px -10px rgba(15, 118, 110, 0.34), 0 0 0 2px #0f766e;
+}
+
+/* 26. بياض وبنفسجي ملكي (خلفية بيضاء كاملة + خط بنفسجي عميق) */
+html[data-theme="white-purple"] {
+  --bg-base: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-bar: linear-gradient(180deg, #ffffff 0%, #faf7ff 100%);
+  --bg-hero: transparent;
+  --bg-card: linear-gradient(180deg, #ffffff 0%, #f8f4ff 100%);
+  --bg-card-past: linear-gradient(180deg, #ffffff 0%, #f6f4fa 100%);
+  --bg-card-active: linear-gradient(180deg, #5b21b6 0%, #3b0764 100%);
+  --border-subtle: rgba(91, 33, 182, 0.26);
+  --border-active: #6d28d9;
+  --text-primary: #3b0764;
+  --text-secondary: #5b21b6;
+  --text-muted: #7e5ca8;
+  --clock-grad: linear-gradient(180deg, #3b0764 0%, #6d28d9 100%);
+  --accent-gold: #6d28d9;
+  --accent-gold-soft: rgba(109, 40, 217, 0.1);
+  --accent-emerald: #7c3aed;
+  --accent-emerald-soft: rgba(124, 58, 237, 0.12);
+  --iqama-bg: rgba(91, 33, 182, 0.1);
+  --iqama-text: #3b0764;
+  --iqama-active-bg: #f4c95d;
+  --iqama-active-text: #270545;
+  --shadow-active: 0 18px 40px -10px rgba(91, 33, 182, 0.34), 0 0 0 2px #6d28d9;
+}
+
+/* قواعد التباين الموحدة للقوالب النهارية والبيضاء الكاملة */
+html[data-theme="ivory"] .prayer-card.is-next,
+html[data-theme="sand-day"] .prayer-card.is-next,
+html[data-theme="pearl-blue"] .prayer-card.is-next,
+html[data-theme="makkah-marble"] .prayer-card.is-next,
+html[data-theme^="white-"] .prayer-card.is-next {
+  color: #ffffff;
+}
+html[data-theme="ivory"] .prayer-card.is-next .prayer-name,
+html[data-theme="ivory"] .prayer-card.is-next .prayer-adhan,
+html[data-theme="sand-day"] .prayer-card.is-next .prayer-name,
+html[data-theme="sand-day"] .prayer-card.is-next .prayer-adhan,
+html[data-theme="pearl-blue"] .prayer-card.is-next .prayer-name,
+html[data-theme="pearl-blue"] .prayer-card.is-next .prayer-adhan,
+html[data-theme="makkah-marble"] .prayer-card.is-next .prayer-name,
+html[data-theme="makkah-marble"] .prayer-card.is-next .prayer-adhan,
+html[data-theme^="white-"] .prayer-card.is-next .prayer-name,
+html[data-theme^="white-"] .prayer-card.is-next .prayer-adhan,
+html[data-theme^="white-"] .prayer-card.is-next .prayer-icon {
+  color: #ffffff;
+}
+html[data-theme^="white-"] .prayer-card.is-next .prayer-icon {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.14);
+}
+html[data-theme="ivory"] .prayer-card.is-next .prayer-status-badge,
+html[data-theme="sand-day"] .prayer-card.is-next .prayer-status-badge,
+html[data-theme="pearl-blue"] .prayer-card.is-next .prayer-status-badge,
+html[data-theme="makkah-marble"] .prayer-card.is-next .prayer-status-badge,
+html[data-theme^="white-"] .prayer-card.is-next .prayer-status-badge {
+  background: var(--iqama-active-bg);
+  color: var(--iqama-active-text);
+}
+html[data-theme^="white-"] .bg-glow {
+  background: none !important;
+}
+html[data-theme^="white-"] .bg-pattern {
+  opacity: 0.045;
+}
+html[data-theme^="white-"] .linear-progress-track,
+html[data-theme^="white-"] .arc-track {
+  background: rgba(15, 23, 42, 0.12);
+}
+html[data-theme^="white-"] .prayer-status-badge {
+  background: var(--accent-gold-soft);
+  color: var(--text-secondary);
+}
+html[data-theme^="white-"] .prayer-card.is-past {
+  opacity: 0.82;
+  border-color: var(--border-subtle);
+}
+html[data-theme="ivory"] .clock-time,
+html[data-theme="sand-day"] .clock-time,
+html[data-theme="pearl-blue"] .clock-time,
+html[data-theme="makkah-marble"] .clock-time,
+html[data-theme^="white-"] .clock-time {
+  filter: none;
+}
+html[data-theme="ivory"] .ctrl-btn,
+html[data-theme="sand-day"] .ctrl-btn,
+html[data-theme="pearl-blue"] .ctrl-btn,
+html[data-theme="makkah-marble"] .ctrl-btn,
+html[data-theme^="white-"] .ctrl-btn {
+  background: var(--accent-gold-soft);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+html[data-theme^="white-"] .weather-pill {
+  background: var(--accent-gold-soft);
+  border-color: var(--border-subtle);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.tabular-nums {
+  font-family: var(--font-digits);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* خلفية زليج جزائري-أندلسي أصيل بنجمة ثمانية هندسية دقيقة (SVG) */
+.bg-pattern {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23f4c95d' stroke-width='0.9'%3E%3Cpolygon points='48,6 58,28 82,28 63,43 70,66 48,52 26,66 33,43 14,28 38,28' opacity='0.55'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)' opacity='0.45'/%3E%3Crect x='24' y='24' width='48' height='48' opacity='0.35'/%3E%3Ccircle cx='48' cy='48' r='10' opacity='0.45'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+  z-index: 0;
+}
+
+/* إطار معماري ذهبي رقيق يحيط بشاشة التلفاز كلوحة مسجدية فاخرة */
+.tv-frame-ornament {
+  position: fixed;
+  inset: 8px;
+  border: 1px solid rgba(244, 201, 93, 0.18);
+  border-radius: 22px;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.45);
+}
+html[data-theme="ivory"] .tv-frame-ornament {
+  border-color: rgba(4, 120, 87, 0.22);
+  box-shadow: inset 0 0 40px rgba(4, 120, 87, 0.06);
+}
+
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 45% at 50% 0%, var(--accent-emerald-soft), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, var(--accent-gold-soft), transparent 75%);
+  z-index: 0;
+  transition: background 1.5s ease;
+}
+
+/* هالة السماء الديناميكية حسب وقت اليوم الجزائري دون التأثير على تباين النصوص */
+html[data-sky="fajr"] .bg-glow {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(56, 189, 248, 0.16), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 50% 100%, rgba(244, 201, 93, 0.14), transparent 75%);
+}
+html[data-sky="maghrib"] .bg-glow {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(249, 115, 22, 0.16), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 50% 100%, rgba(244, 201, 93, 0.18), transparent 75%);
+}
+html[data-sky="asr"] .bg-glow {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(234, 179, 8, 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 50% 100%, var(--accent-emerald-soft), transparent 75%);
+}
+
+/* حماية شاشات OLED/TV من الاحتراق عبر إزاحة ميكروية غير محسوسة كل 5 دقائق */
+.tv-stage {
+  transition: transform 2s ease-in-out;
+}
+.tv-stage.pixel-shift-1 { transform: translate(2px, 1px); }
+.tv-stage.pixel-shift-2 { transform: translate(-2px, 2px); }
+.tv-stage.pixel-shift-3 { transform: translate(1px, -2px); }
+
+/* ==========================================================================
+   تخطيط شاشة التلفاز الرئيسي (4 صفوف متوازنة على 100vh بدون تمرير)
+   ========================================================================== */
+.tv-stage {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  height: 100vh;
+  padding: clamp(12px, 1.8vh, 26px) clamp(18px, 2.4vw, 44px);
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: clamp(10px, 1.6vh, 22px);
+}
+
+/* 1. الشريط العلوي الخفيف (بدون ازدحام) */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(8px, 1.05vh, 14px) clamp(16px, 1.8vw, 28px);
+  background: var(--bg-bar);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.mosque-identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1vw, 18px);
+  min-width: 0;
+}
+
+.mosque-emblem {
+  width: clamp(40px, 3.4vw, 58px);
+  height: clamp(40px, 3.4vw, 58px);
+  border-radius: 14px;
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(244, 201, 93, 0.35);
+}
+
+.mosque-emblem svg {
+  width: 72%;
+  height: 72%;
+}
+
+.mosque-name {
+  font-size: clamp(1.2rem, 1.9vw, 2.3rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wilaya-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: clamp(0.8rem, 1vw, 1.25rem);
+  color: var(--text-secondary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* لمسة العلم الجزائري الراقية */
+.dz-flag-bar {
+  display: inline-flex;
+  width: 22px;
+  height: 12px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+.dz-flag-bar span:nth-child(1) { flex: 1; background: #006633; }
+.dz-flag-bar span:nth-child(2) { flex: 1; background: #ffffff; }
+.dz-flag-bar span:nth-child(3) { width: 5px; background: #d21034; }
+
+.dot-sep { opacity: 0.45; }
+.ministry-tag { color: var(--accent-gold); opacity: 0.92; }
+
+/* التاريخ الهجري والميلادي الجزائري */
+.date-cluster {
+  text-align: center;
+  padding: 4px clamp(14px, 2vw, 32px);
+  border-inline: 1px solid var(--border-subtle);
+}
+
+.hijri-date {
+  font-size: clamp(1.15rem, 1.65vw, 2.1rem);
+  font-weight: 900;
+  color: var(--accent-gold);
+  line-height: 1.2;
+}
+
+.gregorian-date {
+  font-size: clamp(0.9rem, 1.15vw, 1.45rem);
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* الشروق وأزرار التحكم */
+.top-right-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(10px, 1vw, 18px);
+}
+
+.shuruq-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent-gold-soft);
+  border: 1px solid rgba(244, 201, 93, 0.3);
+  font-size: clamp(0.95rem, 1.25vw, 1.55rem);
+}
+
+.shuruq-icon { color: var(--accent-gold); font-size: 1.15em; }
+.shuruq-label { color: var(--text-secondary); font-weight: 700; }
+.shuruq-badge strong { color: var(--text-primary); font-weight: 800; }
+
+.tv-controls {
+  display: flex;
+  gap: 8px;
+  transition: opacity 0.5s ease;
+}
+
+body.idle-cursor .tv-controls {
+  opacity: 0.18;
+}
+.tv-controls:hover {
+  opacity: 1 !important;
+}
+
+.ctrl-btn {
+  width: clamp(36px, 2.7vw, 46px);
+  height: clamp(36px, 2.7vw, 46px);
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.ctrl-btn svg { width: 52%; height: 52%; }
+.ctrl-btn:hover, .ctrl-btn:focus-visible {
+  background: var(--accent-gold-soft);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  transform: scale(1.06);
+  outline: none;
+}
+
+/* ==========================================================================
+   2. المنطقة القيادية: الساعة العملاقة + دائرة العد التنازلي للصلاة القادمة
+   ========================================================================== */
+.hero-band {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(14px, 1.8vw, 28px);
+  align-items: stretch;
+  min-height: 0;
+}
+
+.clock-panel,
+.next-prayer-panel {
+  background: var(--bg-hero);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(12px, 1.6vh, 24px) clamp(18px, 2.4vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.clock-panel::before,
+.next-prayer-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+  opacity: 0.75;
+}
+
+.clock-time {
+  display: flex;
+  align-items: baseline;
+  direction: ltr;
+  font-size: clamp(4.8rem, 10.2vw, 12.6rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  background: var(--clock-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.42));
+}
+
+.clock-colon {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: var(--accent-gold);
+  margin: 0 0.04em;
+  animation: pulseColon 1s steps(2, start) infinite;
+}
+
+@keyframes pulseColon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.clock-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-left: clamp(8px, 0.9vw, 18px);
+  gap: 4px;
+}
+
+.clock-seconds {
+  font-size: clamp(1.6rem, 2.8vw, 3.6rem);
+  font-weight: 700;
+  color: var(--accent-gold);
+  background: var(--accent-gold-soft);
+  padding: 2px 10px;
+  border-radius: 10px;
+  line-height: 1.1;
+}
+
+.clock-period {
+  font-family: var(--font-main);
+  font-size: clamp(1rem, 1.5vw, 1.8rem);
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+/* لوحة الصلاة القادمة مع الحلقة الدائرية المبتكرة */
+.next-prayer-panel {
+  justify-content: flex-start;
+  gap: clamp(16px, 2vw, 34px);
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
+  border-color: rgba(244, 201, 93, 0.32);
+}
+
+.ring-wrapper {
+  position: relative;
+  width: clamp(114px, 11.4vw, 180px);
+  height: clamp(114px, 11.4vw, 180px);
+  flex-shrink: 0;
+}
+
+.progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-outer-ticks {
+  fill: none;
+  stroke: rgba(244, 201, 93, 0.25);
+  stroke-width: 2;
+  stroke-dasharray: 2 7;
+}
+
+.ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.09);
+  stroke-width: 10;
+}
+
+html[data-theme="ivory"] .ring-track {
+  stroke: rgba(15, 23, 42, 0.1);
+}
+
+.ring-fill {
+  fill: none;
+  stroke: url(#goldArcGrad);
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-dasharray: 377;
+  stroke-dashoffset: 377;
+  transition: stroke-dashoffset 0.8s ease;
+  filter: drop-shadow(0 0 10px rgba(244, 201, 93, 0.45));
+}
+
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ring-center span {
+  font-size: clamp(1.3rem, 2.1vw, 2.6rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.ring-center small {
+  font-size: clamp(0.7rem, 0.9vw, 1rem);
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.countdown-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  flex: 1;
+}
+
+.next-label-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(1.2rem, 1.9vw, 2.4rem);
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+.live-dot {
+  width: clamp(10px, 0.9vw, 15px);
+  height: clamp(10px, 0.9vw, 15px);
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 0 5px var(--accent-emerald-soft);
+  flex-shrink: 0;
+}
+
+.next-prayer-title {
+  color: var(--accent-gold);
+  font-weight: 900;
+  font-size: 1.15em;
+}
+
+.countdown-timer {
+  direction: ltr;
+  text-align: right;
+  font-size: clamp(3.2rem, 6.2vw, 7.6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  color: var(--accent-gold);
+  margin: 4px 0;
+  text-shadow: 0 4px 20px var(--accent-gold-soft);
+}
+
+.next-sub-row {
+  font-size: clamp(0.95rem, 1.3vw, 1.65rem);
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   3. قسم الصلوات الخمس المبتكر (مصمم للقراءة الفورية من آخر صف في المسجد)
+   ========================================================================== */
+.prayers-section {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.3vh, 18px);
+}
+
+/* شريط المسار الضوئي الفلكي الذهبي فوق رواق الصلوات الخمس */
+.day-arc-bar {
+  position: relative;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  padding: 0 9.5%;
+}
+
+.arc-track {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(244, 201, 93, 0.16);
+  overflow: hidden;
+}
+
+html[data-theme="ivory"] .arc-track {
+  background: rgba(15, 23, 42, 0.14);
+}
+
+.arc-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.7), var(--accent-gold));
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(244, 201, 93, 0.5);
+  transition: width 0.8s ease;
+}
+
+.arc-nodes {
+  position: absolute;
+  inset: 0 9.5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.arc-node {
+  width: 11px;
+  height: 11px;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  background: var(--bg-elevated);
+  border: 2px solid rgba(244, 201, 93, 0.4);
+  transition: all 0.35s ease;
+}
+
+.arc-node.is-past {
+  background: var(--accent-emerald);
+  border-color: var(--accent-emerald);
+}
+
+.arc-node.is-next {
+  width: 16px;
+  height: 16px;
+  background: var(--accent-gold);
+  border-color: #ffffff;
+  box-shadow: 0 0 20px var(--accent-gold), 0 0 8px #ffffff;
+}
+
+/* رواق الأعمدة الخمسة بأقواس المحراب الجزائرية */
+.prayers-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 24px);
+  align-items: stretch;
+}
+
+.prayer-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 26px 26px var(--radius-lg) var(--radius-lg);
+  padding: clamp(16px, 2.2vh, 28px) clamp(10px, 1.2vw, 20px) clamp(14px, 1.8vh, 22px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: clamp(6px, 1vh, 14px);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+  overflow: hidden;
+  min-height: clamp(205px, 34.5vh, 395px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+}
+
+.mihrab-crown {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  color: var(--accent-gold);
+  opacity: 0.3;
+  pointer-events: none;
+}
+.mihrab-crown svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* الصلاة الفائتة: واضحة ومقروءة من الخلف ولكن بنبرة هادئة مميزة عن القادمة */
+.prayer-card.is-past {
+  background: var(--bg-card-past);
+  opacity: 0.76;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* الصلاة القادمة: المحراب المضيء الملكي (مقروء فوراً من 40 متراً) */
+.prayer-card.is-next {
+  background: var(--bg-card-active);
+  border: 2.5px solid var(--border-active);
+  box-shadow: var(--shadow-active);
+  transform: translateY(-9px) scale(1.032);
+  z-index: 3;
+}
+
+.prayer-card.is-next .mihrab-crown {
+  opacity: 0.88;
+}
+
+.prayer-card.is-next::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), #ffffff, var(--accent-gold), transparent);
+}
+
+.prayer-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.prayer-icon {
+  width: clamp(32px, 2.5vw, 44px);
+  height: clamp(32px, 2.5vw, 44px);
+  border-radius: 50%;
+  background: rgba(244, 201, 93, 0.1);
+  border: 1px solid rgba(244, 201, 93, 0.28);
+  color: var(--accent-gold);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.prayer-icon svg {
+  width: 58%;
+  height: 58%;
+}
+.prayer-card.is-next .prayer-icon {
+  background: rgba(244, 201, 93, 0.22);
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 14px rgba(244, 201, 93, 0.35);
+}
+.prayer-card.is-past .prayer-icon {
+  color: var(--text-muted);
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.prayer-status-badge {
+  font-size: clamp(0.75rem, 0.95vw, 1.15rem);
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+}
+
+.prayer-card.is-past .prayer-status-badge {
+  color: var(--accent-emerald);
+  background: var(--accent-emerald-soft);
+}
+
+.prayer-card.is-next .prayer-status-badge {
+  background: var(--accent-gold);
+  color: #061812;
+  animation: softPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes softPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.prayer-name {
+  font-size: clamp(1.65rem, 2.65vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.prayer-card.is-next .prayer-name {
+  color: var(--accent-gold);
+}
+
+/* أرقام وقت الأذان العملاقة (القلب النابض للوضوح من الخلف) */
+.prayer-adhan {
+  direction: ltr;
+  font-size: clamp(2.8rem, 5.1vw, 6.4rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.prayer-card.is-next .prayer-adhan {
+  font-size: clamp(3.1rem, 5.6vw, 7rem);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* كبسولة وقت الإقامة المميزة بوضوح تام عن الأذان */
+.prayer-iqama-pill {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: clamp(6px, 0.85vh, 12px) 12px;
+  border-radius: var(--radius-md);
+  background: var(--iqama-bg);
+  color: var(--iqama-text);
+  font-size: clamp(1rem, 1.45vw, 1.85rem);
+  font-weight: 800;
+}
+
+.prayer-iqama-pill strong {
+  direction: ltr;
+  font-size: 1.12em;
+}
+
+.prayer-card.is-next .prayer-iqama-pill {
+  background: var(--iqama-active-bg);
+  color: var(--iqama-active-text);
+}
+
+/* شريط التقدم أسفل البطاقة النشطة */
+.card-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.card-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent-gold);
+  transition: width 1s linear;
+}
+
+/* وضع الصفوف الخلفية فائق الوضوح (تكبير إضافي للأرقام للمساجد الكبرى) */
+body.backrow-zoom .prayer-adhan {
+  font-size: clamp(3.2rem, 5.9vw, 7.4rem);
+}
+body.backrow-zoom .prayer-card.is-next .prayer-adhan {
+  font-size: clamp(3.6rem, 6.4vw, 8.2rem);
+}
+body.backrow-zoom .prayer-name {
+  font-size: clamp(1.9rem, 3vw, 3.8rem);
+}
+body.backrow-zoom .clock-time {
+  font-size: clamp(5.2rem, 10.8vw, 13.5rem);
+}
+
+/* ==========================================================================
+   4. الشريط السفلي الهادئ
+   ========================================================================== */
+.bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(8px, 1vh, 14px) clamp(14px, 1.5vw, 24px);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.announcement-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.announcement-badge {
+  background: var(--accent-emerald-soft);
+  color: var(--accent-emerald);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: clamp(0.8rem, 0.95vw, 1.15rem);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.announcement-text {
+  font-size: clamp(0.95rem, 1.25vw, 1.55rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.45s ease;
+}
+
+.method-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(0.8rem, 0.95vw, 1.15rem);
+  color: var(--text-muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.jumuah-chip {
+  background: var(--accent-gold);
+  color: #061812;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-weight: 900;
+}
+
+/* ==========================================================================
+   الشاشات التلقائية الكاملة لأوضاع المسجد (الأذان / الإقامة / الصلاة / الأذكار)
+   ========================================================================== */
+.hidden {
+  display: none !important;
+}
+
+.mosque-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 4vw;
+  text-align: center;
+  animation: fadeIn 0.45s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.overlay-adhan {
+  background: radial-gradient(circle at center, #0e4433 0%, #04130f 75%);
+  color: #ffffff;
+}
+
+.overlay-iqama {
+  background: radial-gradient(circle at center, #142c24 0%, #040d0a 78%);
+  color: #ffffff;
+}
+
+/* شاشة الخشوع أثناء الصلاة: داكنة جداً حتى لا تُحدث أي إضاءة مزعجة أثناء الصلاة */
+.overlay-prayer {
+  background: #020403;
+  color: #8ba399;
+}
+
+.overlay-adhkar {
+  background: radial-gradient(circle at center, #0b2c22 0%, #04120e 80%);
+  color: #ffffff;
+}
+
+.overlay-inner {
+  max-width: 1100px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.4vh, 30px);
+}
+
+.overlay-badge {
+  font-size: clamp(1.1rem, 1.7vw, 2.2rem);
+  font-weight: 800;
+  color: #f4c95d;
+  background: rgba(244, 201, 93, 0.14);
+  border: 1px solid rgba(244, 201, 93, 0.4);
+  padding: 8px 26px;
+  border-radius: 999px;
+}
+
+.overlay-title {
+  font-size: clamp(2rem, 3.4vw, 4.2rem);
+  font-weight: 800;
+  color: #d8ece4;
+}
+
+.overlay-hero-word {
+  font-family: var(--font-serif);
+  font-size: clamp(4.5rem, 10vw, 12rem);
+  font-weight: 700;
+  color: #f4c95d;
+  line-height: 1.05;
+  text-shadow: 0 10px 45px rgba(244, 201, 93, 0.35);
+}
+
+.overlay-big-digits {
+  direction: ltr;
+  font-size: clamp(4rem, 8.5vw, 10rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.overlay-sub {
+  font-size: clamp(1.2rem, 1.9vw, 2.3rem);
+  color: #b7d3c8;
+  font-weight: 700;
+}
+
+/* حلقة العد التنازلي العملاقة للإقامة */
+.iqama-ring-container {
+  position: relative;
+  width: clamp(270px, 38vh, 450px);
+  height: clamp(270px, 38vh, 450px);
+  display: grid;
+  place-items: center;
+}
+
+.iqama-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.iqama-ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 12;
+}
+
+.iqama-ring-fill {
+  fill: none;
+  stroke: #f4c95d;
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 616;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.9s linear;
+  filter: drop-shadow(0 0 14px rgba(244, 201, 93, 0.45));
+}
+
+.iqama-countdown-big {
+  direction: ltr;
+  font-size: clamp(3.4rem, 11vh, 7.6rem);
+  font-weight: 800;
+  color: #f4c95d;
+  line-height: 1;
+}
+
+.iqama-reminders {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  font-size: clamp(1.2rem, 1.9vw, 2.3rem);
+  font-weight: 800;
+  color: #e2f2eb;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 12px 28px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* شاشة الصلاة القائمة الخاشعة */
+.silent-icon {
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  opacity: 0.45;
+}
+.silent-title {
+  font-size: clamp(2.6rem, 4.8vw, 5.6rem);
+  font-weight: 800;
+  color: #7ea093;
+}
+.silent-sub {
+  font-size: clamp(1.3rem, 2.2vw, 2.6rem);
+  color: #5a756b;
+  font-weight: 700;
+}
+.silent-clock {
+  direction: ltr;
+  font-size: clamp(2.4rem, 4vw, 4.8rem);
+  color: #4b655c;
+  margin-top: 12px;
+}
+
+/* شاشة الأذكار */
+.dhikr-main {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4.5vw, 5.2rem);
+  line-height: 1.5;
+  color: #f4c95d;
+}
+.dhikr-sub {
+  font-size: clamp(1.35rem, 2.2vw, 2.6rem);
+  line-height: 1.6;
+  color: #e4f1ec;
+  font-weight: 700;
+}
+.dhikr-count {
+  font-size: clamp(1rem, 1.4vw, 1.7rem);
+  color: #88d4b7;
+  font-weight: 800;
+}
+
+.overlay-exit-btn {
+  margin-top: 10px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+.overlay-exit-btn:hover {
+  opacity: 1;
+  background: rgba(244, 201, 93, 0.22);
+}
+.overlay-exit-btn.subtle {
+  opacity: 0.22;
+}
+
+/* ==========================================================================
+   لوحة إعدادات المسجد (متجاوبة وسهلة بالريموت أو الفأرة)
+   ========================================================================== */
+.settings-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(2, 10, 8, 0.78);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.settings-panel {
+  width: min(880px, 96vw);
+  max-height: 90vh;
+  background: #0a1f19;
+  color: #f1f5f9;
+  border: 1px solid rgba(244, 201, 93, 0.35);
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.settings-header h2 { font-size: 1.4rem; color: #f4c95d; }
+.settings-header p { font-size: 0.92rem; color: #a7c4b9; margin-top: 2px; }
+
+.close-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.close-btn:hover { background: rgba(239, 68, 68, 0.25); border-color: #ef4444; }
+
+.settings-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 24px;
+  background: rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-x: auto;
+}
+
+.tab-btn {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #a7c4b9;
+  font-family: var(--font-main);
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab-btn.active {
+  background: rgba(244, 201, 93, 0.16);
+  border-color: rgba(244, 201, 93, 0.5);
+  color: #f4c95d;
+}
+
+.settings-body {
+  padding: 20px 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+.tab-note {
+  font-size: 0.92rem;
+  color: #b7d3c8;
+  margin-bottom: 16px;
+  background: rgba(16, 185, 129, 0.1);
+  border-right: 3px solid #10b981;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field.full-span {
+  grid-column: 1 / -1;
+}
+
+.form-field span {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #cde3da;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #061410;
+  color: #ffffff;
+  font-family: var(--font-main);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: #f4c95d;
+  box-shadow: 0 0 0 3px rgba(244, 201, 93, 0.2);
+}
+
+.prayer-config-table {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pct-head, .pct-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.pct-head {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #f4c95d;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pct-row strong { font-size: 1.05rem; }
+.pct-row input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #061410;
+  color: #fff;
+  font-family: var(--font-digits);
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.preview-box {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(244, 201, 93, 0.08);
+  border: 1px dashed rgba(244, 201, 93, 0.4);
+}
+
+.preview-box h3 {
+  font-size: 1rem;
+  color: #f4c95d;
+  margin-bottom: 12px;
+}
+
+.preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-preview {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(244, 201, 93, 0.45);
+  background: rgba(244, 201, 93, 0.14);
+  color: #fde68a;
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-preview:hover {
+  background: #f4c95d;
+  color: #061812;
+}
+
+.settings-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.footer-right { display: flex; gap: 10px; }
+
+.btn-primary, .btn-secondary {
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-family: var(--font-main);
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: #f4c95d;
+  color: #051912;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.clock-panel {
+  flex-direction: column;
+  gap: clamp(6px, 1vh, 14px);
+}
+
+.ramadan-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 18px;
+  border-radius: 999px;
+  background: rgba(244, 201, 93, 0.16);
+  border: 1px solid rgba(244, 201, 93, 0.45);
+  color: var(--accent-gold);
+  font-size: clamp(0.88rem, 1.15vw, 1.4rem);
+  font-weight: 800;
+}
+
+.ramadan-ribbon strong {
+  color: var(--text-primary);
+  direction: ltr;
+}
+
+.weather-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  font-size: clamp(0.9rem, 1.15vw, 1.4rem);
+  color: var(--text-primary);
+}
+
+/* شاشة خطبة الجمعة */
+.overlay-khutbah {
+  background: radial-gradient(circle at center, #0e382a 0%, #030e0b 80%);
+  color: #ffffff;
+}
+.khutbah-word {
+  font-size: clamp(3.6rem, 7.6vw, 9rem);
+}
+.khutbah-hadith {
+  max-width: 920px;
+  line-height: 1.6;
+}
+
+/* شريط التصدير والاستيراد في الإعدادات */
+.backup-bar {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #cde3da;
+}
+.backup-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* نافذة الرزنامة الشهرية للولاية */
+.roznama-panel {
+  width: min(1040px, 96vw);
+  max-height: 92vh;
+}
+.roznama-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.roznama-body {
+  padding: 16px 24px 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+.roznama-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.96rem;
+  text-align: center;
+}
+.roznama-table th {
+  position: sticky;
+  top: 0;
+  background: #0d2c23;
+  color: #f4c95d;
+  padding: 10px 8px;
+  font-weight: 800;
+  border-bottom: 2px solid rgba(244, 201, 93, 0.45);
+}
+.roznama-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-weight: 700;
+}
+.roznama-table tr.is-today {
+  background: rgba(244, 201, 93, 0.18);
+  color: #ffffff;
+}
+.roznama-table tr.is-friday td:first-child {
+  color: #f4c95d;
+  font-weight: 900;
+}
+
+/* تنسيق طباعة الرزنامة الشهرية لوضعها في لوحة إعلانات المسجد */
+@media print {
+  body > *:not(#roznama-modal) {
+    display: none !important;
+  }
+  #roznama-modal {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  .roznama-panel {
+    width: 100% !important;
+    max-height: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .roznama-head-actions {
+    display: none !important;
+  }
+  .settings-header h2, .settings-header p {
+    color: #000000 !important;
+  }
+  .roznama-table th {
+    background: #eeeeee !important;
+    color: #000000 !important;
+    border: 1px solid #999999 !important;
+  }
+  .roznama-table td {
+    color: #000000 !important;
+    border: 1px solid #cccccc !important;
+    padding: 4px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* إطفاء الشاشة التام (سواد كامل 100% للخشوع وحماية شاشات OLED) */
+.overlay-prayer.is-true-black {
+  background: #000000 !important;
+  cursor: none;
+}
+.overlay-prayer.is-true-black .silent-inner {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.overlay-prayer.is-true-black:hover .silent-inner {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.silent-remaining {
+  font-size: clamp(0.95rem, 1.35vw, 1.5rem);
+  color: #465d54;
+  font-weight: 700;
+}
+
+/* تحسينات شاشة العد التنازلي للإقامة */
+.overlay-iqama.is-urgent .iqama-ring-fill {
+  stroke: #fb923c;
+  filter: drop-shadow(0 0 22px rgba(251, 146, 60, 0.7));
+}
+.overlay-iqama.is-urgent .iqama-countdown-big {
+  color: #fdba74;
+  animation: softPulse 1s ease-in-out infinite;
+}
+.iqama-dua-banner {
+  font-size: clamp(1.1rem, 1.65vw, 2rem);
+  color: #fde68a;
+  font-weight: 700;
+  max-width: 920px;
+  line-height: 1.5;
+}
+.iqama-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* تحسينات شاشة أذكار بعد الصلاة */
+.adhkar-inner {
+  max-width: 1180px;
+}
+.adhkar-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.dhikr-step-counter {
+  font-size: clamp(1rem, 1.5vw, 1.8rem);
+  font-weight: 800;
+  color: #a7f3d0;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  padding: 6px 16px;
+  border-radius: 999px;
+}
+.dhikr-dots {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+.dhikr-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  transition: all 0.3s ease;
+}
+.dhikr-dot.active {
+  width: 30px;
+  border-radius: 999px;
+  background: #f4c95d;
+}
+.dhikr-progress-track {
+  width: min(560px, 80vw);
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.dhikr-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #10b981, #f4c95d);
+  transition: width 0.4s linear;
+}
+
+/* شاشة التنبيه الطارئ / صلاة الجنازة */
+.overlay-urgent {
+  background: radial-gradient(circle at center, #2d1e0a 0%, #090705 80%);
+  color: #ffffff;
+}
+
+/* لوحة التحكم السريعة للإمام */
+.quick-panel {
+  width: min(820px, 95vw);
+}
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.quick-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: right;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(244, 201, 93, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-family: var(--font-main);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.quick-card:hover {
+  background: rgba(244, 201, 93, 0.14);
+  border-color: #f4c95d;
+  transform: translateY(-2px);
+}
+.quick-card .qc-icon { font-size: 1.8rem; }
+.quick-card strong { font-size: 1.08rem; color: #fde68a; }
+.quick-card small { font-size: 0.85rem; color: #a7c4b9; }
+
+.urgent-composer {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.urgent-composer h3 {
+  font-size: 0.98rem;
+  color: #f4c95d;
+  margin-bottom: 10px;
+}
+.urgent-row {
+  display: flex;
+  gap: 10px;
+}
+.urgent-row input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #061410;
+  color: #fff;
+  font-family: var(--font-main);
+  font-size: 0.98rem;
+}
+
+/* جدول الإعدادات المطور (5 أعمدة: الصلاة، نوع الإقامة، القيمة، إطفاء الشاشة، الرزنامة) */
+.pct-5col .pct-head,
+.pct-5col .pct-row {
+  grid-template-columns: 0.8fr 1.1fr 1.1fr 1fr 0.9fr;
+  gap: 10px;
+}
+.pct-select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #061410;
+  color: #fff;
+  font-family: var(--font-main);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+/* معرض القوالب المرئي ببطاقات الألوان داخل الإعدادات */
+.theme-gallery-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #f4c95d;
+  margin-bottom: 10px;
+}
+.theme-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.theme-swatch-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-family: var(--font-main);
+  text-align: right;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.theme-swatch-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(244, 201, 93, 0.65);
+}
+.theme-swatch-card.selected {
+  border-color: #f4c95d;
+  box-shadow: 0 0 0 2px rgba(244, 201, 93, 0.3);
+  background: rgba(244, 201, 93, 0.14);
+}
+.swatch-preview {
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+.swatch-name {
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.swatch-tag {
+  font-size: 0.72rem;
+  color: #a7c4b9;
+}
+
+/* إشعار عائم هادئ عند تبديل القالب مباشرة على الشاشة بالزر C أو أيقونة الألوان */
+.theme-toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  z-index: 95;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: rgba(6, 20, 16, 0.92);
+  border: 1.5px solid var(--accent-gold);
+  color: #ffffff;
+  font-size: 1.08rem;
+  font-weight: 800;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+.theme-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   المسرح القيادي الموحّد المبتكر (التاج المركزي المتناظر + تخطيط المنبر)
+   ========================================================================== */
+.hero-stage-unified {
+  background: var(--bg-hero);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(14px, 2vh, 28px) clamp(20px, 2.6vw, 44px);
+  display: grid;
+  grid-template-columns: 1fr auto 1.25fr auto 1.12fr;
+  align-items: center;
+  gap: clamp(14px, 2vw, 32px);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.hero-stage-unified::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+  opacity: 0.85;
+}
+
+.hero-divider {
+  width: 1px;
+  height: 70%;
+  background: linear-gradient(180deg, transparent, var(--accent-gold), transparent);
+  opacity: 0.35;
+}
+
+.hero-wing {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* الجناح الأيمن: اليوم والتاريخ الهجري والميلادي بوضوح فائق */
+.wing-date {
+  align-items: flex-start;
+  text-align: right;
+  gap: clamp(4px, 0.65vh, 10px);
+}
+
+.day-name-hero {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.1vw, 3.8rem);
+  font-weight: 700;
+  color: var(--accent-gold);
+  line-height: 1.05;
+}
+
+.hijri-date-hero {
+  font-size: clamp(1.15rem, 1.75vw, 2.35rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.gregorian-date-hero {
+  font-size: clamp(1.05rem, 1.45vw, 1.85rem);
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* التاج المركزي: الساعة العملاقة */
+.hero-center-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1vh, 14px);
+}
+
+/* الجناح الأيسر: العدّ التنازلي للصلاة القادمة مع شريط التقدم الخطي */
+.wing-countdown {
+  align-items: flex-end;
+  text-align: left;
+  gap: clamp(4px, 0.6vh, 8px);
+}
+
+.wing-countdown .next-label-row {
+  justify-content: flex-end;
+  font-size: clamp(1.1rem, 1.6vw, 2rem);
+}
+
+.wing-countdown .countdown-timer {
+  font-size: clamp(2.8rem, 4.9vw, 6.2rem);
+  text-align: left;
+  margin: 0;
+}
+
+.linear-progress-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0;
+}
+
+.linear-progress-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+html[data-theme="ivory"] .linear-progress-track,
+html[data-theme="sand-day"] .linear-progress-track,
+html[data-theme="pearl-blue"] .linear-progress-track,
+html[data-theme="makkah-marble"] .linear-progress-track {
+  background: rgba(15, 23, 42, 0.12);
+}
+
+.linear-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-emerald), var(--accent-gold));
+  box-shadow: 0 0 10px var(--accent-gold-soft);
+  transition: width 0.8s ease;
+}
+
+.linear-percent {
+  font-size: clamp(0.85rem, 1.05vw, 1.3rem);
+  font-weight: 800;
+  color: var(--accent-gold);
+  min-width: 3ch;
+  text-align: left;
+}
+
+.wing-countdown .next-sub-row {
+  font-size: clamp(0.88rem, 1.15vw, 1.45rem);
+  text-align: left;
+}
+
+/* ==========================================================================
+   تخطيط المنبر الجانبي (layout-minbar): 5 أشرطة أفقية عملاقة للصلوات يميناً + الساعة والتاريخ يساراً
+   ========================================================================== */
+.tv-stage.layout-minbar {
+  grid-template-columns: 1.05fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "top top"
+    "prayers hero"
+    "bottom bottom";
+}
+
+.tv-stage.layout-minbar .top-bar { grid-area: top; }
+.tv-stage.layout-minbar .bottom-bar { grid-area: bottom; }
+
+.tv-stage.layout-minbar .hero-stage-unified {
+  grid-area: hero;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto 1fr auto auto;
+  justify-items: center;
+  text-align: center;
+  gap: clamp(10px, 1.6vh, 22px);
+}
+
+.tv-stage.layout-minbar .hero-divider {
+  width: 68%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+}
+
+.tv-stage.layout-minbar .wing-date,
+.tv-stage.layout-minbar .wing-countdown {
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.tv-stage.layout-minbar .wing-countdown .next-label-row {
+  justify-content: center;
+}
+
+.tv-stage.layout-minbar .prayers-section {
+  grid-area: prayers;
+  height: 100%;
+  min-height: 0;
+}
+
+.tv-stage.layout-minbar .day-arc-bar {
+  display: none;
+}
+
+.tv-stage.layout-minbar .prayers-grid {
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  height: 100%;
+  gap: clamp(8px, 1.15vh, 14px);
+}
+
+.tv-stage.layout-minbar .prayer-card {
+  min-height: 0;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(8px, 1.1vh, 16px) clamp(14px, 1.8vw, 26px);
+  border-radius: var(--radius-lg);
+  gap: clamp(10px, 1.2vw, 18px);
+}
+
+.tv-stage.layout-minbar .mihrab-crown {
+  display: none;
+}
+
+.tv-stage.layout-minbar .prayer-card-top {
+  width: auto;
+  margin-top: 0;
+  gap: 10px;
+}
+
+.tv-stage.layout-minbar .prayer-name {
+  font-size: clamp(1.5rem, 2.3vw, 2.9rem);
+  min-width: 4.5ch;
+  text-align: right;
+}
+
+.tv-stage.layout-minbar .prayer-adhan {
+  font-size: clamp(2.4rem, 4.1vw, 5.2rem);
+}
+
+.tv-stage.layout-minbar .prayer-card.is-next {
+  transform: scale(1.02);
+}
+
+.tv-stage.layout-minbar .prayer-iqama-pill {
+  width: auto;
+  min-width: clamp(120px, 12vw, 190px);
+  font-size: clamp(0.95rem, 1.25vw, 1.6rem);
+}
+
+/* ==========================================================================
+   التصميم المعماري الجذري (بدون مربعات أو مستطيلات تقليدية):
+   1. رواق علوي مفتوح  2. أسطرلاب زمني مضيء  3. محاريب مقوّسة حقيقية  4. أشرطة مثمّنة
+   ========================================================================== */
+
+/* 1. شريط الهوية العلوي المفتوح (بلا صندوق مستطيل) */
+.top-bar {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: clamp(4px, 0.7vh, 10px) clamp(8px, 1vw, 18px) clamp(10px, 1.2vh, 16px) !important;
+  position: relative;
+}
+.top-bar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 3%;
+  right: 3%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+  opacity: 0.42;
+}
+
+/* 2. المسرح القيادي المفتوح (بلا أي إطار مستطيل حول الساعة والتاريخ) */
+.hero-stage-unified {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: clamp(4px, 0.8vh, 14px) clamp(12px, 1.6vw, 28px) !important;
+  grid-template-columns: 1fr 1.35fr 1.05fr !important;
+  gap: clamp(12px, 1.8vw, 28px) !important;
+}
+.hero-stage-unified::before {
+  display: none !important;
+}
+
+.wing-eyebrow {
+  font-size: clamp(0.75rem, 0.92vw, 1.1rem);
+  font-weight: 800;
+  color: var(--accent-gold);
+  letter-spacing: 0.04em;
+  opacity: 0.82;
+  margin-bottom: 2px;
+}
+
+.wing-date {
+  position: relative;
+  padding-right: clamp(14px, 1.4vw, 22px);
+}
+.wing-date::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 12%;
+  bottom: 12%;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent, var(--accent-gold), transparent);
+}
+
+.wing-countdown {
+  position: relative;
+  padding-left: clamp(14px, 1.4vw, 22px);
+}
+.wing-countdown::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12%;
+  bottom: 12%;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent, var(--accent-emerald), var(--accent-gold), transparent);
+}
+
+/* الأسطرلاب الزمني المضيء حول الساعة المركزية العملاقة */
+.hero-center-clock {
+  position: relative;
+  padding: clamp(18px, 2.8vh, 34px) clamp(24px, 3vw, 48px);
+}
+
+.astrolabe-halo {
+  position: absolute;
+  inset: -6px -14px;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.astrolabe-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 12px var(--accent-gold-soft));
+}
+
+#astrolabe-sec-arc {
+  transition: stroke-dashoffset 0.9s linear;
+}
+
+.hero-center-clock .clock-time {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(4.6rem, 9.2vw, 11.4rem);
+}
+
+/* 3. المحاريب الخمسة المقوّسة الحقيقية (إلغاء شكل المربعات والمستطيلات بالكامل!) */
+.tv-stage.layout-sanctuary .prayer-card {
+  border-radius: 50% 50% 22px 22px / 32% 32% 16px 16px !important;
+  padding: clamp(22px, 3.2vh, 38px) clamp(10px, 1.2vw, 20px) clamp(14px, 1.8vh, 22px) !important;
+  min-height: clamp(215px, 36.5vh, 415px) !important;
+  border-width: 2px !important;
+}
+
+.tv-stage.layout-sanctuary .prayer-card::after {
+  content: "";
+  position: absolute;
+  inset: 7px 7px 8px 7px;
+  border-radius: 50% 50% 16px 16px / 31% 31% 12px 12px;
+  border: 1px solid rgba(244, 201, 93, 0.16);
+  pointer-events: none;
+}
+
+.tv-stage.layout-sanctuary .prayer-card.is-next {
+  transform: translateY(-14px) scale(1.045) !important;
+  border-width: 2.5px !important;
+}
+
+.tv-stage.layout-sanctuary .prayer-card.is-next::after {
+  border-color: rgba(244, 201, 93, 0.5);
+}
+
+.tv-stage.layout-sanctuary .prayer-card.is-next::before {
+  display: none !important;
+}
+
+.tv-stage.layout-sanctuary .mihrab-crown {
+  display: none !important;
+}
+
+.tv-stage.layout-sanctuary .prayer-card-top {
+  justify-content: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+/* كبسولة الإقامة بشكل معيّن/سداسي مشطوف (بلا مستطيل عادي) */
+.prayer-iqama-pill {
+  border-radius: 0 !important;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
+  padding: clamp(7px, 0.95vh, 13px) 20px !important;
+}
+
+/* 4. تخطيط المنبر (L): أشرطة مثمّنة مشطوفة الزوايا بدلاً من المستطيلات */
+.tv-stage.layout-minbar .prayer-card {
+  border-radius: 0 !important;
+  clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 22px 100%, 0 50%);
+  padding: clamp(8px, 1.1vh, 16px) clamp(26px, 2.8vw, 42px) !important;
+  border: none !important;
+  box-shadow: inset 0 0 0 1.5px var(--border-subtle) !important;
+}
+
+.tv-stage.layout-minbar .prayer-card.is-next {
+  box-shadow: inset 0 0 0 2.5px var(--border-active) !important;
+  filter: drop-shadow(0 12px 24px rgba(244, 201, 93, 0.28));
+}
+
+.tv-stage.layout-minbar .hero-stage-unified {
+  grid-template-columns: 1fr !important;
+  grid-template-rows: auto auto auto !important;
+  gap: clamp(14px, 2.2vh, 28px) !important;
+}
+
+.tv-stage.layout-minbar .wing-date::before,
+.tv-stage.layout-minbar .wing-countdown::before {
+  display: none;
+}
+
+/* 5. الشريط السفلي كشريط بثّ معماري مفتوح (بلا صندوق مستطيل) */
+.bottom-bar {
+  background: linear-gradient(90deg, transparent, var(--bg-bar) 14%, var(--bg-bar) 86%, transparent) !important;
+  border: none !important;
+  border-top: 1px solid var(--border-subtle) !important;
+  border-radius: 0 !important;
+  padding: clamp(7px, 0.9vh, 12px) clamp(16px, 2vw, 32px) !important;
+}
+
+.announcement-badge {
+  border-radius: 0 !important;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
+  padding: 4px 18px !important;
+}
+
+/* إزالة الإطار المستطيل الخارجي المحيط بالشاشة لتصبح مفتوحة بالكامل */
+.tv-frame-ornament {
+  display: none !important;
+}
+
+/* ==========================================================================
+   أسلوب MAWAQIT / Masjidbox العالمي الفاخر:
+   خلفيات معمارية حقيقية 4K + حركة Ken Burns ناعمة + بطاقات زجاجية + خط عربي راقٍ + قوس فلكي حي
+   ========================================================================== */
+
+/* طبقة الخلفية الفوتوغرافية 4K مع حركة تنفس سينمائية بطيئة جداً (Ken Burns) */
+.bg-photo-layer {
+  position: fixed;
+  inset: -3%;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease;
+  animation: kenBurnsBreath 42s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.bg-photo-layer.has-photo {
+  opacity: 1;
+}
+
+@keyframes kenBurnsBreath {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.06) translate(-0.8%, -0.6%); }
+}
+
+/* طبقة تظليل سينمائية ذكية فوق الصور لضمان وضوح 100% للأرقام من آخر صف */
+.bg-photo-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 35%, rgba(4, 16, 13, 0.35), rgba(3, 12, 10, 0.82) 100%),
+    linear-gradient(180deg, rgba(3, 12, 10, 0.72) 0%, rgba(3, 12, 10, 0.32) 42%, rgba(3, 12, 10, 0.86) 100%);
+}
+body.has-photo-bg .bg-photo-scrim {
+  opacity: 1;
+}
+html[data-theme^="white-"] body.has-photo-bg .bg-photo-scrim,
+html[data-theme="ivory"] body.has-photo-bg .bg-photo-scrim,
+html[data-theme="sand-day"] body.has-photo-bg .bg-photo-scrim,
+html[data-theme="pearl-blue"] body.has-photo-bg .bg-photo-scrim,
+html[data-theme="makkah-marble"] body.has-photo-bg .bg-photo-scrim {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.56) 45%, rgba(255, 255, 255, 0.86) 100%);
+}
+
+/* سماء النجوم المتلألئة الهادئة + مشهد 8K المعماري */
+.starlight-canvas,
+.bg-scene-layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-scene-layer .scene-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* استعادة الخط العربي الواضح السابق (Cairo + Amiri) للوضوح الفائق من الصفوف الخلفية */
+.mosque-name {
+  font-family: var(--font-main);
+  font-size: clamp(1.25rem, 1.95vw, 2.35rem);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+.day-name-hero {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.1vw, 3.8rem);
+}
+.prayer-name {
+  font-family: var(--font-main);
+  font-weight: 900;
+}
+
+/* قوس الشمس والقمر الفلكي الحي فوق الصلوات الخمس */
+.celestial-arc-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(32px, 4.8vh, 54px);
+  margin-bottom: -6px;
+}
+.celestial-arc-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+#celestial-active-path {
+  transition: stroke-dashoffset 1s ease;
+  filter: drop-shadow(0 0 8px var(--accent-gold));
+}
+#celestial-orb {
+  transition: transform 1s ease;
+  filter: drop-shadow(0 0 12px var(--accent-gold));
+}
+.celestial-arc-wrap .arc-nodes {
+  position: absolute;
+  inset: auto 9.5% 4px 9.5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* زجاجية MAWAQIT الفاخرة (Frosted Glass) فوق الخلفيات المعمارية 4K */
+body.has-photo-bg .tv-stage.layout-sanctuary .prayer-card {
+  background: rgba(6, 22, 18, 0.56) !important;
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  border-color: rgba(244, 201, 93, 0.32) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+body.has-photo-bg .tv-stage.layout-sanctuary .prayer-card.is-next {
+  background: linear-gradient(180deg, rgba(16, 72, 54, 0.86) 0%, rgba(7, 32, 24, 0.92) 100%) !important;
+  border-color: var(--border-active) !important;
+  box-shadow: 0 24px 60px -8px rgba(244, 201, 93, 0.48), 0 0 0 1px rgba(244, 201, 93, 0.6) !important;
+}
+html[data-theme^="white-"] body.has-photo-bg .tv-stage.layout-sanctuary .prayer-card {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(18px) saturate(120%);
+  border-color: var(--border-subtle) !important;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+}
+html[data-theme^="white-"] body.has-photo-bg .tv-stage.layout-sanctuary .prayer-card.is-next {
+  background: var(--bg-card-active) !important;
+}
+
+/* معرض الخلفيات المعمارية داخل الإعدادات */
+.scene-gallery {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.scene-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-family: var(--font-main);
+  text-align: right;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+.scene-card:hover { transform: translateY(-2px); border-color: rgba(244, 201, 93, 0.7); }
+.scene-card.selected { border-color: #f4c95d; background: rgba(244, 201, 93, 0.16); }
+.scene-thumb {
+  height: 52px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.scene-card strong { font-size: 0.8rem; line-height: 1.25; }
+.scene-card small { font-size: 0.68rem; color: #a7c4b9; }
+
+.custom-photo-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+/* ==========================================================================
+   صقل واجهة المستخدم بمستوى Apple TV / MAWAQIT Pro (10/10):
+   1. رصيف تحكم زجاجي موحّد  2. أيقونات SVG نظيفة للطقس والنوافل
+   3. مسافة مثالية لهالة الأسطرلاب  4. بريق ذهبي متحرك على المحراب النشط  5. نوافذ زجاجية فاخرة
+   ========================================================================== */
+
+/* أيقونات SVG نظيفة للطقس والنوافل (إلغاء إيموجي النظام بالكامل) */
+#weather-icon,
+.shuruq-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(18px, 1.35vw, 24px);
+  height: clamp(18px, 1.35vw, 24px);
+  color: var(--accent-gold);
+  flex-shrink: 0;
+}
+#weather-icon svg,
+.shuruq-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.weather-pill,
+.shuruq-badge {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 6px 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+}
+
+/* رصيف التحكم الزجاجي الموحّد بدلاً من 7 أزرار مبعثرة */
+.tv-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: rgba(6, 22, 18, 0.48);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+html[data-theme^="white-"] .tv-controls,
+html[data-theme="ivory"] .tv-controls,
+html[data-theme="sand-day"] .tv-controls,
+html[data-theme="pearl-blue"] .tv-controls,
+html[data-theme="makkah-marble"] .tv-controls {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.tv-controls .ctrl-btn {
+  width: clamp(32px, 2.3vw, 40px);
+  height: clamp(32px, 2.3vw, 40px);
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+}
+.tv-controls .ctrl-btn:hover,
+.tv-controls .ctrl-btn:focus-visible {
+  background: var(--accent-gold-soft);
+  border-color: var(--accent-gold);
+  transform: scale(1.08);
+}
+
+/* ضبط مسافة هالة الأسطرلاب حتى لا تلامس أرقام الساعة إطلاقاً + هالة إضاءة ناعمة خلف الساعة */
+.hero-center-clock {
+  padding: clamp(24px, 3.6vh, 42px) clamp(32px, 3.8vw, 58px) !important;
+}
+.astrolabe-halo {
+  inset: -16px -26px !important;
+}
+.hero-center-clock::before {
+  content: "";
+  position: absolute;
+  inset: 14% 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-gold-soft) 0%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* بطانة زجاجية ناعمة جداً خلف جناحي التاريخ والعدّ التنازلي فوق الصور 4K لزيادة الحدة */
+body.has-photo-bg .wing-date,
+body.has-photo-bg .wing-countdown {
+  padding: clamp(12px, 1.5vh, 20px) clamp(16px, 1.8vw, 26px);
+  border-radius: 20px;
+  background: rgba(4, 18, 14, 0.34);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+html[data-theme^="white-"] body.has-photo-bg .wing-date,
+html[data-theme^="white-"] body.has-photo-bg .wing-countdown {
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+}
+
+/* بريق ذهبي متحرك ناعم وراقٍ على محراب الصلاة القادمة فقط */
+.prayer-card.is-next {
+  isolation: isolate;
+}
+.prayer-card.is-next .card-progress-bar {
+  height: 7px;
+  background: rgba(255, 255, 255, 0.16);
+}
+@keyframes mihrabShimmer {
+  0% { transform: translateX(140%) skewX(-18deg); opacity: 0; }
+  20% { opacity: 0.35; }
+  50% { opacity: 0.18; }
+  100% { transform: translateX(-160%) skewX(-18deg); opacity: 0; }
+}
+.tv-stage.layout-sanctuary .prayer-card.is-next::before {
+  display: block !important;
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 48%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(244, 201, 93, 0.28), transparent);
+  pointer-events: none;
+  z-index: 1;
+  animation: mihrabShimmer 7.5s ease-in-out infinite;
+}
+
+/* نوافذ الإعدادات والإمام والرزنامة بتصميم زجاجي حديث مع حركة دخول ناعمة */
+.settings-modal {
+  background: rgba(2, 10, 8, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.settings-panel {
+  background: rgba(7, 24, 19, 0.9);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid rgba(244, 201, 93, 0.38);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  animation: modalPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* شارة العدّ التنازلي للمناسبات الإسلامية الكبرى داخل جناح التاريخ */
+.occasion-pill {
+  margin-top: 4px;
+  font-size: clamp(0.78rem, 0.95vw, 1.15rem);
+  font-weight: 800;
+  color: var(--accent-gold);
+  background: var(--accent-gold-soft);
+  border: 1px solid var(--border-subtle);
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+/* لوحة برنامج دروس المسجد وحلقات التحفيظ */
+.lessons-board-inner {
+  max-width: 1220px;
+}
+.lessons-board-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  text-align: right;
+}
+.lesson-item {
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(244, 201, 93, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lesson-item.is-today {
+  background: rgba(244, 201, 93, 0.16);
+  border: 2px solid #f4c95d;
+  box-shadow: 0 12px 30px rgba(244, 201, 93, 0.22);
+}
+.lesson-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #f4c95d;
+}
+.lesson-title {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+.lesson-teacher {
+  font-size: 0.98rem;
+  color: #bfe0d4;
+  font-weight: 700;
+}
+
+/* صندوق حساب المسجد CCP / BaridiMob */
+.charity-box {
+  width: min(860px, 92vw);
+  padding: 24px 32px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 2px solid rgba(244, 201, 93, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.charity-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.charity-row span {
+  font-size: 1.15rem;
+  color: #bfe0d4;
+  font-weight: 700;
+}
+.charity-row strong {
+  direction: ltr;
+  font-size: clamp(2rem, 3.6vw, 4.2rem);
+  color: #f4c95d;
+  letter-spacing: 0.06em;
+}
+.eid-takbir {
+  font-size: clamp(1.8rem, 3.2vw, 3.6rem) !important;
+  max-width: 1050px;
+}
+.quick-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ==========================================================================
+   المزايا الاحترافية المتقدمة:
+   التعتيم الليلي التلقائي + وضع القفل Kiosk + التخطيط العمودي 9:16 + D-Pad + PIN + QR
+   ========================================================================== */
+
+/* طبقة التعتيم الليلي التلقائي بين العشاء والفجر */
+.night-dim-layer {
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 45;
+  transition: opacity 1.5s ease;
+}
+
+/* وضع القفل الدائم Kiosk Mode (إخفاء شريط الأزرار العلوي بالكامل) */
+body.kiosk-mode .tv-controls {
+  display: none !important;
+}
+
+/* حلقات التركيز الذهبية الواضحة للتنقل بريموت التلفاز الذكي (D-Pad) */
+.settings-modal button:focus-visible,
+.settings-modal input:focus-visible,
+.settings-modal select:focus-visible,
+.settings-modal textarea:focus-visible {
+  outline: 3px solid #f4c95d !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 18px rgba(244, 201, 93, 0.45) !important;
+}
+
+/* التسمية المساعدة تحت اسم الصلاة (الفرنسية أو الأمازيغية) */
+.prayer-sub-label {
+  font-size: clamp(0.75rem, 0.95vw, 1.1rem);
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: -6px;
+}
+.prayer-card.is-next .prayer-sub-label {
+  color: var(--accent-gold);
+  opacity: 0.92;
+}
+
+/* رمز QR للمصلين في الشريط السفلي */
+.worshipper-qr-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1.5px solid var(--accent-gold);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+.worshipper-qr-pill .qr-img {
+  display: block;
+  width: 38px;
+  height: 38px;
+  border-radius: 4px;
+}
+
+/* بطاقة ربط هاتف الإمام عبر QR Code داخل لوحة الإمام السريعة */
+.remote-qr-box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.remote-qr-slot {
+  background: #ffffff;
+  padding: 6px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.remote-qr-slot .qr-img {
+  display: block;
+  width: 96px;
+  height: 96px;
+}
+.qr-fallback {
+  display: grid;
+  place-items: center;
+  background: #062119;
+  color: #f4c95d;
+  border-radius: 6px;
+  font-weight: 900;
+  text-align: center;
+}
+.remote-qr-info h3 {
+  font-size: 0.98rem;
+  color: #f4c95d;
+  margin-bottom: 4px;
+}
+.remote-qr-info p {
+  font-size: 0.85rem;
+  color: #cde3da;
+  margin-bottom: 6px;
+}
+.remote-qr-info code {
+  display: inline-block;
+  direction: ltr;
+  background: rgba(0, 0, 0, 0.45);
+  color: #6ee7b7;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+}
+
+/* نافذة الرقم السري PIN */
+.pin-panel {
+  width: min(420px, 92vw);
+}
+.pin-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.pin-input {
+  width: 220px;
+  text-align: center;
+  letter-spacing: 0.4em;
+  font-size: 2rem;
+  font-family: var(--font-digits);
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid rgba(244, 201, 93, 0.45);
+  background: #04100d;
+  color: #f4c95d;
+}
+.pin-error {
+  color: #f87171;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+/* وضع الشاشة العمودية (Portrait 9:16 — يدوي أو تلقائي للشاشات الطولية) */
+.tv-stage.layout-portrait {
+  grid-template-columns: 1fr !important;
+  grid-template-rows: auto auto 1fr auto !important;
+  gap: clamp(8px, 1.2vh, 16px) !important;
+}
+.tv-stage.layout-portrait .hero-stage-unified {
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
+  justify-items: center;
+  text-align: center;
+}
+.tv-stage.layout-portrait .wing-date,
+.tv-stage.layout-portrait .wing-countdown {
+  align-items: center !important;
+  text-align: center !important;
+  width: 100%;
+}
+.tv-stage.layout-portrait .wing-date::before,
+.tv-stage.layout-portrait .wing-countdown::before,
+.tv-stage.layout-portrait .celestial-arc-wrap {
+  display: none !important;
+}
+.tv-stage.layout-portrait .prayers-grid {
+  grid-template-columns: 1fr !important;
+  grid-template-rows: repeat(5, minmax(0, 1fr)) !important;
+  height: 100%;
+  gap: 8px !important;
+}
+.tv-stage.layout-portrait .prayer-card {
+  min-height: 0 !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  padding: 8px 18px !important;
+  border-radius: 18px !important;
+}
+.tv-stage.layout-portrait .prayer-card::after {
+  display: none !important;
+}
+.tv-stage.layout-portrait .prayer-iqama-pill {
+  width: auto !important;
+  min-width: 120px;
+}
+
+/* قفل العرض الأفقي الكامل لشاشات التلفاز 16:9 */
+.mosque-emblem-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 13px;
+  display: block;
+}
+
+/* ==========================================================================
+   معايرة البث التلفزيوني الحقيقي (Broadcast TV Rec.709 Ultra-Sharp):
+   إلغاء الضبابية وتكبير الصور المشوّهة، ورفع نقاء الألوان والتباين الفائق لشاشات 55"-85"
+   ========================================================================== */
+
+/* إيقاف حركة Ken Burns التي تسبب تشويش البكسلات (Subpixel Blur) على شاشات التلفاز */
+.bg-photo-layer {
+  animation: none !important;
+  inset: 0 !important;
+  image-rendering: high-quality;
+}
+
+/* ألوان تلفزيونية ناصعة ومشبعة بلا ضبابية أو بهتان للقالب الافتراضي (الجامع الأعظم TV) */
+:root {
+  --bg-base: #040b0e;
+  --bg-elevated: #0a181e;
+  --bg-bar: #081419;
+  --bg-hero: transparent;
+  --bg-card: #0c1f24;
+  --bg-card-past: #09161a;
+  --bg-card-active: linear-gradient(180deg, #007a4d 0%, #004d30 100%);
+  --border-subtle: rgba(255, 213, 79, 0.34);
+  --border-active: #ffd54f;
+
+  --text-primary: #ffffff;
+  --text-secondary: #e2f1ec;
+  --text-muted: #9ec0b8;
+  --clock-grad: none;
+  --accent-gold: #ffd54f;
+  --accent-gold-soft: rgba(255, 213, 79, 0.16);
+  --accent-emerald: #00e676;
+  --accent-emerald-soft: rgba(0, 230, 118, 0.18);
+
+  --iqama-bg: #133138;
+  --iqama-text: #ffe082;
+  --iqama-active-bg: #ffd54f;
+  --iqama-active-text: #04120c;
+
+  --shadow-active: 0 0 0 3px #ffd54f, 0 18px 42px rgba(0, 0, 0, 0.65);
+}
+
+/* إزالة كل الضبابية (backdrop-filter) والشفافية الباهتة التي تجعل التلفاز يبدو رمادياً ومغبرّاً */
+.clock-time {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--text-primary) !important;
+  filter: none !important;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+  text-rendering: geometricPrecision;
+}
+
+/* إبقاء الخلفية نقية تماماً بدون ضبابية زائدة أو تدرجات تسبب Color Banding على شاشات LED TV */
+.bg-glow {
+  opacity: 0.35;
+}
+.bg-pattern {
+  opacity: 0.035 !important;
+}
+
+/* جعل البطاقات الخمس حادة جداً ونقية الألوان بدون بهتان */
+.tv-stage.layout-sanctuary .prayer-card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45) !important;
+}
+.prayer-card.is-past {
+  opacity: 0.86 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+.prayer-card.is-next .prayer-name {
+  color: #ffd54f !important;
+}
+.prayer-card.is-next .prayer-adhan {
+  color: #ffffff !important;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* إيقاف وميض الشيمر على البطاقة النشطة حتى تبقى الأرقام حادة 100% على التلفاز */
+.tv-stage.layout-sanctuary .prayer-card.is-next::before {
+  display: none !important;
+}
+
+/* تحسين حدة الأجنحة بدون ضبابية */
+.wing-date,
+.wing-countdown {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* تحسين ألوان القالب الأبيض النقي للتلفاز (أعلى تباين 21:1) */
+html[data-theme^="white-"] .clock-time {
+  text-shadow: none !important;
+}
+html[data-theme^="white-"] .prayer-card {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08) !important;
+}
+html[data-theme^="white-"] .prayer-card.is-next .prayer-name,
+html[data-theme^="white-"] .prayer-card.is-next .prayer-adhan {
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   واجهة الهاتف العمودية الاحترافية (Portrait Mobile App + Landscape TV/Phone)
+   تعمل تلقائياً عند فتح التطبيق عمودياً على الهاتف، وتعود للتلفاز 16:9 أفقياً
+   ========================================================================== */
+.mobile-nav {
+  display: none;
+}
+
+@media (orientation: portrait) and (max-width: 960px) {
+  html, body {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .tv-stage {
+    height: auto;
+    min-height: 100vh;
+    padding: 12px 14px 86px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  /* الشريط العلوي للهاتف */
+  .top-bar {
+    flex-wrap: wrap;
+    padding: 6px 4px 10px !important;
+    gap: 8px;
+  }
+  .mosque-name {
+    font-size: 1.25rem !important;
+  }
+  .wilaya-line {
+    font-size: 0.78rem !important;
+  }
+  .ministry-tag,
+  .dot-sep,
+  .tv-controls {
+    display: none !important;
+  }
+  .top-right-tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .weather-pill,
+  .shuruq-badge {
+    font-size: 0.88rem !important;
+    padding: 5px 12px !important;
+  }
+
+  /* المسرح القيادي العمودي للهاتف: الساعة + العدّ التنازلي + التاريخ */
+  .hero-stage-unified {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 4px 0 !important;
+  }
+  .hero-center-clock {
+    order: 1;
+    padding: 16px 24px !important;
+  }
+  .hero-center-clock .clock-time {
+    font-size: clamp(3.6rem, 17vw, 5.2rem) !important;
+  }
+  .clock-seconds {
+    font-size: 1.25rem !important;
+  }
+  .wing-countdown {
+    order: 2;
+    width: 100%;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 12px 16px !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 18px !important;
+  }
+  .wing-countdown::before,
+  .wing-date::before {
+    display: none !important;
+  }
+  .wing-countdown .next-label-row {
+    justify-content: center !important;
+    font-size: 1rem !important;
+  }
+  .wing-countdown .countdown-timer {
+    font-size: 2.5rem !important;
+    text-align: center !important;
+  }
+  .wing-countdown .next-sub-row {
+    font-size: 0.84rem !important;
+    text-align: center !important;
+  }
+  .wing-date {
+    order: 3;
+    width: 100%;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 6px 8px !important;
+    gap: 2px !important;
+  }
+  .wing-eyebrow {
+    display: none;
+  }
+  .day-name-hero {
+    font-size: 1.45rem !important;
+  }
+  .hijri-date-hero {
+    font-size: 1.08rem !important;
+  }
+  .gregorian-date-hero {
+    font-size: 0.88rem !important;
+  }
+
+  /* قائمة الصلوات الخمس كبطاقات أفقية مريحة وعريضة للمس بالهاتف */
+  .celestial-arc-wrap {
+    display: none !important;
+  }
+  .prayers-grid {
+    grid-template-columns: 1fr !important;
+    gap: 9px !important;
+  }
+  .tv-stage.layout-sanctuary .prayer-card {
+    border-radius: 16px !important;
+    min-height: 0 !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 11px 14px !important;
+    gap: 8px !important;
+    transform: none !important;
+  }
+  .tv-stage.layout-sanctuary .prayer-card::after {
+    display: none !important;
+  }
+  .tv-stage.layout-sanctuary .prayer-card.is-next {
+    transform: scale(1.015) !important;
+  }
+  .tv-stage.layout-sanctuary .prayer-card-top {
+    width: auto;
+    margin-top: 0;
+  }
+  .prayer-status-badge {
+    display: none !important;
+  }
+  .prayer-icon {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .prayer-name {
+    font-size: 1.25rem !important;
+    min-width: 4.2ch;
+    text-align: right;
+  }
+  .prayer-adhan {
+    font-size: 1.75rem !important;
+    flex: 1;
+    text-align: center;
+  }
+  .prayer-iqama-pill {
+    width: auto !important;
+    min-width: 102px;
+    padding: 6px 12px !important;
+    font-size: 0.84rem !important;
+    clip-path: none !important;
+    border-radius: 999px !important;
+  }
+
+  .bottom-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 10px 8px !important;
+  }
+  .announcement-text {
+    white-space: normal !important;
+    font-size: 0.86rem !important;
+  }
+  .method-pill {
+    justify-content: center;
+    font-size: 0.78rem !important;
+  }
+
+  /* شريط التنقل السفلي الثابت للهاتف */
+  .mobile-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    background: var(--bg-bar);
+    border-top: 1px solid var(--border-subtle);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .mnav-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-family: var(--font-main);
+    font-size: 0.72rem;
+    font-weight: 800;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 2px;
+    cursor: pointer;
+  }
+  .mnav-btn svg {
+    width: 21px;
+    height: 21px;
+  }
+  .mnav-btn.active,
+  .mnav-btn:active {
+    color: var(--accent-gold);
+  }
+
+  /* تكييف نوافذ الإعدادات للهاتف */
+  .form-grid,
+  .quick-grid-3,
+  .lessons-board-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .theme-gallery,
+  .scene-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .pct-5col .pct-head,
+  .pct-5col .pct-row {
+    grid-template-columns: 0.7fr 1fr 1fr 0.8fr 0.8fr;
+    font-size: 0.76rem;
+    gap: 4px;
+  }
+  .remote-qr-box {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.btn-secondary:hover { background: rgba(255, 255, 255, 0.14); }

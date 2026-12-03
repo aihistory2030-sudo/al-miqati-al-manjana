@@ -1,0 +1,14 @@
+# Android & Gradle build outputs
+android-tv/.gradle/
+android-tv/build/
+android-tv/app/build/
+android-tv/local.properties
+android-tv/keystore.properties
+android-tv/*.jks
+android-tv/*.keystore
+
+# OS / Python cache
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
