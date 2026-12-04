@@ -1,3 +1,6 @@
+# Netlify local state
+.netlify/
+
 # Android & Gradle build outputs
 android-tv/.gradle/
 android-tv/build/
@@ -12,3 +15,8 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+keystore-PRIVATE/
+releases/
+*.jks
+*.p12

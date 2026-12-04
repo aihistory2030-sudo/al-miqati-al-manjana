@@ -35,8 +35,9 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 --decode > android-tv/release.jks
-            echo "KEYSTORE_PATH=release.jks" >> "$GITHUB_ENV"
+            echo "$KEYSTORE_BASE64" | base64 --decode > "$GITHUB_WORKSPACE/android-tv/release.jks"
+            echo "KEYSTORE_PATH=$GITHUB_WORKSPACE/android-tv/release.jks" >> "$GITHUB_ENV"
+            echo "Release keystore decoded successfully."
           else
             echo "No release keystore secret configured; building unsigned release AAB and installable debug APK."
           fi
