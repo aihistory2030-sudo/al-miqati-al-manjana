@@ -3,41 +3,75 @@
 
 export const MOSQUE_SCENES = [
   {
+    id: "pure-canvas",
+    name: "خلفية نقية صافية (افتراضي)",
+    tag: "أعلى وضوح لشاشات التلفاز واللون الأخضر الفاتح",
+    type: "none",
+    previewBg: "linear-gradient(135deg, #e7f5ed 0%, #007a4d 100%)"
+  },
+  {
+    id: "haram-makkah",
+    name: "المسجد الحرام — مكة المكرمة",
+    tag: "الكعبة المشرفة والمطاف (بدون أشخاص)",
+    type: "photo",
+    src: "./assets/wallpapers/haram-makkah.jpg",
+    previewBg: "url('./assets/wallpapers/haram-makkah.jpg') center/cover"
+  },
+  {
     id: "nabawi-photo",
-    name: "الحرم النبوي (صورة 4K)",
-    tag: "صورة معمارية حقيقية عند الغسق",
+    name: "المسجد النبوي الشريف",
+    tag: "المدينة المنورة عند الغسق",
     type: "photo",
     src: "./assets/wallpapers/nabawi-twilight.jpg",
     previewBg: "url('./assets/wallpapers/nabawi-twilight.jpg') center/cover"
   },
   {
+    id: "aqsa-quds",
+    name: "المسجد الأقصى — القدس الشريف",
+    tag: "قبة الصخرة المشرفة عند الغروب",
+    type: "photo",
+    src: "./assets/wallpapers/aqsa-quds.jpg",
+    previewBg: "url('./assets/wallpapers/aqsa-quds.jpg') center/cover"
+  },
+  {
+    id: "djamaa-photo",
+    name: "جامع الجزائر الأعظم",
+    tag: "المنارة الكبرى والقبة — الجزائر",
+    type: "photo",
+    src: "./assets/wallpapers/djamaa-el-djazair.jpg",
+    previewBg: "url('./assets/wallpapers/djamaa-el-djazair.jpg') center/cover"
+  },
+  {
+    id: "sheikh-zayed",
+    name: "جامع الشيخ زايد الكبير",
+    tag: "أبوظبي — قباب الرخام الأبيض",
+    type: "photo",
+    src: "./assets/wallpapers/sheikh-zayed.jpg",
+    previewBg: "url('./assets/wallpapers/sheikh-zayed.jpg') center/cover"
+  },
+  {
+    id: "hassan-ii",
+    name: "مسجد الحسن الثاني",
+    tag: "الدار البيضاء — المنارة المغاربية",
+    type: "photo",
+    src: "./assets/wallpapers/hassan-ii.jpg",
+    previewBg: "url('./assets/wallpapers/hassan-ii.jpg') center/cover"
+  },
+  {
+    id: "blue-mosque",
+    name: "الجامع الأزرق (السلطان أحمد)",
+    tag: "إسطنبول — المآذن الست والقباب",
+    type: "photo",
+    src: "./assets/wallpapers/blue-mosque.jpg",
+    previewBg: "url('./assets/wallpapers/blue-mosque.jpg') center/cover"
+  },
+  {
     id: "white-marble-photo",
-    name: "ساحة الرخام الأبيض (صورة 4K)",
+    name: "ساحة الرخام الأندلسي",
     tag: "معماري أندلسي-جزائري مضيء",
     type: "photo",
     src: "./assets/wallpapers/white-marble-mosque.jpg",
     previewBg: "url('./assets/wallpapers/white-marble-mosque.jpg') center/cover"
-  },
-  {
-    id: "djamaa-el-djazair",
-    name: "جامع الجزائر الأعظم (8K)",
-    tag: "المنارة الكبرى 265م والقبة",
-    type: "svg",
-    previewBg: "linear-gradient(180deg, #061b29 0%, #0a2e28 60%, #04120e 100%)"
-  },
-  {
-    id: "andalus-arches",
-    name: "الرواق الأندلسي الجزائري",
-    tag: "أقواس محرابية وقناديل ذهبية",
-    type: "svg",
-    previewBg: "linear-gradient(180deg, #1b0a10 0%, #0c221b 65%, #050f0c 100%)"
-  },
-  {
-    id: "pure-canvas",
-    name: "زليج إسلامي صافٍ (بدون صورة)",
-    tag: "مثالي للخلفيات البيضاء النقية",
-    type: "none",
-    previewBg: "linear-gradient(135deg, #0a2e25 0%, #144d3e 100%)"
   }
 ];
 
@@ -230,6 +264,7 @@ export function initStarlightCanvas(canvas) {
   function draw() {
     const theme = document.documentElement.getAttribute("data-theme") || "";
     const isLight =
+      theme === "algeria-ministry" ||
       theme.startsWith("white-") ||
       theme === "ivory" ||
       theme === "sand-day" ||

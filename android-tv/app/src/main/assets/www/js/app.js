@@ -9,6 +9,7 @@ import {
   SPIRITUAL_REMINDERS
 } from "./wilayas.js?v=15";
 import {
+  CALCULATION_METHODS,
   calculateAlgerianPrayerTimes,
   calculateQiblaBearing,
   formatDigits,
@@ -17,12 +18,13 @@ import {
   formatTimeHHMM,
   generateMonthlyRoznama,
   getAlgerianGregorianDate,
+  getCalculationMethod,
   getHijriDate,
   getSunnahFastingReminder,
   getUpcomingIslamicOccasion
-} from "./prayer-engine.js?v=15";
+} from "./prayer-engine.js?v=26";
 import { getWilayaWeather } from "./weather.js?v=15";
-import { getMosqueSceneSVG, initStarlightCanvas, MOSQUE_SCENES } from "./mosque-scenes.js?v=15";
+import { getMosqueSceneSVG, initStarlightCanvas, MOSQUE_SCENES } from "./mosque-scenes.js?v=26";
 import {
   buildQRImageElement,
   clearAdhanAudioFile,
@@ -42,10 +44,11 @@ import { getContextualHisnPool } from "./hisn-content.js?v=20";
 import { ALGERIA_COMMUNES } from "./communes.js?v=24";
 import { playPresetAdhan, stopPresetAdhan } from "./adhan-presets.js?v=24";
 
-const STORAGE_KEY = "masjid_dz_tv_settings_v7";
+const STORAGE_KEY = "masjid_dz_tv_settings_v8";
 
-// كتالوج 26 قالباً إسلامياً (يشمل 6 قوالب بخلفية بيضاء كاملة يتغيّر فيها لون الخط بالكامل)
+// كتالوج 27 قالباً إسلامياً (يتصدرها القالب الرسمي لوزارة الشؤون الدينية الجزائرية بالأخضر الفاتح)
 const THEME_CATALOG = [
+  { id: "algeria-ministry", name: "وزارة الشؤون الدينية (أخضر فاتح)", tag: "قالب رسمي مريح بالأخضر الفاتح والأبيض", bg: "#e7f5ed", accent: "#007a4d", sec: "#059669" },
   // قوالب الخلفية البيضاء الكاملة (#FFFFFF) مع تغيير كامل ألوان الخطوط
   { id: "white-emerald", name: "بياض زمردي", tag: "خلفية بيضاء كاملة · خط زمردي", bg: "#ffffff", accent: "#065f46", sec: "#059669" },
   { id: "white-obsidian", name: "بياض وحبر أسود", tag: "خلفية بيضاء كاملة · خط أسود فاحم", bg: "#ffffff", accent: "#09090b", sec: "#b45309" },
@@ -115,7 +118,11 @@ const DEFAULT_SETTINGS = {
   layout: "minbar",
   scene: "pure-canvas", // خلفية نقية فائقة الحدة لشاشات التلفاز 4K/FullHD بدون تشويش صور مضغوطة
   customPhotoDataUrl: "",
-  theme: "sapphire",
+  theme: "algeria-ministry",
+  calcMethod: "algeria",
+  asrFactor: 1,
+  customFajrAngle: 18,
+  customIshaAngle: 17,
   autoTheme: false,
   backrowZoom: false,
   digitStyle: "western",
@@ -412,19 +419,48 @@ function computeIqamaDate(adhanDate, key) {
   };
 }
 
+function getPrayerCalcOptions(hijri) {
+  const methodId = settings.calcMethod || "algeria";
+  const opts = {
+    method: methodId,
+    asrFactor: Number(settings.asrFactor) || 1,
+    isRamadan: Boolean(hijri?.isRamadan),
+    offsets: settings.offsets
+  };
+  if (methodId === "custom") {
+    opts.fajrAngle = Number(settings.customFajrAngle) || 18;
+    opts.ishaAngle = Number(settings.customIshaAngle) || 17;
+  }
+  return opts;
+}
+
+function updateMethodDisplayLabel() {
+  const el = document.getElementById("method-display-label");
+  if (!el) return;
+  const m = getCalculationMethod(settings.calcMethod || "algeria");
+  const f = settings.calcMethod === "custom" ? (settings.customFajrAngle || 18) : m.fajr;
+  const iLabel = m.ishaMin ? `${m.ishaMin}د` : `${settings.calcMethod === "custom" ? (settings.customIshaAngle || 17) : m.isha}°`;
+  const shortName = m.id === "algeria" ? "المعيار الجزائري" : m.name.split("—")[0].trim();
+  el.textContent = `${shortName} (${f}° / ${iLabel})`;
+}
+
 function recomputePrayerTimes(now) {
   const wilaya = getSelectedWilaya();
   const csvSig = annualCsvMap ? Object.keys(annualCsvMap).length : 0;
-  const dateKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${wilaya.code}-${Number(wilaya.lat).toFixed(3)}-${Number(wilaya.lng ?? wilaya.lon).toFixed(3)}-${csvSig}-${JSON.stringify(settings.offsets)}`;
+  const methodSig = `${settings.calcMethod || "algeria"}-${settings.asrFactor || 1}-${settings.customFajrAngle || 18}-${settings.customIshaAngle || 17}`;
+  const dateKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${wilaya.code}-${Number(wilaya.lat).toFixed(3)}-${Number(wilaya.lng ?? wilaya.lon).toFixed(3)}-${methodSig}-${csvSig}-${JSON.stringify(settings.offsets)}`;
   if (dateKey === lastCalcDateKey && todayTimes && tomorrowTimes) return;
 
+  const hijriToday = getHijriDate(now, Number(settings.hijriOffset) || 0);
   const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const hijriTomorrow = getHijriDate(tomorrow, Number(settings.hijriOffset) || 0);
   const csvToday = lookupCSVDayTimes(now, annualCsvMap);
   const csvTomorrow = lookupCSVDayTimes(tomorrow, annualCsvMap);
 
-  todayTimes = csvToday || calculateAlgerianPrayerTimes(now, wilaya, { offsets: settings.offsets });
-  tomorrowTimes = csvTomorrow || calculateAlgerianPrayerTimes(tomorrow, wilaya, { offsets: settings.offsets });
+  todayTimes = csvToday || calculateAlgerianPrayerTimes(now, wilaya, getPrayerCalcOptions(hijriToday));
+  tomorrowTimes = csvTomorrow || calculateAlgerianPrayerTimes(tomorrow, wilaya, getPrayerCalcOptions(hijriTomorrow));
   els.csvActiveChip?.classList.toggle("hidden", !csvToday);
+  updateMethodDisplayLabel();
   lastCalcDateKey = dateKey;
 }
 
@@ -1632,6 +1668,10 @@ function openSettings() {
   document.getElementById("inp-mute-friday").value = String(Boolean(settings.muteFridayAdhan));
   document.getElementById("inp-mute-fajr").value = String(Boolean(settings.muteFajrAdhan));
   const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  setVal("inp-calc-method", settings.calcMethod || "algeria");
+  setVal("inp-asr-madhab", String(settings.asrFactor || 1));
+  setVal("inp-custom-fajr", String(settings.customFajrAngle || 18));
+  setVal("inp-custom-isha", String(settings.customIshaAngle || 17));
   setVal("inp-jumuah-first", settings.jumuahFirstAdhan || "12:30");
   setVal("inp-jumuah-second", settings.jumuahSecondAdhan || "13:00");
   setVal("inp-tarawih-time", settings.ramadanTarawih || "20:45");
@@ -1740,6 +1780,10 @@ function applySettingsFromForm() {
   settings.muteFridayAdhan = document.getElementById("inp-mute-friday").value === "true";
   settings.muteFajrAdhan = document.getElementById("inp-mute-fajr").value === "true";
   const getVal = (id, fb) => document.getElementById(id)?.value ?? fb;
+  settings.calcMethod = getVal("inp-calc-method", "algeria");
+  settings.asrFactor = Number(getVal("inp-asr-madhab", "1")) || 1;
+  settings.customFajrAngle = Number(getVal("inp-custom-fajr", "18")) || 18;
+  settings.customIshaAngle = Number(getVal("inp-custom-isha", "17")) || 17;
   settings.jumuahFirstAdhan = getVal("inp-jumuah-first", "12:30");
   settings.jumuahSecondAdhan = getVal("inp-jumuah-second", "13:00");
   settings.ramadanTarawih = getVal("inp-tarawih-time", "20:45");
@@ -2224,9 +2268,19 @@ function bindEvents() {
   document.addEventListener("keydown", resetIdleCursor);
 }
 
+function populateCalcMethodsDropdown() {
+  const sel = document.getElementById("inp-calc-method");
+  if (!sel) return;
+  sel.innerHTML = CALCULATION_METHODS.map((m) => {
+    const info = m.ishaMin ? `${m.fajr}° / ${m.ishaMin}د` : `${m.fajr}° / ${m.isha}°`;
+    return `<option value="${m.id}">${m.name} (${info})</option>`;
+  }).join("");
+}
+
 function init() {
   applyUrlMosqueParams();
   populateWilayaDropdown();
+  populateCalcMethodsDropdown();
   buildPrayerCardsSkeleton();
   bindEvents();
   updateDisplay();

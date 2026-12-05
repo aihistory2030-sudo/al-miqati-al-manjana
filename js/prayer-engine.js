@@ -69,13 +69,50 @@ function asrTime(jDate, lat, factor, t) {
 }
 
 /**
- * حساب مواقيت الصلاة ليوم معين وفق المعيار الجزائري الرسمي
+ * طرق الحساب المعتمدة رسمياً في مختلف دول العالم الإسلامي والجاليات
+ * fajr/isha = زاوية انخفاض الشمس | ishaMin = دقائق ثابتة بعد المغرب | maghrib = زاوية المغرب (المذهب الجعفري)
+ */
+export const CALCULATION_METHODS = [
+  { id: "algeria", name: "الجزائر — وزارة الشؤون الدينية والأوقاف", fajr: 18, isha: 17 },
+  { id: "morocco", name: "المغرب — وزارة الأوقاف والشؤون الإسلامية", fajr: 19, isha: 17 },
+  { id: "tunisia", name: "تونس — وزارة الشؤون الدينية", fajr: 18, isha: 18 },
+  { id: "libya", name: "ليبيا — الهيئة العامة للأوقاف", fajr: 18.5, isha: 17.5 },
+  { id: "egypt", name: "مصر — الهيئة المصرية العامة للمساحة", fajr: 19.5, isha: 17.5 },
+  { id: "ummalqura", name: "السعودية — تقويم أم القرى (مكة المكرمة)", fajr: 18.5, ishaMin: 90, ishaMinRamadan: 120 },
+  { id: "mwl", name: "رابطة العالم الإسلامي (MWL)", fajr: 18, isha: 17 },
+  { id: "karachi", name: "باكستان — جامعة العلوم الإسلامية كراتشي", fajr: 18, isha: 18 },
+  { id: "isna", name: "أمريكا الشمالية — ISNA", fajr: 15, isha: 15 },
+  { id: "uoif", name: "فرنسا — اتحاد المنظمات الإسلامية (12°)", fajr: 12, isha: 12 },
+  { id: "france15", name: "فرنسا — مسجد باريس الكبير (15°)", fajr: 15, isha: 15 },
+  { id: "france18", name: "فرنسا / أوروبا — 18° (الأكثر احتياطاً)", fajr: 18, isha: 18 },
+  { id: "turkey", name: "تركيا — رئاسة الشؤون الدينية (ديانت)", fajr: 18, isha: 17 },
+  { id: "gulf", name: "الخليج العربي — (90 دقيقة بعد المغرب)", fajr: 19.5, ishaMin: 90 },
+  { id: "uae", name: "الإمارات — الهيئة العامة للشؤون الإسلامية", fajr: 18.2, isha: 18.2 },
+  { id: "kuwait", name: "الكويت — وزارة الأوقاف", fajr: 18, isha: 17.5 },
+  { id: "qatar", name: "قطر — وزارة الأوقاف", fajr: 18, ishaMin: 90 },
+  { id: "jordan", name: "الأردن — وزارة الأوقاف والمقدسات", fajr: 18, isha: 18 },
+  { id: "singapore", name: "سنغافورة / ماليزيا / إندونيسيا", fajr: 20, isha: 18 },
+  { id: "russia", name: "روسيا — الإدارة الدينية لمسلمي روسيا", fajr: 16, isha: 15 },
+  { id: "tehran", name: "إيران — معهد الجيوفيزياء طهران", fajr: 17.7, isha: 14, maghrib: 4.5 },
+  { id: "custom", name: "زوايا مخصّصة يدوياً", fajr: 18, isha: 17 }
+];
+
+export function getCalculationMethod(id) {
+  return CALCULATION_METHODS.find((m) => m.id === id) || CALCULATION_METHODS[0];
+}
+
+/**
+ * حساب مواقيت الصلاة ليوم معين وفق المعيار الجزائري الرسمي (أو أي طريقة حساب عالمية مختارة)
  * يشمل: الفجر، الإمساك، الشروق، الضحى، الظهر، العصر، المغرب، العشاء، منتصف الليل، والثلث الأخير من الليل
  */
 export function calculateAlgerianPrayerTimes(date, location, options = {}) {
+  const method = options.method ? getCalculationMethod(options.method) : null;
   const {
-    fajrAngle = 18.0,   // وزارة الشؤون الدينية والأوقاف الجزائرية
-    ishaAngle = 17.0,   // وزارة الشؤون الدينية والأوقاف الجزائرية
+    fajrAngle = method?.fajr ?? 18.0,   // وزارة الشؤون الدينية والأوقاف الجزائرية
+    ishaAngle = method?.isha ?? 17.0,   // وزارة الشؤون الدينية والأوقاف الجزائرية
+    ishaMinutes = (options.isRamadan && method?.ishaMinRamadan) ? method.ishaMinRamadan : (method?.ishaMin ?? null),
+    maghribAngle = method?.maghrib ?? null,
+    asrFactor = 1,      // 1 = الجمهور (مالكي/شافعي/حنبلي) | 2 = الحنفي
     timezoneOffset = 1, // التوقيت الرسمي الجزائري UTC+1
     offsets = { fajr: 0, shuruq: 0, dhuhr: 2, asr: 0, maghrib: 2, isha: 0 }
   } = options;
@@ -98,9 +135,10 @@ export function calculateAlgerianPrayerTimes(date, location, options = {}) {
     const fajr = sunAngleTime(jDate, location.lat, fajrAngle, tFajr, true);
     const shuruq = sunAngleTime(jDate, location.lat, riseSetAngle, tShuruq, true);
     const dhuhr = midDay(jDate, tDhuhr);
-    const asr = asrTime(jDate, location.lat, 1, tAsr);
-    const maghrib = sunAngleTime(jDate, location.lat, riseSetAngle, tMaghrib, false);
-    const isha = sunAngleTime(jDate, location.lat, ishaAngle, tIsha, false);
+    const asr = asrTime(jDate, location.lat, asrFactor, tAsr);
+    const sunset = sunAngleTime(jDate, location.lat, riseSetAngle, tMaghrib, false);
+    const maghrib = maghribAngle ? sunAngleTime(jDate, location.lat, maghribAngle, tMaghrib, false) : sunset;
+    const isha = ishaMinutes ? sunset + ishaMinutes / 60 : sunAngleTime(jDate, location.lat, ishaAngle, tIsha, false);
 
     tFajr = fajr / 24;
     tShuruq = shuruq / 24;

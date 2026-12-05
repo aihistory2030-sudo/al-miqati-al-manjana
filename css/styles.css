@@ -4623,3 +4623,120 @@ html[data-theme^="white-"] .prayer-card.is-next .prayer-adhan {
   white-space: nowrap !important;
   flex-shrink: 0 !important;
 }
+
+/* =====================================================================
+   v26 — قالب وزارة الشؤون الدينية والأوقاف الجزائرية (أخضر فاتح رسمي)
+   ===================================================================== */
+html[data-theme="algeria-ministry"] {
+  --bg-base: #e7f5ed;
+  --bg-elevated: #ffffff;
+  --bg-bar: linear-gradient(180deg, #ffffff 0%, #eff9f3 100%);
+  --bg-hero: linear-gradient(180deg, #ffffff 0%, #edf8f1 100%);
+  --bg-card: linear-gradient(180deg, #ffffff 0%, #f1faf4 100%);
+  --bg-card-past: linear-gradient(180deg, rgba(226, 242, 232, 0.9) 0%, rgba(214, 236, 223, 0.92) 100%);
+  --bg-card-active: linear-gradient(135deg, #007a4d 0%, #005c39 60%, #00472c 100%);
+  --border-subtle: rgba(0, 122, 77, 0.24);
+  --border-active: #007a4d;
+  --text-primary: #063322;
+  --text-secondary: #14533a;
+  --text-muted: #2e6b52;
+  --clock-grad: linear-gradient(180deg, #005c39 0%, #052e1e 100%);
+  --accent-gold: #007a4d;
+  --accent-gold-soft: rgba(0, 122, 77, 0.14);
+  --accent-emerald: #059669;
+  --accent-emerald-soft: rgba(5, 150, 105, 0.14);
+  --iqama-bg: rgba(0, 122, 77, 0.12);
+  --iqama-text: #005c39;
+  --iqama-active-bg: #facc15;
+  --iqama-active-text: #052e1e;
+  --shadow-active: 0 18px 40px -10px rgba(0, 122, 77, 0.4), 0 0 0 2px #007a4d;
+}
+
+html[data-theme="algeria-ministry"] .mosque-name {
+  color: #004d30 !important;
+  text-shadow: none !important;
+}
+
+html[data-theme="algeria-ministry"] .clock-time {
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  background-clip: unset !important;
+  -webkit-text-fill-color: #043322 !important;
+  color: #043322 !important;
+  text-shadow: none !important;
+}
+
+html[data-theme="algeria-ministry"] .clock-colon,
+html[data-theme="algeria-ministry"] .countdown-timer,
+html[data-theme="algeria-ministry"] .day-name-hero {
+  color: #007a4d !important;
+  text-shadow: none !important;
+}
+
+html[data-theme="algeria-ministry"] .clock-seconds {
+  background: rgba(0, 122, 77, 0.12) !important;
+  color: #005c39 !important;
+  border-color: rgba(0, 122, 77, 0.35) !important;
+}
+
+html[data-theme="algeria-ministry"] .prayer-card.is-next,
+html[data-theme="algeria-ministry"] .prayer-card.is-next .prayer-name,
+html[data-theme="algeria-ministry"] .prayer-card.is-next .prayer-adhan,
+html[data-theme="algeria-ministry"] .prayer-card.is-next .prayer-icon {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+html[data-theme="algeria-ministry"] .prayer-card.is-next .prayer-name {
+  color: #fde047 !important;
+  -webkit-text-fill-color: #fde047 !important;
+}
+
+html[data-theme="algeria-ministry"] .prayer-card.is-next .prayer-status-badge {
+  background: #fde047 !important;
+  color: #043322 !important;
+}
+
+html[data-theme="algeria-ministry"] .prayer-status-badge {
+  background: rgba(0, 122, 77, 0.12) !important;
+  color: #005c39 !important;
+}
+
+html[data-theme="algeria-ministry"] .ctrl-btn,
+html[data-theme="algeria-ministry"] .info-pill {
+  background: #ffffff !important;
+  color: #043322 !important;
+  border-color: rgba(0, 122, 77, 0.28) !important;
+  box-shadow: 0 4px 12px rgba(0, 77, 48, 0.08) !important;
+}
+
+html[data-theme="algeria-ministry"] .linear-progress-track {
+  background: rgba(0, 122, 77, 0.18) !important;
+}
+
+html[data-theme="algeria-ministry"] .announcement-pill {
+  background: #ffffff !important;
+  border-color: #007a4d !important;
+  box-shadow: 0 8px 24px rgba(0, 77, 48, 0.12) !important;
+}
+
+html[data-theme="algeria-ministry"] .announcement-badge-wrap {
+  background: #007a4d !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="algeria-ministry"] body.has-photo-bg .bg-photo-scrim {
+  background: linear-gradient(180deg, rgba(231, 245, 237, 0.82) 0%, rgba(231, 245, 237, 0.72) 55%, rgba(231, 245, 237, 0.88) 100%) !important;
+}
+
+html[data-theme="algeria-ministry"] .settings-sidebar .tab-btn.active,
+html[data-theme="algeria-ministry"] #settings-modal .btn-primary,
+html[data-theme="algeria-ministry"] .hisn-badge-primary {
+  background: #007a4d !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="algeria-ministry"] .settings-sidebar .tab-btn.active .tab-text small,
+html[data-theme="algeria-ministry"] .settings-sidebar .tab-btn.active .tab-icon {
+  color: #ffffff !important;
+}

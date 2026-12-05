@@ -1,4 +1,4 @@
-const CACHE_NAME = "masjid-algeria-tv-v25";
+const CACHE_NAME = "masjid-algeria-tv-v26";
 const ASSETS = [
   "./",
   "./index.html",
@@ -14,7 +14,13 @@ const ASSETS = [
   "./js/pro-features.js",
   "./js/hisn-content.js",
   "./js/app.js",
+  "./assets/wallpapers/haram-makkah.jpg",
   "./assets/wallpapers/nabawi-twilight.jpg",
+  "./assets/wallpapers/aqsa-quds.jpg",
+  "./assets/wallpapers/djamaa-el-djazair.jpg",
+  "./assets/wallpapers/sheikh-zayed.jpg",
+  "./assets/wallpapers/hassan-ii.jpg",
+  "./assets/wallpapers/blue-mosque.jpg",
   "./assets/wallpapers/white-marble-mosque.jpg"
 ];
 

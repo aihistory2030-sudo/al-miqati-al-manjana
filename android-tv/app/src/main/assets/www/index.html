@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="sapphire" data-sky="isha">
+<html lang="ar" dir="rtl" data-theme="algeria-ministry" data-sky="isha">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#061529" />
+  <meta name="theme-color" content="#007a4d" />
   <title>المِيقَاتي · المَنجَانة — مواقيت الصلاة للمساجد الجزائرية</title>
   <link rel="icon" type="image/png" href="./assets/icon-192.png" />
   <link rel="apple-touch-icon" href="./assets/icon-512.png" />
@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@600;700;800;900&family=Changa:wght@700;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/styles.css?v=25" />
+  <link rel="stylesheet" href="./css/styles.css?v=26" />
 </head>
 <body>
   <!-- طبقات الخلفية السينمائية (صورة معمارية 4K حقيقية + سماء نجوم حية + مشهد 8K + زليج) -->
@@ -210,7 +210,7 @@
         <span id="health-status-dot" class="health-dot" title="حالة النظام: متصل وجاهز"></span>
         <span id="jumuah-indicator" class="jumuah-chip hidden">يوم الجمعة المبارك</span>
         <span id="csv-active-chip" class="jumuah-chip hidden">رزنامة رسمية CSV</span>
-        <span>المعيار الجزائري (18° / 17°)</span>
+        <span id="method-display-label">المعيار الجزائري (18° / 17°)</span>
         <div id="worshipper-qr-pill" class="worshipper-qr-pill hidden" title="امسح الرمز بهاتفك لمواقيت المسجد"></div>
       </div>
     </footer>
@@ -674,6 +674,27 @@
 
         <!-- تبويب 2: الإقامة وتعديلات الرزنامة ومدة إطفاء الشاشة لكل صلاة -->
         <div id="tab-times" class="tab-pane">
+          <div class="form-grid" style="margin-bottom: 16px;">
+            <label class="form-field full-span">
+              <span>نموذج التقويم وطريقة الحساب المعتمدة عالمياً (22 تقويماً رسمياً)</span>
+              <select id="inp-calc-method"></select>
+            </label>
+            <label class="form-field">
+              <span>المذهب الفقهي لصلاة العصر</span>
+              <select id="inp-asr-madhab">
+                <option value="1">الجمهور — المالكي والشافعي والحنبلي (المثل الواحد)</option>
+                <option value="2">المذهب الحنفي (المثلان)</option>
+              </select>
+            </label>
+            <div class="form-field" id="custom-angles-wrap">
+              <span>زوايا مخصّصة (فجر / عشاء — عند اختيار «زوايا مخصّصة»)</span>
+              <div style="display:flex; gap:8px;">
+                <input id="inp-custom-fajr" type="number" step="0.1" min="10" max="22" placeholder="18" />
+                <input id="inp-custom-isha" type="number" step="0.1" min="10" max="22" placeholder="17" />
+              </div>
+            </div>
+          </div>
+
           <p class="tab-note">يمكنك ضبط الإقامة لكل صلاة إما بعدد دقائق بعد الأذان أو بوقت ثابت (مثلاً 06:30)، مع تحديد مدة إطفاء الشاشة أثناء كل صلاة وتعديل الرزنامة المحلية (± دقيقة).</p>
           <div class="prayer-config-table pct-5col">
             <div class="pct-head">
@@ -745,7 +766,7 @@
           <div class="theme-gallery-title">الخلفية المعمارية للمسجد (اضغط B للتبديل المباشر أو ارفع صورة مسجدك الحقيقية):</div>
           <div id="scene-gallery" class="scene-gallery"></div>
           <div class="custom-photo-bar">
-            <button type="button" id="btn-upload-photo" class="btn-preview">🖼️ رفع صورة حقيقية لمسجدك كخلفية 4K</button>
+            <button type="button" id="btn-upload-photo" class="btn-preview">رفع صورة مسجد منطقتك الحقيقية كخلفية</button>
             <button type="button" id="btn-clear-photo" class="btn-secondary">إزالة الصورة المخصّصة</button>
             <input type="file" id="inp-custom-photo" accept="image/*" class="hidden" />
           </div>
@@ -1072,6 +1093,6 @@
     </div>
   </div>
 
-  <script type="module" src="./js/app.js?v=24"></script>
+  <script type="module" src="./js/app.js?v=26"></script>
 </body>
 </html>
