@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@600;700;800;900&family=Changa:wght@700;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/styles.css?v=28" />
+  <link rel="stylesheet" href="./css/styles.css?v=29" />
 </head>
 <body>
   <!-- طبقات الخلفية السينمائية (صورة معمارية 4K حقيقية + سماء نجوم حية + مشهد 8K + زليج) -->
@@ -215,23 +215,23 @@
       </div>
     </footer>
 
-    <!-- شريط التنقل السفلي الخاص بالهواتف (يظهر فقط في الوضع العمودي على الهواتف) -->
+    <!-- شريط التنقل السفلي الخاص بالهواتف (يظهر فقط على الهواتف) -->
     <nav id="mobile-nav" class="mobile-nav" aria-label="التنقل السريع للهاتف">
       <button type="button" class="mnav-btn active" data-mnav="home">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
         <span>المواقيت</span>
       </button>
+      <button type="button" class="mnav-btn" data-mnav="theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        <span>القالب</span>
+      </button>
       <button type="button" class="mnav-btn" data-mnav="adhkar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
         <span>الأذكار</span>
       </button>
-      <button type="button" class="mnav-btn" data-mnav="roznama">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span>الرزنامة</span>
-      </button>
-      <button type="button" class="mnav-btn" data-mnav="quick">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        <span>الإمام</span>
+      <button type="button" class="mnav-btn" data-mnav="qibla">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span>القبلة</span>
       </button>
       <button type="button" class="mnav-btn" data-mnav="settings">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
@@ -771,7 +771,7 @@
             <input type="file" id="inp-custom-photo" accept="image/*" class="hidden" />
           </div>
 
-          <div class="theme-gallery-title">اختر قالباً إسلامياً (26 قالباً — تشمل 6 قوالب بخلفية بيضاء كاملة «W» + تبديل الكل «C»):</div>
+          <div class="theme-gallery-title">اختر قالباً إسلامياً (8 قوالب مختارة عالية التباين — تبديل سريع من الفوتر أو حرف «C»):</div>
           <div id="theme-gallery" class="theme-gallery"></div>
           <input type="hidden" id="inp-theme" value="emerald" />
 
@@ -1093,6 +1093,6 @@
     </div>
   </div>
 
-  <script type="module" src="./js/app.js?v=27"></script>
+  <script type="module" src="./js/app.js?v=29"></script>
 </body>
 </html>

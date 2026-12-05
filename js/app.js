@@ -44,39 +44,18 @@ import { getContextualHisnPool } from "./hisn-content.js?v=20";
 import { ALGERIA_COMMUNES } from "./communes.js?v=24";
 import { playPresetAdhan, stopPresetAdhan } from "./adhan-presets.js?v=24";
 
-const STORAGE_KEY = "masjid_dz_tv_settings_v9";
+const STORAGE_KEY = "masjid_dz_tv_settings_v10";
 
-// كتالوج 27 قالباً إسلامياً (يتصدرها القالب الرسمي لوزارة الشؤون الدينية الجزائرية بالأخضر الفاتح)
+// كتالوج مختار من أفضل 8 قوالب إسلامية عالية التباين (تبديل فوري من الزر السفلي أو حرف C)
 const THEME_CATALOG = [
-  { id: "algeria-ministry", name: "وزارة الشؤون الدينية (أخضر فاتح)", tag: "قالب رسمي مريح بالأخضر الفاتح والأبيض", bg: "#e7f5ed", accent: "#007a4d", sec: "#059669" },
-  // قوالب الخلفية البيضاء الكاملة (#FFFFFF) مع تغيير كامل ألوان الخطوط
-  { id: "white-emerald", name: "بياض زمردي", tag: "خلفية بيضاء كاملة · خط زمردي", bg: "#ffffff", accent: "#065f46", sec: "#059669" },
-  { id: "white-obsidian", name: "بياض وحبر أسود", tag: "خلفية بيضاء كاملة · خط أسود فاحم", bg: "#ffffff", accent: "#09090b", sec: "#b45309" },
-  { id: "white-royal-blue", name: "بياض أزرق ملكي", tag: "خلفية بيضاء كاملة · خط كحلي", bg: "#ffffff", accent: "#1e3a8a", sec: "#0284c7" },
-  { id: "white-burgundy", name: "بياض عنابي أندلسي", tag: "خلفية بيضاء كاملة · خط ياقوتي", bg: "#ffffff", accent: "#881337", sec: "#be123c" },
-  { id: "white-teal", name: "بياض فيروزي تلمساني", tag: "خلفية بيضاء كاملة · خط فيروزي", bg: "#ffffff", accent: "#0f766e", sec: "#083344" },
-  { id: "white-purple", name: "بياض بنفسجي ملكي", tag: "خلفية بيضاء كاملة · خط بنفسجي", bg: "#ffffff", accent: "#5b21b6", sec: "#7c3aed" },
-  // القوالب الإسلامية والتراثية الداكنة والرخامية
+  { id: "sapphire", name: "الأزرق الملكي", tag: "كحلي ملكي وسماوي مضيء", bg: "#081d3b", accent: "#38bdf8", sec: "#22d3ee" },
   { id: "emerald", name: "الجامع الأعظم", tag: "زمردي ملكي وذهبي", bg: "#062119", accent: "#f4c95d", sec: "#10b981" },
   { id: "kaaba", name: "كسوة الكعبة", tag: "أسود مخملي وذهب 24K", bg: "#0b0a08", accent: "#e6c15a", sec: "#d4af37" },
-  { id: "nabawi", name: "القبة الخضراء", tag: "أخضر نبوي وعاجي", bg: "#0a2c1a", accent: "#f0d27a", sec: "#4ade80" },
   { id: "aqsa", name: "قبة الصخرة", tag: "لازوردي مقدسي وذهبي", bg: "#071a33", accent: "#f5c542", sec: "#2dd4bf" },
-  { id: "alhambra", name: "قصر الحمراء", tag: "ياقوتي عنابي وذهبي", bg: "#2b0912", accent: "#f4c95d", sec: "#fb7185" },
-  { id: "cordoba", name: "جامع قرطبة", tag: "قرميدي أندلسي وذهبي", bg: "#260f0a", accent: "#f0c475", sec: "#f59e0b" },
-  { id: "qayrawan", name: "جامع القيروان", tag: "زيتوني مغاربي وذهبي", bg: "#17210e", accent: "#e8be5a", sec: "#a3e635" },
-  { id: "azhar", name: "الجامع الأزهر", tag: "برونزي فاطمي وكهرمان", bg: "#1f1b17", accent: "#f2b84b", sec: "#e0a94c" },
-  { id: "sultan-ahmet", name: "المسجد الأزرق", tag: "خزف إزنيق وفيروزي", bg: "#09233b", accent: "#38d9c0", sec: "#f3c868" },
-  { id: "umayyad", name: "الجامع الأموي", tag: "جوزي دمشقي وفسيفساء", bg: "#211710", accent: "#d9b35f", sec: "#34d399" },
-  { id: "ramadan-night", name: "ليالي رمضان", tag: "نيلي مرصّع وفانوس ذهبي", bg: "#0c1336", accent: "#ffd166", sec: "#818cf8" },
-  { id: "obsidian", name: "ليل الصحراء OLED", tag: "أسود فائق وكهرماني", bg: "#05070c", accent: "#fbbf24", sec: "#34d399" },
-  { id: "sapphire", name: "أزرق المتوسط", tag: "كحلي ملكي وسماوي", bg: "#081d3b", accent: "#38bdf8", sec: "#22d3ee" },
-  { id: "tassili", name: "غروب الطاسيلي", tag: "بني صحراوي وغروب", bg: "#2b160b", accent: "#fb923c", sec: "#fbbf24" },
-  { id: "andalus-teal", name: "فسيفساء تلمسان", tag: "فيروزي ونحاسي ذهبي", bg: "#072830", accent: "#f5b971", sec: "#2dd4bf" },
-  { id: "amethyst", name: "ليل قسنطينة", tag: "بنفسجي ملكي وشمباني", bg: "#1c1030", accent: "#f0c969", sec: "#c084fc" },
-  { id: "makkah-marble", name: "رخام الحرم المكي", tag: "نهاري ناصع وذهب الكسوة", bg: "#eef1f4", accent: "#14120e", sec: "#c8961e" },
-  { id: "ivory", name: "الرخام الأندلسي", tag: "نهاري مضيء وزمردي", bg: "#f4f0e6", accent: "#065f46", sec: "#b45309" },
-  { id: "sand-day", name: "رمال غرداية", tag: "نهاري رملي دافئ", bg: "#efe5d3", accent: "#78350f", sec: "#d97706" },
-  { id: "pearl-blue", name: "لؤلؤة وهران", tag: "نهاري لؤلؤي وأزرق", bg: "#eaf1f8", accent: "#1e40af", sec: "#0284c7" }
+  { id: "alhambra", name: "قصر الحمراء", tag: "عنابي أندلسي وذهبي", bg: "#2b0912", accent: "#f4c95d", sec: "#fb7185" },
+  { id: "white-royal-blue", name: "بياض أزرق ملكي", tag: "خلفية بيضاء نقية · خط كحلي", bg: "#ffffff", accent: "#1e3a8a", sec: "#0284c7" },
+  { id: "white-emerald", name: "بياض زمردي", tag: "خلفية بيضاء نقية · خط زمردي", bg: "#ffffff", accent: "#065f46", sec: "#059669" },
+  { id: "ivory", name: "الرخام الأندلسي", tag: "نهاري مضيء وزمردي", bg: "#f4f0e6", accent: "#065f46", sec: "#b45309" }
 ];
 
 const PRAYER_META = [
@@ -1908,10 +1887,15 @@ function bindEvents() {
         closeSettings();
         closeRoznama();
         closeQuickModal();
+        document.getElementById("qibla-modal")?.classList.add("hidden");
         previewMode = null;
         hideAllOverlays();
+      } else if (target === "theme") {
+        cycleThemeLive();
       } else if (target === "adhkar") {
         startPreview("adhkar");
+      } else if (target === "qibla") {
+        openQiblaModal();
       } else if (target === "roznama") {
         openRoznama();
       } else if (target === "quick") {

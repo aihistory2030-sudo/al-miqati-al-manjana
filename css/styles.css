@@ -5058,7 +5058,303 @@ html[data-theme="algeria-ministry"] .settings-sidebar .tab-btn.active .tab-icon 
     z-index: 50 !important;
     background: var(--bg-base) !important;
     border-top: 1px solid var(--border-subtle) !important;
-    padding: 8px 4px calc(8px + env(safe-area-inset-bottom)) !important;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom)) !important;
     box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  /* ===================================================================
+     v29 — شاشة هاتف واحدة بدون أي تمرير (100dvh) + لوحة إدارة خالية من التداخل
+     =================================================================== */
+  html, body {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+  }
+
+  .tv-stage,
+  .tv-stage.layout-minbar,
+  .tv-stage.layout-sanctuary {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    padding: 8px 12px calc(66px + env(safe-area-inset-bottom)) 12px !important;
+    gap: 8px !important;
+  }
+
+  .tv-stage .top-bar {
+    padding: 7px 12px !important;
+    border-radius: 14px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .tv-stage .mosque-emblem {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .tv-stage .mosque-name {
+    font-size: 1.02rem !important;
+    margin-bottom: 1px !important;
+  }
+
+  .tv-stage .wilaya-line {
+    font-size: 0.72rem !important;
+  }
+
+  /* إعادة ضبط الساعة والعدّ التنازلي في بطاقة مدمجة أنيقة (صفّان فقط) */
+  .tv-stage .hero-stage-unified,
+  .tv-stage.layout-minbar .hero-stage-unified {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    grid-template-areas:
+      "date date"
+      "clock countdown" !important;
+    align-items: center !important;
+    padding: 10px 14px !important;
+    gap: 6px 10px !important;
+    border-radius: 18px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .tv-stage .wing-date {
+    grid-area: date !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: baseline !important;
+    gap: 8px !important;
+    padding-bottom: 5px !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+  }
+
+  .tv-stage.layout-minbar .day-name-hero,
+  .tv-stage .day-name-hero {
+    font-size: 0.96rem !important;
+  }
+
+  .tv-stage.layout-minbar .hijri-date-hero,
+  .tv-stage .hijri-date-hero {
+    font-size: 0.86rem !important;
+  }
+
+  .tv-stage .gregorian-date-hero,
+  .tv-stage .occasion-pill,
+  .tv-stage .ramadan-ribbon {
+    display: none !important;
+  }
+
+  .tv-stage .hero-center-clock {
+    grid-area: clock !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  .tv-stage.layout-minbar .clock-time,
+  .tv-stage .clock-time {
+    font-size: 2.3rem !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+  }
+
+  .tv-stage.layout-minbar .clock-seconds,
+  .tv-stage .clock-seconds {
+    font-size: 0.85rem !important;
+    padding: 2px 6px !important;
+  }
+
+  .tv-stage .wing-countdown {
+    grid-area: countdown !important;
+    border-top: none !important;
+    border-right: 1px solid var(--border-subtle) !important;
+    padding: 0 10px 0 0 !important;
+    gap: 3px !important;
+  }
+
+  .tv-stage.layout-minbar .next-label-row,
+  .tv-stage .next-label-row {
+    font-size: 0.78rem !important;
+  }
+
+  .tv-stage.layout-minbar .countdown-timer,
+  .tv-stage .countdown-timer {
+    font-size: 1.38rem !important;
+    line-height: 1.05 !important;
+  }
+
+  .tv-stage .linear-progress-wrap {
+    gap: 6px !important;
+    min-height: 16px !important;
+  }
+
+  .tv-stage .linear-percent {
+    font-size: 0.72rem !important;
+  }
+
+  /* الصلوات الخمس تملأ المساحة المتبقية بالكامل دون أي نزول في الصفحة */
+  .tv-stage .prayers-section {
+    flex: 1 !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .tv-stage .prayers-grid,
+  .tv-stage.layout-minbar .prayers-grid {
+    flex: 1 !important;
+    min-height: 0 !important;
+    display: grid !important;
+    grid-template-rows: repeat(5, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    height: 100% !important;
+  }
+
+  .tv-stage .prayer-card,
+  .tv-stage.layout-minbar .prayer-card {
+    padding: 6px 12px !important;
+    border-radius: 14px !important;
+    min-height: 0 !important;
+  }
+
+  .tv-stage.layout-minbar .prayer-name,
+  .tv-stage .prayer-name {
+    font-size: 1.05rem !important;
+  }
+
+  .tv-stage.layout-minbar .prayer-adhan,
+  .tv-stage .prayer-adhan {
+    font-size: 1.38rem !important;
+  }
+
+  .tv-stage.layout-minbar .prayer-iqama-pill,
+  .tv-stage .prayer-iqama-pill {
+    min-width: 88px !important;
+    padding: 4px 8px !important;
+    font-size: 0.74rem !important;
+  }
+
+  /* إخفاء الشريط السفلي المكرر على الهاتف حتى تبقى الشاشة صافية وممتلئة بالصلوات الخمس */
+  .tv-stage .bottom-bar {
+    display: none !important;
+  }
+
+  /* لوحة الإدارة والإعدادات للهاتف — نظيفة 100% بدون أي تداخل */
+  #settings-modal .settings-panel {
+    width: 100% !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  #settings-modal .settings-header {
+    padding: 12px 14px !important;
+    flex-shrink: 0 !important;
+  }
+
+  #settings-modal .settings-header h2 {
+    font-size: 1rem !important;
+    line-height: 1.3 !important;
+  }
+
+  #settings-modal .settings-header p {
+    display: none !important;
+  }
+
+  #settings-modal .settings-workspace {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  #settings-modal .settings-sidebar {
+    width: 100% !important;
+    max-height: none !important;
+    flex-shrink: 0 !important;
+    padding: 8px 10px !important;
+    border-left: none !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+
+  #settings-modal .settings-sidebar .settings-tabs {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+  }
+
+  #settings-modal .settings-sidebar .tab-btn {
+    width: auto !important;
+    min-width: max-content !important;
+    padding: 7px 13px !important;
+    border-radius: 999px !important;
+    gap: 0 !important;
+  }
+
+  #settings-modal .settings-sidebar .tab-icon,
+  #settings-modal .settings-sidebar .tab-text small {
+    display: none !important;
+  }
+
+  #settings-modal .settings-sidebar .tab-text strong {
+    font-size: 0.84rem !important;
+    white-space: nowrap !important;
+  }
+
+  #settings-modal .settings-body {
+    flex: 1 !important;
+    min-height: 0 !important;
+    padding: 14px 12px 24px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  #settings-modal .form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  #settings-modal .pct-head {
+    display: none !important;
+  }
+
+  #settings-modal .pct-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    padding: 10px !important;
+    border-radius: 12px !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    margin-bottom: 8px !important;
+  }
+
+  #settings-modal .pct-row strong {
+    grid-column: 1 / -1 !important;
+    color: var(--accent-gold) !important;
+    font-size: 0.96rem !important;
+  }
+
+  #settings-modal .backup-bar,
+  #settings-modal .custom-photo-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  #settings-modal .backup-actions {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  #settings-modal .settings-footer {
+    padding: 10px 12px !important;
+    flex-shrink: 0 !important;
+    gap: 8px !important;
   }
 }
