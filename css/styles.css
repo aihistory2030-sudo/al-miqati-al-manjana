@@ -3833,7 +3833,7 @@ html[data-theme^="white-"] .prayer-card.is-next .prayer-adhan {
 .btn-secondary:hover { background: rgba(255, 255, 255, 0.14); }
 
 /* =====================================================================
-   v19 — تصميم نظيف بدون أي رموز غريبة + لوحة إعدادات بقائمة جانبية سهلة
+   v21 — تصميم نظيف + لوحة تحكم جانبية احترافية تتبع ألوان وشكل القالب النشط
    ===================================================================== */
 .astrolabe-halo,
 .celestial-arc-wrap,
@@ -3843,35 +3843,59 @@ html[data-theme^="white-"] .prayer-card.is-next .prayer-adhan {
   display: none !important;
 }
 
-.settings-modal {
-  background: rgba(2, 10, 22, 0.82) !important;
-  backdrop-filter: blur(10px) !important;
-  -webkit-backdrop-filter: blur(10px) !important;
+/* تحويل نافذة الإعدادات إلى لوحة تحكم جانبية احترافية (Full-Height Side Drawer) */
+#settings-modal.settings-modal {
+  background: rgba(0, 0, 0, 0.58) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  display: flex !important;
+  justify-content: flex-start !important; /* في RTL: يلتصق بالحافة اليمنى */
+  align-items: stretch !important;
+  padding: 0 !important;
 }
 
-.settings-panel {
-  width: min(1060px, 95vw) !important;
-  height: min(88vh, 780px) !important;
-  max-height: 92vh !important;
-  background: #071628 !important;
-  border: 1px solid rgba(56, 189, 248, 0.28) !important;
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65) !important;
+#settings-modal.settings-modal.hidden {
+  display: none !important;
 }
 
-.settings-header {
-  padding: 16px 24px !important;
-  background: rgba(4, 15, 30, 0.9) !important;
-  border-bottom: 1px solid rgba(56, 189, 248, 0.16) !important;
+#settings-modal .settings-panel {
+  width: min(960px, 94vw) !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  border-radius: 24px 0 0 24px !important;
+  background: var(--bg-body, #071628) !important;
+  color: var(--text-primary, #ffffff) !important;
+  border: none !important;
+  border-left: 2px solid var(--accent-gold, #38bdf8) !important;
+  box-shadow: -20px 0 70px rgba(0, 0, 0, 0.55) !important;
+  animation: drawerSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.settings-header h2 {
-  font-size: 1.28rem !important;
-  color: #38bdf8 !important;
+@keyframes drawerSlideIn {
+  from { transform: translateX(48px); opacity: 0.6; }
+  to   { transform: translateX(0); opacity: 1; }
 }
 
-.settings-header p {
+#settings-modal .settings-header {
+  padding: 18px 24px !important;
+  background: var(--bg-bar, rgba(4, 15, 30, 0.92)) !important;
+  border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.14)) !important;
+}
+
+#settings-modal .settings-header h2 {
+  font-size: 1.25rem !important;
+  color: var(--accent-gold, #38bdf8) !important;
+}
+
+#settings-modal .settings-header p {
   font-size: 0.86rem !important;
-  color: #94a3b8 !important;
+  color: var(--text-muted, #94a3b8) !important;
+}
+
+#settings-modal .close-btn {
+  background: var(--bg-card, rgba(255, 255, 255, 0.08)) !important;
+  color: var(--text-primary, #ffffff) !important;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.18)) !important;
 }
 
 .settings-workspace {
@@ -3879,17 +3903,19 @@ html[data-theme^="white-"] .prayer-card.is-next .prayer-adhan {
   flex: 1;
   min-height: 0;
   overflow: hidden;
+  background: var(--bg-body, #071628);
 }
 
 .settings-sidebar {
-  width: 268px;
+  width: 260px;
   flex-shrink: 0;
-  background: rgba(3, 12, 24, 0.82);
-  border-left: 1px solid rgba(56, 189, 248, 0.16);
+  background: var(--bg-bar, rgba(3, 12, 24, 0.85));
+  border-left: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.14));
   overflow-y: auto;
-  padding: 14px 12px;
+  overflow-x: hidden;
+  padding: 16px 12px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(56, 189, 248, 0.35) transparent;
+  scrollbar-color: var(--accent-gold, #38bdf8) transparent;
 }
 
 .settings-sidebar .settings-tabs {
@@ -3910,40 +3936,41 @@ html[data-theme^="white-"] .prayer-card.is-next .prayer-adhan {
   text-align: right;
   padding: 12px 14px !important;
   border-radius: 14px !important;
-  border: 1px solid transparent !important;
-  background: rgba(255, 255, 255, 0.025) !important;
-  color: #cbd5e1 !important;
-  transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08)) !important;
+  background: var(--bg-card, rgba(255, 255, 255, 0.03)) !important;
+  color: var(--text-primary, #e2e8f0) !important;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
   white-space: normal !important;
 }
 
 .settings-sidebar .tab-btn:hover {
-  background: rgba(56, 189, 248, 0.1) !important;
-  border-color: rgba(56, 189, 248, 0.28) !important;
-  color: #ffffff !important;
+  border-color: var(--accent-gold, #38bdf8) !important;
+  transform: translateX(-2px);
 }
 
 .settings-sidebar .tab-btn.active {
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(14, 116, 144, 0.24)) !important;
-  border-color: rgba(56, 189, 248, 0.65) !important;
-  color: #ffffff !important;
-  box-shadow: inset -4px 0 0 #38bdf8, 0 8px 20px rgba(0, 0, 0, 0.28);
+  background: var(--accent-gold, #38bdf8) !important;
+  border-color: var(--accent-gold, #38bdf8) !important;
+  color: var(--bg-body, #041325) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
 }
 
 .settings-sidebar .tab-icon {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: rgba(56, 189, 248, 0.12);
-  color: #38bdf8;
+  background: var(--bg-body, rgba(0, 0, 0, 0.2));
+  color: var(--accent-gold, #38bdf8);
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
 }
 
 .settings-sidebar .tab-btn.active .tab-icon {
-  background: #38bdf8;
-  color: #041325;
+  background: rgba(0, 0, 0, 0.18);
+  color: var(--bg-body, #041325);
+  border-color: transparent;
 }
 
 .settings-sidebar .tab-icon svg {
@@ -3959,52 +3986,111 @@ html[data-theme^="white-"] .prayer-card.is-next .prayer-adhan {
 }
 
 .settings-sidebar .tab-text strong {
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   font-weight: 800;
   line-height: 1.25;
 }
 
 .settings-sidebar .tab-text small {
-  font-size: 0.76rem;
-  color: #94a3b8;
+  font-size: 0.75rem;
+  color: var(--text-muted, #94a3b8);
   font-weight: 600;
   line-height: 1.25;
 }
 
 .settings-sidebar .tab-btn.active .tab-text small {
-  color: #bae6fd;
+  color: var(--bg-body, #041325);
+  opacity: 0.82;
 }
 
-.settings-body {
+#settings-modal .settings-body {
   flex: 1;
   min-width: 0;
   padding: 22px 26px !important;
   overflow-y: auto !important;
+  overflow-x: hidden !important;
   scroll-behavior: smooth;
+  color: var(--text-primary, #ffffff) !important;
   scrollbar-width: thin;
-  scrollbar-color: rgba(56, 189, 248, 0.4) rgba(255, 255, 255, 0.04);
+  scrollbar-color: var(--accent-gold, #38bdf8) transparent;
+}
+
+/* توحيد ألوان الحقول والأزرار والبطاقات داخل اللوحة الجانبية مع القالب النشط */
+#settings-modal .form-field span,
+#settings-modal .theme-gallery-title,
+#settings-modal .backup-bar span {
+  color: var(--text-primary, #ffffff) !important;
+}
+
+#settings-modal input,
+#settings-modal select,
+#settings-modal textarea {
+  background: var(--bg-card, rgba(255, 255, 255, 0.06)) !important;
+  color: var(--text-primary, #ffffff) !important;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.18)) !important;
+}
+
+#settings-modal select option {
+  background: var(--bg-body, #071628);
+  color: var(--text-primary, #ffffff);
+}
+
+#settings-modal .tab-note,
+#settings-modal .backup-bar,
+#settings-modal .pct-table {
+  background: var(--bg-card, rgba(255, 255, 255, 0.04)) !important;
+  border-color: var(--border-subtle, rgba(255, 255, 255, 0.14)) !important;
+  color: var(--text-primary, #ffffff) !important;
+}
+
+#settings-modal .theme-card,
+#settings-modal .scene-card {
+  background: var(--bg-card, rgba(255, 255, 255, 0.04)) !important;
+  border-color: var(--border-subtle, rgba(255, 255, 255, 0.14)) !important;
+  color: var(--text-primary, #ffffff) !important;
+}
+
+#settings-modal .theme-card.active,
+#settings-modal .scene-card.active {
+  border-color: var(--accent-gold, #38bdf8) !important;
+  box-shadow: 0 0 0 2px var(--accent-gold, #38bdf8) !important;
+}
+
+#settings-modal .btn-primary {
+  background: var(--accent-gold, #38bdf8) !important;
+  color: var(--bg-body, #041325) !important;
+  border: none !important;
+  font-weight: 900 !important;
+}
+
+#settings-modal .btn-secondary,
+#settings-modal .btn-preview {
+  background: var(--bg-card, rgba(255, 255, 255, 0.08)) !important;
+  color: var(--text-primary, #ffffff) !important;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.2)) !important;
+}
+
+#settings-modal .settings-footer {
+  background: var(--bg-bar, rgba(4, 15, 30, 0.92)) !important;
+  border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.14)) !important;
 }
 
 .settings-body::-webkit-scrollbar,
 .settings-sidebar::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 
 .settings-body::-webkit-scrollbar-thumb,
 .settings-sidebar::-webkit-scrollbar-thumb {
-  background: rgba(56, 189, 248, 0.35);
+  background: var(--accent-gold, #38bdf8);
   border-radius: 999px;
 }
 
-.settings-footer {
-  background: rgba(4, 15, 30, 0.92) !important;
-  border-top: 1px solid rgba(56, 189, 248, 0.16) !important;
-}
-
 @media (max-width: 780px) {
-  .settings-panel {
-    width: 98vw !important;
-    height: 94vh !important;
+  #settings-modal .settings-panel {
+    width: 100vw !important;
+    border-radius: 0 !important;
+    border-left: none !important;
   }
   .settings-workspace {
     flex-direction: column;
@@ -4012,9 +4098,9 @@ html[data-theme^="white-"] .prayer-card.is-next .prayer-adhan {
   .settings-sidebar {
     width: 100%;
     border-left: none;
-    border-bottom: 1px solid rgba(56, 189, 248, 0.18);
-    padding: 10px 10px;
-    max-height: 120px;
+    border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.16));
+    padding: 10px;
+    max-height: 112px;
   }
   .settings-sidebar .settings-tabs {
     flex-direction: row !important;
@@ -4023,22 +4109,22 @@ html[data-theme^="white-"] .prayer-card.is-next .prayer-adhan {
   }
   .settings-sidebar .tab-btn {
     width: auto;
-    min-width: 150px;
+    min-width: 146px;
     padding: 8px 12px !important;
   }
   .settings-sidebar .tab-text small {
     display: none;
   }
-  .settings-body {
-    padding: 14px 14px !important;
+  #settings-modal .settings-body {
+    padding: 14px !important;
   }
 }
 
 /* =====================================================================
-   v20 — شاشة ولافتة حصن المسلم والآيات القرآنية الدورية (وضوح تام 30م)
+   v21 — شاشة ولافتة حصن المسلم والآيات القرآنية (تتبع القالب النشط أيضاً)
    ===================================================================== */
 .overlay-hisn {
-  background: radial-gradient(circle at 50% 30%, #0b2444 0%, #040d1a 75%, #020810 100%) !important;
+  background: var(--bg-body, #040d1a) !important;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -4060,9 +4146,9 @@ html[data-theme^="white-"] .prayer-card.is-next .prayer-adhan {
 .hisn-mini-clock {
   font-size: clamp(1.35rem, 2.4vw, 2.2rem);
   font-weight: 900;
-  color: #ffffff;
-  background: rgba(56, 189, 248, 0.14);
-  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: var(--text-primary, #ffffff);
+  background: var(--bg-card, rgba(56, 189, 248, 0.14));
+  border: 1px solid var(--accent-gold, #38bdf8);
   padding: 6px 18px;
   border-radius: 999px;
 }
@@ -4070,21 +4156,21 @@ html[data-theme^="white-"] .prayer-card.is-next .prayer-adhan {
 .hisn-mini-next {
   font-size: clamp(0.95rem, 1.45vw, 1.35rem);
   font-weight: 700;
-  color: #bae6fd;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-primary, #bae6fd);
+  background: var(--bg-card, rgba(255, 255, 255, 0.06));
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.14));
   padding: 8px 18px;
   border-radius: 999px;
 }
 
 .hisn-card {
   width: min(1160px, 92vw);
-  background: rgba(7, 22, 40, 0.92);
-  border: 1.5px solid rgba(56, 189, 248, 0.38);
+  background: var(--bg-card, rgba(7, 22, 40, 0.92));
+  border: 2px solid var(--accent-gold, #38bdf8);
   border-radius: 26px;
   padding: clamp(26px, 4.2vh, 52px) clamp(24px, 4.5vw, 60px);
   text-align: center;
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.38);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -4099,19 +4185,18 @@ html[data-theme^="white-"] .prayer-card.is-next .prayer-adhan {
 }
 
 .hisn-badge-primary {
-  background: rgba(56, 189, 248, 0.2);
-  border: 1px solid rgba(56, 189, 248, 0.55);
-  color: #38bdf8;
+  background: var(--accent-gold, #38bdf8);
+  color: var(--bg-body, #041325);
   font-size: clamp(0.95rem, 1.45vw, 1.3rem);
-  font-weight: 800;
+  font-weight: 900;
   padding: 6px 20px;
   border-radius: 999px;
 }
 
 .hisn-badge-secondary {
-  background: rgba(250, 204, 21, 0.14);
-  border: 1px solid rgba(250, 204, 21, 0.45);
-  color: #fde047;
+  background: var(--bg-bar, rgba(250, 204, 21, 0.14));
+  border: 1px solid var(--accent-gold, #fde047);
+  color: var(--text-primary, #fde047);
   font-size: clamp(0.92rem, 1.35vw, 1.2rem);
   font-weight: 800;
   padding: 6px 18px;
@@ -4123,23 +4208,21 @@ html[data-theme^="white-"] .prayer-card.is-next .prayer-adhan {
   font-size: clamp(1.75rem, 3.6vw, 3.5rem);
   line-height: 1.72;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary, #ffffff);
   max-width: 28ch;
   margin: 0 auto;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
 }
 
 .hisn-source {
   font-size: clamp(1rem, 1.55vw, 1.4rem);
   font-weight: 700;
-  color: #93c5fd;
-  letter-spacing: 0.01em;
+  color: var(--accent-gold, #93c5fd);
 }
 
 .hisn-progress-track {
   width: min(620px, 82%);
   height: 6px;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--border-subtle, rgba(255, 255, 255, 0.14));
   border-radius: 999px;
   overflow: hidden;
 }
@@ -4147,7 +4230,7 @@ html[data-theme^="white-"] .prayer-card.is-next .prayer-adhan {
 .hisn-progress-fill {
   height: 100%;
   width: 100%;
-  background: linear-gradient(90deg, #38bdf8, #fde047);
+  background: var(--accent-gold, #38bdf8);
   border-radius: 999px;
   transition: width 0.25s linear;
 }
