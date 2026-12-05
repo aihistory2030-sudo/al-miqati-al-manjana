@@ -39,7 +39,7 @@ import {
   stopCustomAdhanAudio
 } from "./pro-features.js?v=15";
 
-const STORAGE_KEY = "masjid_dz_tv_settings_v5";
+const STORAGE_KEY = "masjid_dz_tv_settings_v6";
 
 // كتالوج 26 قالباً إسلامياً (يشمل 6 قوالب بخلفية بيضاء كاملة يتغيّر فيها لون الخط بالكامل)
 const THEME_CATALOG = [
@@ -77,7 +77,7 @@ const PRAYER_META = [
   {
     key: "fajr",
     label: "الفجر",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg>`
+    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`
   },
   {
     key: "dhuhr",
@@ -109,10 +109,10 @@ const DEFAULT_SETTINGS = {
   ramadanMode: "auto",
   showWeather: true,
   includeSpiritual: true,
-  layout: "sanctuary",
+  layout: "minbar",
   scene: "pure-canvas", // خلفية نقية فائقة الحدة لشاشات التلفاز 4K/FullHD بدون تشويش صور مضغوطة
   customPhotoDataUrl: "",
-  theme: "emerald",
+  theme: "sapphire",
   autoTheme: false,
   backrowZoom: false,
   digitStyle: "western",
@@ -1715,6 +1715,8 @@ function bindEvents() {
       document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById(btn.dataset.tab).classList.add("active");
+      const scrollArea = document.getElementById("settings-body-scroll");
+      if (scrollArea) scrollArea.scrollTo({ top: 0, behavior: "smooth" });
     });
   });
 
