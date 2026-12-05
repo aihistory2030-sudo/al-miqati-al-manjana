@@ -3,164 +3,251 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>المِيقَاتي · المَنجَانة — ريموت الإمام بالهاتف</title>
+  <meta name="theme-color" content="#061529" />
+  <title>ريموت الإمام السحابي — المِيقَاتي · المَنجَانة</title>
+  <link rel="icon" type="image/png" href="./assets/icon-192.png" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Cairo", system-ui, sans-serif;
-      background: #04130f;
+      background: #061529;
       color: #f8fafc;
       min-height: 100vh;
       padding: 16px;
+      padding-bottom: 36px;
     }
     .wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
-    .hdr {
-      background: linear-gradient(135deg, #0b2d22, #071e17);
-      border: 1px solid rgba(244, 201, 93, 0.35);
+    .card {
+      background: #0c2240;
+      border: 1px solid rgba(56, 189, 248, 0.28);
       border-radius: 18px;
       padding: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .head h1 { font-size: 1.25rem; color: #38bdf8; font-weight: 900; }
+    .head p { font-size: 0.85rem; color: #94a3b8; margin-top: 2px; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;
+      background: rgba(148, 163, 184, 0.15); color: #cbd5e1;
+    }
+    .status-pill.online { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.45); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { display: flex; flex-direction: column; gap: 5px; font-size: 0.85rem; font-weight: 700; color: #cbd5e1; }
+    input, textarea, select {
+      width: 100%; background: #071628; color: #fff;
+      border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 11px;
+      padding: 10px 12px; font-family: inherit; font-size: 0.95rem; font-weight: 700;
+    }
+    .btn {
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      background: #0f2c52; color: #fff;
+      border-radius: 13px; padding: 12px 14px;
+      font-family: inherit; font-size: 0.94rem; font-weight: 800;
+      cursor: pointer; transition: transform 0.12s ease, background 0.15s ease;
       text-align: center;
     }
-    .hdr h1 { font-size: 1.35rem; color: #f4c95d; }
-    .hdr p { font-size: 0.9rem; color: #b7d3c8; margin-top: 4px; }
-    .status-dot {
-      display: inline-block; width: 9px; height: 9px; border-radius: 50%;
-      background: #10b981; margin-left: 6px;
-    }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .btn {
-      padding: 15px 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(244, 201, 93, 0.28);
-      background: rgba(12, 42, 33, 0.85);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.12s ease, background 0.2s ease;
-    }
-    .btn:active { transform: scale(0.96); background: rgba(244, 201, 93, 0.22); }
-    .btn.primary { background: #f4c95d; color: #051912; border-color: #f4c95d; }
-    .btn.danger { background: rgba(153, 27, 27, 0.55); border-color: rgba(248, 113, 113, 0.5); }
-    .card {
-      background: rgba(11, 36, 28, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .card h2 { font-size: 1rem; color: #f4c95d; }
-    input[type="text"] {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: #04100d;
-      color: #fff;
-      font-family: inherit;
-      font-size: 1rem;
-    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: #38bdf8; color: #041325; border-color: #38bdf8; }
+    .btn-danger { background: rgba(239, 68, 68, 0.22); border-color: rgba(248, 113, 113, 0.55); color: #fecaca; }
+    .btn-gold { background: rgba(250, 204, 21, 0.18); border-color: rgba(250, 204, 21, 0.5); color: #fef08a; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .sec-title { font-size: 0.98rem; font-weight: 900; color: #38bdf8; margin-bottom: 10px; }
     .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #10b981;
-      color: #03150f;
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-weight: 800;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #0284c7; color: #fff; padding: 10px 20px; border-radius: 999px;
+      font-weight: 800; font-size: 0.9rem; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 99;
     }
     .toast.show { opacity: 1; }
+    .live-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+      background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.2);
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="hdr">
-      <h1>📱 المِيقَاتي · المَنجَانة — ريموت الإمام</h1>
-      <p><span class="status-dot"></span><span id="mosque-info">متصل بشاشة المسجد عبر Wi-Fi المحلي</span></p>
-    </div>
+    <div class="card">
+      <div class="head">
+        <div>
+          <h1>ريموت الإمام السحابي</h1>
+          <p id="mosque-subtitle">تحكم بشاشات المسجد من أي مكان</p>
+        </div>
+        <span id="status-pill" class="status-pill"><span class="dot"></span><span id="status-text">جاري الاتصال</span></span>
+      </div>
 
-    <div class="grid">
-      <button class="btn primary" onclick="sendCmd('mode', 'normal')">🏠 العودة للشاشة الرئيسية</button>
-      <button class="btn danger" onclick="sendCmd('mode', 'prayer')">🌑 إطفاء الشاشة فوراً</button>
-      <button class="btn" onclick="sendCmd('mode', 'adhkar')">📿 تشغيل أذكار بعد الصلاة</button>
-      <button class="btn" onclick="sendCmd('mode', 'khutbah')">🕌 شاشة خطبة الجمعة</button>
-      <button class="btn" onclick="sendCmd('mode', 'lessons')">📖 برنامج دروس المسجد</button>
-      <button class="btn" onclick="sendCmd('mode', 'charity')">🤝 حساب المسجد CCP</button>
-      <button class="btn" onclick="sendCmd('mode', 'eid')">✨ إعلان صلاة العيد</button>
-      <button class="btn" onclick="sendCmd('mode', 'janazah')">🤲 إعلان صلاة الجنازة</button>
-      <button class="btn" onclick="sendCmd('iqama_plus1', '')">⏱️ تأخير الإقامة +1 د</button>
-      <button class="btn" onclick="sendCmd('cycle_theme', '')">🎨 تبديل القالب اللوني</button>
-      <button class="btn" onclick="sendCmd('cycle_white', '')">⬜ قوالب الخلفية البيضاء</button>
-      <button class="btn" onclick="sendCmd('cycle_scene', '')">🖼️ تبديل الخلفية 4K</button>
-      <button class="btn" onclick="sendCmd('toggle_layout', '')">📐 تبديل التخطيط الأفقي (16:9)</button>
-      <button class="btn" onclick="sendCmd('toggle_kiosk', '')">🔒 تفعيل/إلغاء وضع القفل</button>
+      <div class="row" style="margin-top: 12px;">
+        <label>
+          رمز المسجد السحابي
+          <input id="inp-code" type="text" placeholder="DZ-1601" dir="ltr" />
+        </label>
+        <label>
+          الرقم السري PIN (إن وُجد)
+          <input id="inp-pin" type="password" placeholder="••••" dir="ltr" />
+        </label>
+      </div>
+      <div class="grid-2">
+        <button id="btn-connect" class="btn btn-primary">اتصال بشاشة المسجد</button>
+        <a href="./" class="btn" style="text-decoration:none;">فتح شاشة المسجد</a>
+      </div>
+
+      <div id="live-box" class="live-box" style="display:none;">
+        <span id="live-name">—</span>
+        <strong id="live-next" style="color:#38bdf8;">—</strong>
+      </div>
     </div>
 
     <div class="card">
-      <h2>📢 بثّ تنبيه عاجل بملء شاشة التلفاز</h2>
-      <input id="urgent-text" type="text" placeholder="مثال: يُرجى إبعاد السيارة البيضاء من أمام باب المسجد..." />
-      <button class="btn primary" onclick="sendUrgent()">بثّ التنبيه الآن على التلفاز</button>
+      <div class="sec-title">تحكم فوري بشاشة المسجد</div>
+      <div class="grid-2">
+        <button class="btn btn-primary" data-action="mode" data-value="normal">العودة للشاشة الرئيسية</button>
+        <button class="btn btn-danger" data-action="mode" data-value="prayer">إطفاء الشاشة (سواد تام)</button>
+        <button class="btn btn-gold" data-action="iqama_plus1">+1 دقيقة تأخير للإقامة</button>
+        <button class="btn" data-action="mode" data-value="hisn">عرض حصن المسلم والآيات</button>
+        <button class="btn" data-action="mode" data-value="adhkar">شاشة أذكار بعد الصلاة</button>
+        <button class="btn" data-action="mode" data-value="lessons">لوحة الدروس الأسبوعية</button>
+        <button class="btn" data-action="mode" data-value="charity">شاشة الوقف / CCP</button>
+        <button class="btn" data-action="mode" data-value="eid">شاشة صلاة وتكبيرات العيد</button>
+        <button class="btn" data-action="theme_cycle">تبديل قالب الألوان</button>
+        <button class="btn" data-action="layout_toggle">تبديل التخطيط</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">بث إعلان عاجل / صلاة جنازة</div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <label>
+          العنوان
+          <input id="urg-title" type="text" value="إعلان هام — صلاة الجنازة" />
+        </label>
+        <label>
+          نص الإعلان
+          <textarea id="urg-body" rows="3" placeholder="تُقام صلاة الجنازة بعد صلاة الظهر مباشرة — رحم الله الفقيد..."></textarea>
+        </label>
+        <div class="row">
+          <label>
+            المدة (دقائق)
+            <input id="urg-min" type="number" min="1" max="120" value="15" />
+          </label>
+          <div style="display:flex; align-items:flex-end;">
+            <button id="btn-send-urgent" class="btn btn-danger" style="width:100%;">بث الإعلان فوراً</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div id="toast" class="toast">تم إرسال الأمر إلى شاشة التلفاز ✓</div>
+  <div id="toast" class="toast"></div>
 
   <script>
-    async function loadInfo() {
-      try {
-        const res = await fetch("/api/info");
-        const data = await res.json();
-        if (data?.state?.mosqueName) {
-          document.getElementById("mosque-info").textContent =
-            `${data.state.mosqueName} — ${data.state.wilaya || "الجزائر"}`;
-        }
-      } catch {}
+    const params = new URLSearchParams(location.search);
+    const inpCode = document.getElementById("inp-code");
+    const inpPin = document.getElementById("inp-pin");
+    const statusPill = document.getElementById("status-pill");
+    const statusText = document.getElementById("status-text");
+    const liveBox = document.getElementById("live-box");
+    const liveName = document.getElementById("live-name");
+    const liveNext = document.getElementById("live-next");
+    const toastEl = document.getElementById("toast");
+
+    inpCode.value = (params.get("mosque") || localStorage.getItem("almiqati_remote_code") || "DZ-1601").toUpperCase();
+    inpPin.value = localStorage.getItem("almiqati_remote_pin") || "";
+
+    function showToast(msg, isErr = false) {
+      toastEl.textContent = msg;
+      toastEl.style.background = isErr ? "#dc2626" : "#0284c7";
+      toastEl.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
     }
 
-    async function sendCmd(action, value) {
+    async function refreshStatus() {
+      const code = inpCode.value.trim().toUpperCase();
+      if (!code) return;
+      localStorage.setItem("almiqati_remote_code", code);
       try {
-        await fetch("/api/command", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action, value })
-        });
-        showToast("تم تنفيذ الأمر على شاشة التلفاز ✓");
+        const res = await fetch(`./api/sync.php?action=info&code=${encodeURIComponent(code)}`);
+        if (!res.ok) throw new Error("API");
+        const data = await res.json();
+        if (data.ok && data.state) {
+          liveBox.style.display = "flex";
+          liveName.textContent = `${data.state.mosqueName || code} · ${data.state.wilayaName || ""}`;
+          liveNext.textContent = data.state.nextPrayer ? `${data.state.nextPrayer} (${data.state.countdown || ""})` : "متصل";
+          statusPill.classList.toggle("online", !!data.online);
+          statusText.textContent = data.online ? "الشاشة متصلة" : "في انتظار الشاشة";
+        } else {
+          statusPill.classList.remove("online");
+          statusText.textContent = "بانتظار ربط الشاشة";
+        }
       } catch {
-        showToast("تعذر الاتصال بشاشة التلفاز");
+        statusPill.classList.remove("online");
+        statusText.textContent = "وضع محلي";
       }
     }
 
-    function sendUrgent() {
-      const inp = document.getElementById("urgent-text");
-      const val = inp.value.trim();
-      if (!val) return;
-      sendCmd("urgent", val);
-      inp.value = "";
+    async function sendCommand(payload) {
+      const code = inpCode.value.trim().toUpperCase();
+      const pin = inpPin.value.trim();
+      localStorage.setItem("almiqati_remote_code", code);
+      localStorage.setItem("almiqati_remote_pin", pin);
+
+      try {
+        const res = await fetch(`./api/sync.php?action=command&code=${encodeURIComponent(code)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code, pin, ...payload })
+        });
+        const data = await res.json();
+        if (res.status === 403 || data.error === "INVALID_PIN") {
+          showToast("الرقم السري PIN غير صحيح", true);
+          return;
+        }
+        if (data.ok) {
+          showToast("تم إرسال الأمر إلى شاشة المسجد بنجاح");
+        } else {
+          showToast("تعذّر إرسال الأمر", true);
+        }
+      } catch {
+        // محاولة الوضع المحلي عبر server.py
+        try {
+          await fetch("/api/command", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          showToast("تم الإرسال عبر الشبكة المحلية");
+        } catch {
+          showToast("تحقق من اتصال الإنترنت", true);
+        }
+      }
     }
 
-    let t = null;
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(t);
-      t = setTimeout(() => el.classList.remove("show"), 2000);
-    }
+    document.getElementById("btn-connect").addEventListener("click", () => {
+      refreshStatus();
+      showToast("تم تحديث حالة الاتصال بالشاشة");
+    });
 
-    loadInfo();
+    document.querySelectorAll("[data-action]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sendCommand({ action: btn.dataset.action, value: btn.dataset.value || null });
+      });
+    });
+
+    document.getElementById("btn-send-urgent").addEventListener("click", () => {
+      const title = document.getElementById("urg-title").value.trim() || "إعلان عاجل";
+      const body = document.getElementById("urg-body").value.trim();
+      const minutes = parseInt(document.getElementById("urg-min").value, 10) || 15;
+      if (!body) return showToast("يرجى كتابة نص الإعلان أولاً", true);
+      sendCommand({ action: "urgent", title, body, minutes });
+    });
+
+    refreshStatus();
+    setInterval(refreshStatus, 6000);
   </script>
 </body>
 </html>

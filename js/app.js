@@ -39,6 +39,8 @@ import {
   stopCustomAdhanAudio
 } from "./pro-features.js?v=15";
 import { getContextualHisnPool } from "./hisn-content.js?v=20";
+import { ALGERIA_COMMUNES } from "./communes.js?v=24";
+import { playPresetAdhan, stopPresetAdhan } from "./adhan-presets.js?v=24";
 
 const STORAGE_KEY = "masjid_dz_tv_settings_v7";
 
@@ -126,6 +128,19 @@ const DEFAULT_SETTINGS = {
   hisnEnabled: true,
   hisnIntervalMin: 5,
   hisnDurationSec: 20,
+  communeName: "",
+  customLat: null,
+  customLon: null,
+  jumuahFirstAdhan: "12:30",
+  jumuahSecondAdhan: "13:00",
+  ramadanTarawih: "20:45",
+  ramadanTahajjud: "02:30",
+  cloudEnabled: true,
+  cloudCode: "DZ-1601",
+  adhanPreset: "chime",
+  fajrSpecialAdhan: true,
+  watchdogEnabled: true,
+  worshipperNotifs: false,
   iqamaConfig: {
     fajr: { mode: "relative", value: "20" },
     dhuhr: { mode: "relative", value: "15" },
@@ -332,7 +347,30 @@ function saveSettings() {
 }
 
 function getSelectedWilaya() {
-  return ALGERIA_WILAYAS.find((w) => w.code === settings.wilayaCode) || ALGERIA_WILAYAS[15];
+  const base = ALGERIA_WILAYAS.find((w) => w.code === settings.wilayaCode) || ALGERIA_WILAYAS[15];
+  if (typeof settings.customLat === "number" && typeof settings.customLon === "number") {
+    return {
+      ...base,
+      lat: settings.customLat,
+      lon: settings.customLon,
+      displayLabel: settings.communeName
+        ? `بلدية ${settings.communeName} · ولاية ${base.name}`
+        : `موقع GPS دقيق · ولاية ${base.name}`
+    };
+  }
+  if (settings.communeName) {
+    const list = ALGERIA_COMMUNES[base.code] || [];
+    const found = list.find((c) => c.name === settings.communeName);
+    if (found) {
+      return {
+        ...base,
+        lat: found.lat,
+        lon: found.lon,
+        displayLabel: `بلدية ${found.name} · ولاية ${base.name}`
+      };
+    }
+  }
+  return { ...base, displayLabel: `ولاية ${base.name} · ${base.code}` };
 }
 
 function getPrayerLabel(key, dateObj) {
@@ -375,7 +413,7 @@ function computeIqamaDate(adhanDate, key) {
 function recomputePrayerTimes(now) {
   const wilaya = getSelectedWilaya();
   const csvSig = annualCsvMap ? Object.keys(annualCsvMap).length : 0;
-  const dateKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${wilaya.code}-${csvSig}-${JSON.stringify(settings.offsets)}`;
+  const dateKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${wilaya.code}-${wilaya.lat.toFixed(3)}-${wilaya.lon.toFixed(3)}-${csvSig}-${JSON.stringify(settings.offsets)}`;
   if (dateKey === lastCalcDateKey && todayTimes && tomorrowTimes) return;
 
   const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
@@ -468,7 +506,7 @@ function applyThemeAndVisuals(now) {
 
   const wilaya = getSelectedWilaya();
   els.mosqueName.textContent = settings.mosqueName;
-  els.wilayaDisplay.textContent = `ولاية ${wilaya.name} · ${formatDigits(wilaya.code, settings.digitStyle)}`;
+  els.wilayaDisplay.textContent = wilaya.displayLabel || `ولاية ${wilaya.name} · ${formatDigits(wilaya.code, settings.digitStyle)}`;
 
   const isFriday = now.getDay() === 5;
   els.jumuahIndicator.classList.toggle("hidden", !isFriday);
@@ -613,6 +651,29 @@ function updateDisplay() {
   if (showRamadan) {
     els.ramadanImsak.textContent = formatTimeHHMM(todayTimes.imsak, settings.use24h, settings.digitStyle);
     els.ramadanIftar.textContent = formatTimeHHMM(todayTimes.maghrib, settings.use24h, settings.digitStyle);
+    const tarEl = document.getElementById("ramadan-tarawih");
+    if (tarEl) tarEl.textContent = formatDigits(settings.ramadanTarawih || "20:45", settings.digitStyle);
+  }
+
+  // شريط يوم الجمعة الذكي (يظهر قبل الخطبة بـ 45 دقيقة)
+  const jRibbon = document.getElementById("jumuah-ribbon");
+  if (jRibbon) {
+    const isFri = now.getDay() === 5;
+    const jFirst = settings.jumuahFirstAdhan || "12:30";
+    const jSec = settings.jumuahSecondAdhan || "13:00";
+    const [jh, jm] = jSec.split(":").map(Number);
+    const jSecMin = (jh || 13) * 60 + (jm || 0);
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    const showJumuahRibbon = isFri && nowMin >= jSecMin - 45 && nowMin <= jSecMin + 5;
+    if (showJumuahRibbon && !showRamadan) {
+      const fDisp = document.getElementById("jumuah-first-disp");
+      const sDisp = document.getElementById("jumuah-second-disp");
+      if (fDisp) fDisp.textContent = formatDigits(jFirst, settings.digitStyle);
+      if (sDisp) sDisp.textContent = formatDigits(jSec, settings.digitStyle);
+      jRibbon.classList.remove("hidden");
+    } else {
+      jRibbon.classList.add("hidden");
+    }
   }
 
   // 3. الصلوات الخمس والصلاة القادمة
@@ -890,9 +951,19 @@ function updateMosqueOverlays(now, fivePrayers) {
           (settings.muteFridayAdhan && now.getDay() === 5) ||
           (settings.muteFajrAdhan && p.key === "fajr");
         if (!muteNow && settings.soundEnabled) {
-          playCustomAdhanAudio(0.9).then((played) => {
-            if (!played) playGentleChime("adhan");
-          });
+          const isFajr = p.key === "fajr";
+          const preset = settings.adhanPreset || "chime";
+          if (preset === "custom") {
+            playCustomAdhanAudio(0.9).then((played) => {
+              if (!played) playGentleChime("adhan");
+            });
+          } else if (preset === "chime") {
+            playGentleChime("adhan");
+          } else {
+            playPresetAdhan(preset, isFajr, settings.fajrSpecialAdhan !== false).then((played) => {
+              if (!played) playGentleChime("adhan");
+            });
+          }
         }
       }
       renderOverlayMode("adhan", now, { prayerName: pName });
@@ -1240,52 +1311,98 @@ function submitPinVerification() {
   }
 }
 
+function buildWorshipperSyncUrl() {
+  const base = `${location.origin}${location.pathname}`;
+  const iq = PRAYER_META.map((p) => settings.iqamaConfig?.[p.key]?.value || "15").join(",");
+  const q = new URLSearchParams({
+    m: settings.mosqueName,
+    w: settings.wilayaCode,
+    iq,
+    t: settings.theme
+  });
+  if (settings.communeName) q.set("c", settings.communeName);
+  return `${base}?${q.toString()}`;
+}
+
+function applyUrlMosqueParams() {
+  try {
+    const p = new URLSearchParams(location.search);
+    if (!p.has("m") && !p.has("w")) return;
+    if (p.get("m")) settings.mosqueName = p.get("m").slice(0, 80);
+    if (p.get("w") && ALGERIA_WILAYAS.some((w) => w.code === p.get("w"))) {
+      settings.wilayaCode = p.get("w");
+    }
+    if (p.get("c")) settings.communeName = p.get("c").slice(0, 60);
+    if (p.get("t") && THEME_CATALOG.some((t) => t.id === p.get("t"))) {
+      settings.theme = p.get("t");
+    }
+    if (p.get("iq")) {
+      const vals = p.get("iq").split(",");
+      PRAYER_META.forEach((pr, idx) => {
+        if (vals[idx]) settings.iqamaConfig[pr.key] = { mode: "relative", value: vals[idx].trim() };
+      });
+    }
+    saveSettings();
+    showThemeToast(`تم ربط هاتفك بـ ${settings.mosqueName} تلقائياً`);
+  } catch {}
+}
+
 function refreshWorshipperQR() {
   if (!els.worshipperQrPill) return;
   if (!settings.showWorshipperQr) {
     els.worshipperQrPill.classList.add("hidden");
     return;
   }
-  const targetUrl = settings.worshipperQrUrl?.trim() || serverInfo.tvUrl || location.origin;
+  const targetUrl = settings.worshipperQrUrl?.trim() || buildWorshipperSyncUrl();
   els.worshipperQrPill.innerHTML = buildQRImageElement(targetUrl, 72);
   els.worshipperQrPill.classList.remove("hidden");
 }
 
+function getCloudRemoteUrl() {
+  const code = (settings.cloudCode || "DZ-1601").trim().toUpperCase();
+  const baseDir = `${location.origin}${location.pathname.replace(/[^/]*$/, "")}`;
+  return `${baseDir}remote.html?mosque=${encodeURIComponent(code)}`;
+}
+
 async function initLocalRemoteBridge() {
-  try {
-    const res = await fetch("/api/info");
-    if (res.ok) {
-      const info = await res.json();
-      serverInfo = info;
-      if (els.imamRemoteUrl) els.imamRemoteUrl.textContent = info.remoteUrl;
-      if (els.imamRemoteQr) els.imamRemoteQr.innerHTML = buildQRImageElement(info.remoteUrl, 120);
-      refreshWorshipperQR();
-    }
-  } catch {
-    if (els.imamRemoteQr) els.imamRemoteQr.innerHTML = buildQRImageElement(`${location.origin}/remote.html`, 120);
-  }
+  const remoteUrl = getCloudRemoteUrl();
+  if (els.imamRemoteUrl) els.imamRemoteUrl.textContent = remoteUrl;
+  if (els.imamRemoteQr) els.imamRemoteQr.innerHTML = buildQRImageElement(remoteUrl, 120);
+  refreshWorshipperQR();
 }
 
 async function syncStateToServer() {
+  if (settings.cloudEnabled === false) return;
+  const code = (settings.cloudCode || "DZ-1601").trim().toUpperCase();
+  if (code.length < 3) return;
   try {
     const wilaya = getSelectedWilaya();
-    await fetch("/api/state", {
+    const res = await fetch(`./api/sync.php?action=state&code=${encodeURIComponent(code)}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        code,
+        pin: settings.pinCode || "",
         mosqueName: settings.mosqueName,
-        wilaya: `ولاية ${wilaya.name} · ${wilaya.code}`,
+        wilayaName: wilaya.displayLabel || `ولاية ${wilaya.name}`,
+        nextPrayer: document.getElementById("next-prayer-name")?.textContent || "",
+        countdown: document.getElementById("countdown-timer")?.textContent || "",
         theme: settings.theme,
-        scene: settings.scene,
         layout: settings.layout
       })
     });
-  } catch {}
+    updateHealthDot(res.ok);
+  } catch {
+    updateHealthDot(navigator.onLine);
+  }
 }
 
 async function pollRemoteCommands() {
+  if (settings.cloudEnabled === false) return;
+  const code = (settings.cloudCode || "DZ-1601").trim().toUpperCase();
+  if (code.length < 3) return;
   try {
-    const res = await fetch("/api/poll");
+    const res = await fetch(`./api/sync.php?action=poll&code=${encodeURIComponent(code)}`);
     if (!res.ok) return;
     const data = await res.json();
     if (!data?.commands?.length) return;
@@ -1296,6 +1413,9 @@ async function pollRemoteCommands() {
           previewMode = null;
           hideAllOverlays();
           stopCustomAdhanAudio();
+          stopPresetAdhan();
+        } else if (cmd.value === "hisn") {
+          showHisnBanner();
         } else if (cmd.value === "janazah") {
           urgentPayload = {
             badge: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ",
@@ -1306,24 +1426,24 @@ async function pollRemoteCommands() {
         } else {
           startPreview(cmd.value);
         }
-      } else if (cmd.action === "urgent" && cmd.value) {
+      } else if (cmd.action === "urgent") {
         urgentPayload = {
-          badge: "📢 تنبيه عاجل من الإمام",
-          title: "تنبيه للمصلين",
-          body: cmd.value
+          badge: "تنبيه عاجل من الإمام",
+          title: cmd.title || "تنبيه للمصلين",
+          body: cmd.body || cmd.value || ""
         };
-        startPreview("urgent");
+        if (urgentPayload.body) startPreview("urgent");
       } else if (cmd.action === "iqama_plus1") {
         if (previewMode === "iqama") previewExtraIqamaSec += 60;
         else liveExtraIqamaSec += 60;
         updateDisplay();
-      } else if (cmd.action === "cycle_theme") {
+      } else if (cmd.action === "theme_cycle" || cmd.action === "cycle_theme") {
         cycleThemeLive();
       } else if (cmd.action === "cycle_white") {
         cycleWhiteThemesLive();
       } else if (cmd.action === "cycle_scene") {
         cycleSceneLive();
-      } else if (cmd.action === "toggle_layout") {
+      } else if (cmd.action === "layout_toggle" || cmd.action === "toggle_layout") {
         toggleLayoutLive();
       } else if (cmd.action === "toggle_kiosk") {
         settings.kioskMode = !settings.kioskMode;
@@ -1332,6 +1452,70 @@ async function pollRemoteCommands() {
       }
     }
   } catch {}
+}
+
+function updateHealthDot(isOnline) {
+  const dot = document.getElementById("health-status-dot");
+  if (!dot) return;
+  dot.classList.toggle("offline", !isOnline);
+  dot.title = isOnline ? "حالة النظام: متصل وجاهز (حماية 24/7)" : "وضع بدون إنترنت — الحساب الفلكي يعمل محلياً";
+}
+
+function checkWatchdogAndNotifs() {
+  const now = new Date();
+  updateHealthDot(navigator.onLine);
+
+  // 1. حماية التلفاز 24/7: تحديث صامت الساعة 03:00 فجراً لمنع التجمّد
+  if (settings.watchdogEnabled !== false && now.getHours() === 3 && now.getMinutes() === 0) {
+    const todayTag = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+    if (sessionStorage.getItem("almiqati_watchdog_day") !== todayTag && !isAnyModalOrOverlayOpen()) {
+      sessionStorage.setItem("almiqati_watchdog_day", todayTag);
+      location.reload();
+      return;
+    }
+  }
+
+  // 2. إشعار هاتف المصلي قبل الإقامة بـ 10 دقائق (إذا فعّله المصلي)
+  if (settings.worshipperNotifs && "Notification" in window && Notification.permission === "granted" && todayTimes) {
+    for (const p of PRAYER_META) {
+      const adhan = todayTimes[p.key];
+      if (!adhan) continue;
+      const { iqama } = computeIqamaDate(adhan, p.key);
+      const diffMin = Math.round((iqama.getTime() - now.getTime()) / 60000);
+      const notifKey = `notif_${now.getDate()}_${p.key}`;
+      if (diffMin === 10 && sessionStorage.getItem(notifKey) !== "1") {
+        sessionStorage.setItem(notifKey, "1");
+        new Notification(`${settings.mosqueName} — اقتربت إقامة ${p.label}`, {
+          body: `متبقي 10 دقائق على إقامة صلاة ${p.label}`,
+          icon: "./assets/icon-192.png"
+        });
+      }
+    }
+  }
+}
+
+function populateCommuneDropdown(wilayaCode, selectedCommune = "") {
+  const sel = document.getElementById("inp-commune");
+  if (!sel) return;
+  const list = ALGERIA_COMMUNES[wilayaCode] || [];
+  sel.innerHTML =
+    `<option value="">مركز الولاية (افتراضي)</option>` +
+    list.map((c) => `<option value="${c.name}">${c.name}</option>`).join("");
+  sel.value = selectedCommune || "";
+}
+
+function openQiblaModal() {
+  const modal = document.getElementById("qibla-modal");
+  if (!modal) return;
+  const w = getSelectedWilaya();
+  const deg = Math.round(calculateQiblaBearing(w.lat, w.lon));
+  const locEl = document.getElementById("qibla-location-label");
+  if (locEl) locEl.textContent = `${w.displayLabel || w.name} — الحساب الفلكي الدقيق للكعبة المشرفة`;
+  const degEl = document.getElementById("qibla-degree-val");
+  if (degEl) degEl.textContent = `${deg}°`;
+  const needle = document.getElementById("compass-needle");
+  if (needle) needle.style.transform = `rotate(${deg}deg)`;
+  modal.classList.remove("hidden");
 }
 
 function renderSceneGallery(selectedId) {
@@ -1385,6 +1569,14 @@ function cycleSceneLive() {
 function openSettings() {
   document.getElementById("inp-mosque-name").value = settings.mosqueName;
   document.getElementById("inp-wilaya").value = settings.wilayaCode;
+  populateCommuneDropdown(settings.wilayaCode, settings.communeName || "");
+  const gpsStatus = document.getElementById("gps-coords-status");
+  if (gpsStatus) {
+    gpsStatus.textContent =
+      typeof settings.customLat === "number"
+        ? `إحداثيات GPS محفوظة: ${settings.customLat.toFixed(4)}, ${settings.customLon.toFixed(4)}`
+        : "";
+  }
   document.getElementById("inp-hijri-offset").value = String(settings.hijriOffset);
   document.getElementById("inp-jumuah-label").value = String(settings.jumuahLabel);
   document.getElementById("inp-ramadan-mode").value = settings.ramadanMode;
@@ -1437,6 +1629,16 @@ function openSettings() {
   document.getElementById("inp-qr-url").value = settings.worshipperQrUrl || "";
   document.getElementById("inp-mute-friday").value = String(Boolean(settings.muteFridayAdhan));
   document.getElementById("inp-mute-fajr").value = String(Boolean(settings.muteFajrAdhan));
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  setVal("inp-jumuah-first", settings.jumuahFirstAdhan || "12:30");
+  setVal("inp-jumuah-second", settings.jumuahSecondAdhan || "13:00");
+  setVal("inp-tarawih-time", settings.ramadanTarawih || "20:45");
+  setVal("inp-tahajjud-time", settings.ramadanTahajjud || "02:30");
+  setVal("inp-cloud-enabled", String(settings.cloudEnabled !== false));
+  setVal("inp-cloud-code", settings.cloudCode || "DZ-1601");
+  setVal("inp-adhan-preset", settings.adhanPreset || "chime");
+  setVal("inp-fajr-special-adhan", String(settings.fajrSpecialAdhan !== false));
+  setVal("inp-watchdog-enabled", String(settings.watchdogEnabled !== false));
 
   const csvStatus = document.getElementById("csv-status-label");
   if (csvStatus) {
@@ -1465,6 +1667,7 @@ function closeQuickModal() {
 function applySettingsFromForm() {
   settings.mosqueName = document.getElementById("inp-mosque-name").value.trim() || DEFAULT_SETTINGS.mosqueName;
   settings.wilayaCode = document.getElementById("inp-wilaya").value;
+  settings.communeName = document.getElementById("inp-commune")?.value || "";
   settings.hijriOffset = parseInt(document.getElementById("inp-hijri-offset").value, 10) || 0;
   settings.jumuahLabel = document.getElementById("inp-jumuah-label").value === "true";
   settings.ramadanMode = document.getElementById("inp-ramadan-mode").value;
@@ -1534,6 +1737,16 @@ function applySettingsFromForm() {
   settings.worshipperQrUrl = document.getElementById("inp-qr-url").value.trim();
   settings.muteFridayAdhan = document.getElementById("inp-mute-friday").value === "true";
   settings.muteFajrAdhan = document.getElementById("inp-mute-fajr").value === "true";
+  const getVal = (id, fb) => document.getElementById(id)?.value ?? fb;
+  settings.jumuahFirstAdhan = getVal("inp-jumuah-first", "12:30");
+  settings.jumuahSecondAdhan = getVal("inp-jumuah-second", "13:00");
+  settings.ramadanTarawih = getVal("inp-tarawih-time", "20:45");
+  settings.ramadanTahajjud = getVal("inp-tahajjud-time", "02:30");
+  settings.cloudEnabled = getVal("inp-cloud-enabled", "true") === "true";
+  settings.cloudCode = (getVal("inp-cloud-code", "DZ-1601").trim() || "DZ-1601").toUpperCase();
+  settings.adhanPreset = getVal("inp-adhan-preset", "chime");
+  settings.fajrSpecialAdhan = getVal("inp-fajr-special-adhan", "true") === "true";
+  settings.watchdogEnabled = getVal("inp-watchdog-enabled", "true") === "true";
 
   lastCalcDateKey = "";
   saveSettings();
@@ -1847,6 +2060,116 @@ function bindEvents() {
     showHisnBanner();
   });
 
+  // تحديث قائمة البلديات عند تغيير الولاية
+  document.getElementById("inp-wilaya")?.addEventListener("change", (e) => {
+    populateCommuneDropdown(e.target.value, "");
+  });
+
+  // تحديد GPS الدقيق للمسجد
+  document.getElementById("btn-detect-gps")?.addEventListener("click", () => {
+    const gpsStatus = document.getElementById("gps-coords-status");
+    if (!navigator.geolocation) {
+      if (gpsStatus) gpsStatus.textContent = "المتصفح لا يدعم تحديد الموقع GPS";
+      return;
+    }
+    if (gpsStatus) gpsStatus.textContent = "جاري تحديد موقع المسجد الدقيق...";
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        settings.customLat = pos.coords.latitude;
+        settings.customLon = pos.coords.longitude;
+        if (gpsStatus) {
+          gpsStatus.textContent = `تم التحديد: ${settings.customLat.toFixed(4)}, ${settings.customLon.toFixed(4)} (اضغط حفظ وتطبيق)`;
+        }
+      },
+      () => {
+        if (gpsStatus) gpsStatus.textContent = "تعذّر الحصول على GPS — يرجى السماح بصلاحية الموقع";
+      }
+    );
+  });
+
+  document.getElementById("btn-clear-gps")?.addEventListener("click", () => {
+    settings.customLat = null;
+    settings.customLon = null;
+    const gpsStatus = document.getElementById("gps-coords-status");
+    if (gpsStatus) gpsStatus.textContent = "تم إلغاء إحداثيات GPS المخصّصة";
+  });
+
+  // ريموت الإمام السحابي + نسخ رابط المصلين + تجربة الأذان المدمج
+  document.getElementById("btn-open-cloud-remote")?.addEventListener("click", () => {
+    settings.cloudCode = (document.getElementById("inp-cloud-code")?.value || "DZ-1601").trim().toUpperCase();
+    saveSettings();
+    window.open(getCloudRemoteUrl(), "_blank");
+  });
+
+  document.getElementById("btn-copy-worshipper-link")?.addEventListener("click", async () => {
+    const url = buildWorshipperSyncUrl();
+    try {
+      await navigator.clipboard.writeText(url);
+      showThemeToast("تم نسخ رابط المسجد للمصلين");
+    } catch {
+      prompt("انسخ رابط المسجد للمصلين:", url);
+    }
+  });
+
+  document.getElementById("btn-test-preset-adhan")?.addEventListener("click", async () => {
+    const preset = document.getElementById("inp-adhan-preset")?.value || "chime";
+    const specialFajr = document.getElementById("inp-fajr-special-adhan")?.value === "true";
+    if (preset === "custom") {
+      const ok = await playCustomAdhanAudio(0.9);
+      if (!ok) playGentleChime("adhan");
+    } else if (preset === "chime") {
+      playGentleChime("adhan");
+    } else {
+      const ok = await playPresetAdhan(preset, false, specialFajr);
+      if (!ok) playGentleChime("adhan");
+    }
+  });
+
+  // بوصلة القبلة وتنبيهات المصلي
+  document.getElementById("btn-qibla")?.addEventListener("click", openQiblaModal);
+  document.getElementById("btn-close-qibla")?.addEventListener("click", () => {
+    document.getElementById("qibla-modal")?.classList.add("hidden");
+  });
+  document.getElementById("btn-enable-compass")?.addEventListener("click", async () => {
+    const msg = document.getElementById("qibla-status-msg");
+    const w = getSelectedWilaya();
+    const qiblaDeg = calculateQiblaBearing(w.lat, w.lon);
+    const handler = (ev) => {
+      const heading = ev.webkitCompassHeading ?? (ev.alpha != null ? 360 - ev.alpha : null);
+      if (heading == null) return;
+      const needle = document.getElementById("compass-needle");
+      if (needle) needle.style.transform = `rotate(${qiblaDeg - heading}deg)`;
+    };
+    try {
+      if (typeof DeviceOrientationEvent?.requestPermission === "function") {
+        const res = await DeviceOrientationEvent.requestPermission();
+        if (res !== "granted") {
+          if (msg) msg.textContent = "لم يتم منح صلاحية البوصلة";
+          return;
+        }
+      }
+      window.addEventListener("deviceorientation", handler, true);
+      if (msg) msg.textContent = "البوصلة الحية مفعّلة — وجّه هاتفك نحو السهم الذهبي للقبلة";
+    } catch {
+      if (msg) msg.textContent = `اتجاه القبلة الثابت هو ${Math.round(qiblaDeg)}° من الشمال الحقيقي`;
+    }
+  });
+  document.getElementById("btn-enable-notifs")?.addEventListener("click", async () => {
+    const msg = document.getElementById("qibla-status-msg");
+    if (!("Notification" in window)) {
+      if (msg) msg.textContent = "متصفحك لا يدعم الإشعارات المحلية";
+      return;
+    }
+    const perm = await Notification.requestPermission();
+    if (perm === "granted") {
+      settings.worshipperNotifs = true;
+      saveSettings();
+      if (msg) msg.textContent = "تم تفعيل تنبيه الإقامة قبل 10 دقائق على هذا الجهاز بنجاح";
+    } else {
+      if (msg) msg.textContent = "يرجى السماح بالإشعارات من إعدادات المتصفح";
+    }
+  });
+
   document.querySelectorAll("[data-close-overlay]").forEach((btn) => {
     btn.addEventListener("click", () => {
       previewMode = null;
@@ -1900,6 +2223,7 @@ function bindEvents() {
 }
 
 function init() {
+  applyUrlMosqueParams();
   populateWilayaDropdown();
   buildPrayerCardsSkeleton();
   bindEvents();
@@ -1917,7 +2241,9 @@ function init() {
     updateDisplay();
     tickHisnBanner();
   }, 1000);
-  setInterval(pollRemoteCommands, 1200);
+  setInterval(pollRemoteCommands, 5000);
+  setInterval(syncStateToServer, 30000);
+  setInterval(checkWatchdogAndNotifs, 60000);
   setInterval(rotateTicker, 11000);
   setInterval(() => {
     secondaryIdx += 1;
