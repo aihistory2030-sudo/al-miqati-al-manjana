@@ -4740,3 +4740,319 @@ html[data-theme="algeria-ministry"] .settings-sidebar .tab-btn.active .tab-text 
 html[data-theme="algeria-ministry"] .settings-sidebar .tab-btn.active .tab-icon {
   color: #ffffff !important;
 }
+
+/* =====================================================================
+   v27 — تصميم هاتف احترافي مخصّص بالكامل (Mobile-First Portrait <= 960px)
+         إصلاح تداخل قواعد التلفاز v25 وجعل الهاتف كأفضل تطبيقات المواقيت
+   ===================================================================== */
+@media (max-width: 960px) {
+  html, body {
+    height: auto !important;
+    min-height: 100dvh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  .tv-stage,
+  .tv-stage.layout-minbar,
+  .tv-stage.layout-sanctuary {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100dvh !important;
+    padding: 12px 14px calc(88px + env(safe-area-inset-bottom)) 14px !important;
+    gap: 14px !important;
+    overflow: visible !important;
+  }
+
+  /* 1. الرأس العلوي للهاتف: أنيق ومختصر بدون ازدحام أزرار التلفاز */
+  .tv-stage .top-bar {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 10px 14px !important;
+    border-radius: 18px !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    gap: 10px !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .tv-stage .mosque-identity {
+    gap: 10px !important;
+    min-width: 0 !important;
+    flex: 1 !important;
+  }
+
+  .tv-stage .mosque-emblem {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 12px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .tv-stage .mosque-name {
+    font-size: 1.18rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 2px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .tv-stage .wilaya-line {
+    font-size: 0.76rem !important;
+    gap: 5px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .tv-stage .ministry-tag,
+  .tv-stage .dot-sep {
+    display: none !important;
+  }
+
+  .tv-stage .top-right-tools {
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .tv-stage .tv-controls {
+    display: none !important;
+  }
+
+  .tv-stage .shuruq-badge {
+    display: none !important;
+  }
+
+  .tv-stage .weather-pill {
+    padding: 5px 10px !important;
+    font-size: 0.82rem !important;
+  }
+
+  /* 2. بطاقة الساعة والتاريخ والعدّ التنازلي الموحّدة للهاتف */
+  .tv-stage .hero-stage-unified,
+  .tv-stage.layout-minbar .hero-stage-unified {
+    order: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--bg-card) !important;
+    border: 1.5px solid var(--border-subtle) !important;
+    border-radius: 22px !important;
+    padding: 18px 16px 16px !important;
+    gap: 10px !important;
+    height: auto !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25) !important;
+  }
+
+  .tv-stage .wing-eyebrow {
+    display: none !important;
+  }
+
+  .tv-stage .wing-date {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 2px !important;
+  }
+
+  .tv-stage.layout-minbar .day-name-hero,
+  .tv-stage .day-name-hero {
+    font-size: 1.25rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .tv-stage.layout-minbar .hijri-date-hero,
+  .tv-stage .hijri-date-hero {
+    font-size: 0.96rem !important;
+  }
+
+  .tv-stage.layout-minbar .gregorian-date-hero,
+  .tv-stage .gregorian-date-hero {
+    font-size: 0.82rem !important;
+    opacity: 0.82 !important;
+  }
+
+  .tv-stage .occasion-pill {
+    font-size: 0.76rem !important;
+    padding: 3px 12px !important;
+    margin-top: 4px !important;
+  }
+
+  .tv-stage.layout-minbar .clock-time,
+  .tv-stage .clock-time {
+    font-size: 3.45rem !important;
+    line-height: 1 !important;
+    margin: 2px 0 !important;
+  }
+
+  .tv-stage.layout-minbar .clock-seconds,
+  .tv-stage .clock-seconds {
+    font-size: 1.1rem !important;
+    padding: 2px 8px !important;
+  }
+
+  .tv-stage .wing-countdown {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding-top: 8px !important;
+    border-top: 1px solid var(--border-subtle) !important;
+  }
+
+  .tv-stage.layout-minbar .next-label-row,
+  .tv-stage .next-label-row {
+    font-size: 0.94rem !important;
+  }
+
+  .tv-stage.layout-minbar .countdown-timer,
+  .tv-stage .countdown-timer {
+    font-size: 1.9rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .tv-stage .linear-progress-wrap {
+    width: 100% !important;
+    padding: 0 2px !important;
+  }
+
+  .tv-stage .linear-percent {
+    font-size: 0.82rem !important;
+  }
+
+  /* 3. قائمة الصلوات الخمس للهاتف: بطاقات دائرية أنيقة بدون clip-path حاد */
+  .tv-stage .prayers-section {
+    order: 3 !important;
+    height: auto !important;
+  }
+
+  .tv-stage .prayers-grid,
+  .tv-stage.layout-minbar .prayers-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 9px !important;
+    height: auto !important;
+  }
+
+  .tv-stage .prayer-card,
+  .tv-stage.layout-minbar .prayer-card {
+    clip-path: none !important;
+    border-radius: 16px !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14) !important;
+    display: grid !important;
+    grid-template-columns: 1.15fr auto auto !important;
+    align-items: center !important;
+    padding: 12px 14px !important;
+    gap: 10px !important;
+    transform: none !important;
+  }
+
+  .tv-stage.layout-minbar .prayer-card.is-next,
+  .tv-stage .prayer-card.is-next {
+    border: 2px solid var(--border-active) !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28) !important;
+    transform: none !important;
+  }
+
+  .tv-stage .prayer-card-top {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  .tv-stage .prayer-icon {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .tv-stage .prayer-icon svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+
+  .tv-stage .prayer-status-badge {
+    font-size: 0.7rem !important;
+    padding: 2px 8px !important;
+  }
+
+  .tv-stage.layout-minbar .prayer-name,
+  .tv-stage .prayer-name {
+    font-size: 1.12rem !important;
+    min-width: 0 !important;
+    font-weight: 800 !important;
+  }
+
+  .tv-stage.layout-minbar .prayer-adhan,
+  .tv-stage .prayer-adhan {
+    font-size: 1.48rem !important;
+    line-height: 1 !important;
+  }
+
+  .tv-stage.layout-minbar .prayer-iqama-pill,
+  .tv-stage .prayer-iqama-pill {
+    min-width: 96px !important;
+    padding: 5px 10px !important;
+    font-size: 0.8rem !important;
+    border-radius: 10px !important;
+    text-align: center !important;
+  }
+
+  /* 4. شريط التنبيهات السفلي للهاتف */
+  .tv-stage .bottom-bar {
+    order: 4 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  .tv-stage .announcement-pill {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    padding: 12px 14px !important;
+    border-radius: 16px !important;
+  }
+
+  .tv-stage .announcement-badge-wrap {
+    font-size: 0.8rem !important;
+    padding: 4px 12px !important;
+  }
+
+  .tv-stage .announcement-text {
+    font-size: 0.94rem !important;
+    line-height: 1.5 !important;
+  }
+
+  .tv-stage .method-pill {
+    justify-content: center !important;
+    font-size: 0.78rem !important;
+    padding: 6px 12px !important;
+  }
+
+  /* 5. شريط التنقل السفلي الثابت للهاتف (يظهر دائماً على الهاتف) */
+  #mobile-nav.mobile-nav {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 50 !important;
+    background: var(--bg-base) !important;
+    border-top: 1px solid var(--border-subtle) !important;
+    padding: 8px 4px calc(8px + env(safe-area-inset-bottom)) !important;
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.35) !important;
+  }
+}

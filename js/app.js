@@ -44,7 +44,7 @@ import { getContextualHisnPool } from "./hisn-content.js?v=20";
 import { ALGERIA_COMMUNES } from "./communes.js?v=24";
 import { playPresetAdhan, stopPresetAdhan } from "./adhan-presets.js?v=24";
 
-const STORAGE_KEY = "masjid_dz_tv_settings_v8";
+const STORAGE_KEY = "masjid_dz_tv_settings_v9";
 
 // كتالوج 27 قالباً إسلامياً (يتصدرها القالب الرسمي لوزارة الشؤون الدينية الجزائرية بالأخضر الفاتح)
 const THEME_CATALOG = [
@@ -118,7 +118,7 @@ const DEFAULT_SETTINGS = {
   layout: "minbar",
   scene: "pure-canvas", // خلفية نقية فائقة الحدة لشاشات التلفاز 4K/FullHD بدون تشويش صور مضغوطة
   customPhotoDataUrl: "",
-  theme: "algeria-ministry",
+  theme: "sapphire",
   calcMethod: "algeria",
   asrFactor: 1,
   customFajrAngle: 18,
