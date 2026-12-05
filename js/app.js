@@ -352,6 +352,7 @@ function getSelectedWilaya() {
     return {
       ...base,
       lat: settings.customLat,
+      lng: settings.customLon,
       lon: settings.customLon,
       displayLabel: settings.communeName
         ? `بلدية ${settings.communeName} · ولاية ${base.name}`
@@ -365,12 +366,13 @@ function getSelectedWilaya() {
       return {
         ...base,
         lat: found.lat,
+        lng: found.lon,
         lon: found.lon,
         displayLabel: `بلدية ${found.name} · ولاية ${base.name}`
       };
     }
   }
-  return { ...base, displayLabel: `ولاية ${base.name} · ${base.code}` };
+  return { ...base, lon: base.lng, displayLabel: `ولاية ${base.name} · ${base.code}` };
 }
 
 function getPrayerLabel(key, dateObj) {
@@ -413,7 +415,7 @@ function computeIqamaDate(adhanDate, key) {
 function recomputePrayerTimes(now) {
   const wilaya = getSelectedWilaya();
   const csvSig = annualCsvMap ? Object.keys(annualCsvMap).length : 0;
-  const dateKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${wilaya.code}-${wilaya.lat.toFixed(3)}-${wilaya.lon.toFixed(3)}-${csvSig}-${JSON.stringify(settings.offsets)}`;
+  const dateKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${wilaya.code}-${Number(wilaya.lat).toFixed(3)}-${Number(wilaya.lng ?? wilaya.lon).toFixed(3)}-${csvSig}-${JSON.stringify(settings.offsets)}`;
   if (dateKey === lastCalcDateKey && todayTimes && tomorrowTimes) return;
 
   const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
@@ -1508,7 +1510,7 @@ function openQiblaModal() {
   const modal = document.getElementById("qibla-modal");
   if (!modal) return;
   const w = getSelectedWilaya();
-  const deg = Math.round(calculateQiblaBearing(w.lat, w.lon));
+  const deg = Math.round(calculateQiblaBearing(w.lat, w.lng ?? w.lon));
   const locEl = document.getElementById("qibla-location-label");
   if (locEl) locEl.textContent = `${w.displayLabel || w.name} — الحساب الفلكي الدقيق للكعبة المشرفة`;
   const degEl = document.getElementById("qibla-degree-val");
@@ -2133,7 +2135,7 @@ function bindEvents() {
   document.getElementById("btn-enable-compass")?.addEventListener("click", async () => {
     const msg = document.getElementById("qibla-status-msg");
     const w = getSelectedWilaya();
-    const qiblaDeg = calculateQiblaBearing(w.lat, w.lon);
+    const qiblaDeg = calculateQiblaBearing(w.lat, w.lng ?? w.lon);
     const handler = (ev) => {
       const heading = ev.webkitCompassHeading ?? (ev.alpha != null ? 360 - ev.alpha : null);
       if (heading == null) return;
