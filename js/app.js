@@ -738,7 +738,7 @@ function updateDisplay() {
   updateMosqueOverlays(now, fivePrayers);
 }
 
-function hideAllOverlays() {
+function hideAllOverlays(includeHisn = true) {
   els.overlayAdhan.classList.add("hidden");
   els.overlayIqama.classList.add("hidden");
   els.overlayPrayer.classList.add("hidden");
@@ -748,9 +748,11 @@ function hideAllOverlays() {
   els.overlayLessons?.classList.add("hidden");
   els.overlayCharity?.classList.add("hidden");
   els.overlayEid?.classList.add("hidden");
-  const hisnEl = document.getElementById("overlay-hisn");
-  if (hisnEl) hisnEl.classList.add("hidden");
-  hisnActiveUntil = 0;
+  if (includeHisn) {
+    const hisnEl = document.getElementById("overlay-hisn");
+    if (hisnEl) hisnEl.classList.add("hidden");
+    hisnActiveUntil = 0;
+  }
 }
 
 let hisnItemCursor = 0;
@@ -942,7 +944,7 @@ function updateMosqueOverlays(now, fivePrayers) {
     }
   }
 
-  hideAllOverlays();
+  hideAllOverlays(false);
 }
 
 function renderOverlayMode(mode, now, data) {
