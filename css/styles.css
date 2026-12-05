@@ -4833,9 +4833,15 @@ html[data-theme="algeria-ministry"] .settings-sidebar .tab-btn.active .tab-icon 
     display: none !important;
   }
 
-  .tv-stage .weather-pill {
-    padding: 5px 10px !important;
-    font-size: 0.82rem !important;
+  .tv-stage .weather-pill,
+  #weather-badge.weather-pill {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 4px 9px !important;
+    font-size: 0.8rem !important;
+    flex-shrink: 0 !important;
   }
 
   /* 2. بطاقة الساعة والتاريخ والعدّ التنازلي الموحّدة للهاتف */
