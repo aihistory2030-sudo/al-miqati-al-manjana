@@ -4470,10 +4470,11 @@ html[data-theme^="white-"] .prayer-card.is-next .prayer-adhan {
          + منع قصّ نسبة التقدّم (82%) أو شارة التنبيهات نهائياً
    ===================================================================== */
 .tv-stage {
-  width: 100vw !important;
+  width: 100% !important;
+  max-width: 100% !important;
   height: 100vh !important;
   height: 100dvh !important;
-  max-width: none !important;
+  box-sizing: border-box !important;
   padding: clamp(8px, 1.2vh, 28px) clamp(14px, 1.8vw, 48px) !important;
   gap: clamp(8px, 1.2vh, 26px) clamp(14px, 1.8vw, 44px) !important;
 }
@@ -4816,6 +4817,10 @@ html[data-theme="algeria-ministry"] .settings-sidebar .tab-btn.active .tab-icon 
   }
 
   .tv-stage .top-right-tools {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    margin: 0 !important;
     gap: 6px !important;
     flex-shrink: 0 !important;
   }
@@ -5027,7 +5032,8 @@ html[data-theme="algeria-ministry"] .settings-sidebar .tab-btn.active .tab-icon 
 
   .tv-stage .announcement-badge-wrap {
     font-size: 0.8rem !important;
-    padding: 4px 12px !important;
+    padding: 5px 14px !important;
+    gap: 9px !important;
   }
 
   .tv-stage .announcement-text {
