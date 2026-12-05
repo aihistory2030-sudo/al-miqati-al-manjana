@@ -40,7 +40,7 @@ import {
 } from "./pro-features.js?v=15";
 import { getContextualHisnPool } from "./hisn-content.js?v=20";
 
-const STORAGE_KEY = "masjid_dz_tv_settings_v6";
+const STORAGE_KEY = "masjid_dz_tv_settings_v7";
 
 // كتالوج 26 قالباً إسلامياً (يشمل 6 قوالب بخلفية بيضاء كاملة يتغيّر فيها لون الخط بالكامل)
 const THEME_CATALOG = [
@@ -722,7 +722,7 @@ function updateDisplay() {
     if (isNext) {
       statusBadge.textContent = nextIdx === -1 && idx === 0 ? "القادمة غداً" : "القادمة";
     } else if (isPast || (nextIdx === -1 && idx > 0)) {
-      statusBadge.textContent = "تمّت ✓";
+      statusBadge.textContent = "تمّت";
     } else {
       statusBadge.textContent = "لاحقاً";
     }

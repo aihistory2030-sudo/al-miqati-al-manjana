@@ -1,4 +1,4 @@
-const CACHE_NAME = "masjid-algeria-tv-v22";
+const CACHE_NAME = "masjid-algeria-tv-v23";
 const ASSETS = [
   "./",
   "./index.html",

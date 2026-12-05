@@ -4258,3 +4258,96 @@ html[data-theme^="white-"] .prayer-card.is-next .prayer-adhan {
     line-height: 1.65;
   }
 }
+
+/* =====================================================================
+   v23 — إبراز اسم المسجد + أيقونة المدينة (بدل العلم) + شريط تنبيهات مميز
+   ===================================================================== */
+.mosque-identity {
+  gap: clamp(12px, 1.3vw, 20px) !important;
+}
+
+.mosque-name {
+  font-family: "Cairo", "Amiri", sans-serif !important;
+  font-size: clamp(1.65rem, 2.35vw, 2.85rem) !important;
+  font-weight: 900 !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0.01em !important;
+  color: var(--text-primary) !important;
+  text-shadow: 0 2px 18px rgba(56, 189, 248, 0.28) !important;
+  margin-bottom: 3px !important;
+}
+
+.city-pin-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: var(--accent-gold);
+  flex-shrink: 0;
+}
+
+.city-pin-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.wilaya-line {
+  gap: 7px !important;
+  font-size: clamp(0.84rem, 1.05vw, 1.08rem) !important;
+  font-weight: 700 !important;
+}
+
+/* شريط التنبيهات السفلي المميز والبارز */
+.bottom-bar {
+  gap: 14px !important;
+  padding-top: 6px !important;
+}
+
+.announcement-pill {
+  flex: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  background: var(--bg-card) !important;
+  border: 1.5px solid var(--accent-gold) !important;
+  border-radius: 16px !important;
+  padding: 9px 16px !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+.announcement-badge-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--accent-gold) !important;
+  color: var(--iqama-active-text, var(--bg-base)) !important;
+  padding: 5px 14px !important;
+  border-radius: 999px !important;
+  font-weight: 900 !important;
+  font-size: clamp(0.85rem, 1.05vw, 1.05rem) !important;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+.announcement-badge-wrap .announcement-badge {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  border: none !important;
+  font-weight: 900 !important;
+}
+
+.announcement-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.announcement-text {
+  font-size: clamp(1.05rem, 1.45vw, 1.48rem) !important;
+  font-weight: 800 !important;
+  color: var(--text-primary) !important;
+  line-height: 1.35 !important;
+  margin: 0 !important;
+}
