@@ -38,6 +38,7 @@ import {
   SECONDARY_PRAYER_LABELS,
   stopCustomAdhanAudio
 } from "./pro-features.js?v=15";
+import { getContextualHisnPool } from "./hisn-content.js?v=20";
 
 const STORAGE_KEY = "masjid_dz_tv_settings_v6";
 
@@ -122,6 +123,9 @@ const DEFAULT_SETTINGS = {
   adhkarDurationMin: 7,
   adhkarSpeedSec: 18,
   soundEnabled: true,
+  hisnEnabled: true,
+  hisnIntervalMin: 5,
+  hisnDurationSec: 20,
   iqamaConfig: {
     fajr: { mode: "relative", value: "20" },
     dhuhr: { mode: "relative", value: "15" },
@@ -744,6 +748,102 @@ function hideAllOverlays() {
   els.overlayLessons?.classList.add("hidden");
   els.overlayCharity?.classList.add("hidden");
   els.overlayEid?.classList.add("hidden");
+  const hisnEl = document.getElementById("overlay-hisn");
+  if (hisnEl) hisnEl.classList.add("hidden");
+  hisnActiveUntil = 0;
+}
+
+let hisnItemCursor = 0;
+let hisnLastShownMs = Date.now();
+let hisnActiveUntil = 0;
+let hisnActiveDurationMs = 20000;
+
+function isAnyModalOrOverlayOpen() {
+  const modalIds = ["settings-modal", "quick-modal", "roznama-modal", "pin-modal"];
+  for (const id of modalIds) {
+    const el = document.getElementById(id);
+    if (el && !el.classList.contains("hidden")) return true;
+  }
+  const overlays = document.querySelectorAll(".mosque-overlay");
+  for (const ov of overlays) {
+    if (!ov.classList.contains("hidden")) return true;
+  }
+  return false;
+}
+
+function showHisnBanner() {
+  const overlay = document.getElementById("overlay-hisn");
+  if (!overlay) return;
+
+  const now = new Date();
+  const wilaya = ALGERIA_WILAYAS.find((w) => w.code === settings.wilayaCode) || ALGERIA_WILAYAS[15];
+  const hijri = getHijriDate(now, Number(settings.hijriOffset) || 0);
+  const times = calculateAlgerianPrayerTimes(now, wilaya.lat, wilaya.lon);
+  const pool = getContextualHisnPool(now, hijri, times);
+  const item = pool[hisnItemCursor % pool.length];
+  hisnItemCursor += 1;
+
+  document.getElementById("hisn-kind-badge").textContent = item.kind;
+  document.getElementById("hisn-occasion-badge").textContent = item.occasion;
+  document.getElementById("hisn-text").textContent = item.text;
+  document.getElementById("hisn-source").textContent = item.source;
+
+  const clockEl = document.getElementById("hisn-mini-clock");
+  if (clockEl) clockEl.textContent = formatTimeHHMM(now, settings.use24h, settings.digitStyle);
+  const nextEl = document.getElementById("hisn-mini-next");
+  const nextTitle = document.getElementById("next-prayer-name")?.textContent || "—";
+  const nextTimer = document.getElementById("countdown-timer")?.textContent || "";
+  if (nextEl) nextEl.textContent = `الصلاة القادمة: ${nextTitle} ${nextTimer ? "· " + nextTimer : ""}`;
+
+  const durSec = Math.max(10, Number(settings.hisnDurationSec) || 20);
+  hisnActiveDurationMs = durSec * 1000;
+  hisnActiveUntil = Date.now() + hisnActiveDurationMs;
+  hisnLastShownMs = Date.now();
+
+  const fill = document.getElementById("hisn-progress-fill");
+  if (fill) fill.style.width = "100%";
+
+  overlay.classList.remove("hidden");
+}
+
+function tickHisnBanner() {
+  const overlay = document.getElementById("overlay-hisn");
+  if (!overlay) return;
+  const nowMs = Date.now();
+
+  // إذا كانت لافتة حصن المسلم معروضة حالياً: حدّث شريط التقدّم والساعة وأغلقها عند انتهاء المدة
+  if (!overlay.classList.contains("hidden")) {
+    const remaining = hisnActiveUntil - nowMs;
+    const fill = document.getElementById("hisn-progress-fill");
+    if (fill) {
+      const pct = Math.max(0, Math.min(100, (remaining / hisnActiveDurationMs) * 100));
+      fill.style.width = `${pct.toFixed(1)}%`;
+    }
+    const clockEl = document.getElementById("hisn-mini-clock");
+    if (clockEl) clockEl.textContent = formatTimeHHMM(new Date(), settings.use24h, settings.digitStyle);
+    if (remaining <= 0) {
+      overlay.classList.add("hidden");
+      hisnActiveUntil = 0;
+      hisnLastShownMs = nowMs;
+    }
+    return;
+  }
+
+  // الجدولة الدورية الذكية بين الصلوات فقط
+  if (settings.hisnEnabled === false) return;
+  if (previewMode !== null) return;
+  if (isAnyModalOrOverlayOpen()) return;
+
+  // لا تظهر خلال الدقائق الثلاث الأخيرة قبل أي أذان
+  const cdText = document.getElementById("countdown-timer")?.textContent || "";
+  if (cdText.startsWith("00:00:") || cdText.startsWith("00:01:") || cdText.startsWith("00:02:")) {
+    return;
+  }
+
+  const intervalMs = Math.max(1, Number(settings.hisnIntervalMin) || 5) * 60 * 1000;
+  if (nowMs - hisnLastShownMs >= intervalMs) {
+    showHisnBanner();
+  }
 }
 
 function getAdhkarListForPrayer(prayerKey = "fajr") {
@@ -1311,6 +1411,12 @@ function openSettings() {
   document.getElementById("inp-adhkar-duration").value = String(settings.adhkarDurationMin);
   document.getElementById("inp-adhkar-speed").value = String(settings.adhkarSpeedSec);
   document.getElementById("inp-sound").value = String(settings.soundEnabled);
+  const hisnEnEl = document.getElementById("inp-hisn-enabled");
+  if (hisnEnEl) hisnEnEl.value = String(settings.hisnEnabled !== false);
+  const hisnIntEl = document.getElementById("inp-hisn-interval");
+  if (hisnIntEl) hisnIntEl.value = String(settings.hisnIntervalMin || 5);
+  const hisnDurEl = document.getElementById("inp-hisn-duration");
+  if (hisnDurEl) hisnDurEl.value = String(settings.hisnDurationSec || 20);
   document.getElementById("inp-announcements").value = (settings.announcements || []).join("\n");
 
   document.getElementById("inp-charity-title").value = settings.charityTitle || DEFAULT_SETTINGS.charityTitle;
@@ -1387,6 +1493,12 @@ function applySettingsFromForm() {
   settings.adhkarDurationMin = Math.max(2, parseInt(document.getElementById("inp-adhkar-duration").value, 10) || 7);
   settings.adhkarSpeedSec = Math.max(8, parseInt(document.getElementById("inp-adhkar-speed").value, 10) || 18);
   settings.soundEnabled = document.getElementById("inp-sound").value === "true";
+  const hisnEnEl = document.getElementById("inp-hisn-enabled");
+  if (hisnEnEl) settings.hisnEnabled = hisnEnEl.value === "true";
+  const hisnIntEl = document.getElementById("inp-hisn-interval");
+  if (hisnIntEl) settings.hisnIntervalMin = Math.max(1, Number(hisnIntEl.value) || 5);
+  const hisnDurEl = document.getElementById("inp-hisn-duration");
+  if (hisnDurEl) settings.hisnDurationSec = Math.max(10, Number(hisnDurEl.value) || 20);
 
   const rawAnn = document
     .getElementById("inp-announcements")
@@ -1724,6 +1836,15 @@ function bindEvents() {
     btn.addEventListener("click", () => startPreview(btn.dataset.preview));
   });
 
+  document.getElementById("btn-preview-hisn")?.addEventListener("click", () => {
+    closeSettings();
+    showHisnBanner();
+  });
+
+  document.getElementById("btn-hisn-next-item")?.addEventListener("click", () => {
+    showHisnBanner();
+  });
+
   document.querySelectorAll("[data-close-overlay]").forEach((btn) => {
     btn.addEventListener("click", () => {
       previewMode = null;
@@ -1752,6 +1873,13 @@ function bindEvents() {
       els.roznamaModal.classList.contains("hidden") ? openRoznama() : closeRoznama();
     } else if (key === "f") {
       toggleFullscreen();
+    } else if (key === "h") {
+      const ov = document.getElementById("overlay-hisn");
+      if (ov && !ov.classList.contains("hidden")) {
+        hideAllOverlays();
+      } else {
+        showHisnBanner();
+      }
     } else if (key === "t") {
       cyclePreviewMode();
     } else if (key === "escape") {
@@ -1783,7 +1911,10 @@ function init() {
   refreshWeather();
   resetIdleCursor();
 
-  setInterval(updateDisplay, 1000);
+  setInterval(() => {
+    updateDisplay();
+    tickHisnBanner();
+  }, 1000);
   setInterval(pollRemoteCommands, 1200);
   setInterval(rotateTicker, 11000);
   setInterval(() => {

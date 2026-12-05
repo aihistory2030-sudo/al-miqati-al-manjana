@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@600;700;800;900&family=Changa:wght@700;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/styles.css?v=19" />
+  <link rel="stylesheet" href="./css/styles.css?v=20" />
 </head>
 <body>
   <!-- طبقات الخلفية السينمائية (صورة معمارية 4K حقيقية + سماء نجوم حية + مشهد 8K + زليج) -->
@@ -351,6 +351,29 @@
       <div id="eid-time-display" class="overlay-hero-word tabular-nums">07:00</div>
       <p class="dhikr-main eid-takbir">اللهُ أَكْبَرُ · اللهُ أَكْبَرُ · اللهُ أَكْبَرُ · لَا إِلَهَ إِلَّا اللهُ · اللهُ أَكْبَرُ · اللهُ أَكْبَرُ · وَلِلَّهِ الْحَمْدُ</p>
       <button class="overlay-exit-btn" data-close-overlay>العودة للشاشة الرئيسية (Esc)</button>
+    </div>
+  </div>
+
+  <!-- 10. لافتة وشاشة حصن المسلم والآيات القرآنية الدورية (حسب الوقت والحدث الديني) -->
+  <div id="overlay-hisn" class="mosque-overlay overlay-hisn hidden" role="dialog" aria-modal="true" aria-label="حصن المسلم والآيات القرآنية">
+    <div class="hisn-topbar">
+      <div id="hisn-mini-clock" class="hisn-mini-clock tabular-nums">--:--</div>
+      <div id="hisn-mini-next" class="hisn-mini-next">الصلاة القادمة: —</div>
+    </div>
+    <div class="hisn-card">
+      <div class="hisn-badges">
+        <span id="hisn-kind-badge" class="hisn-badge-primary">حصن المسلم</span>
+        <span id="hisn-occasion-badge" class="hisn-badge-secondary">أذكار اليوم والليلة</span>
+      </div>
+      <p id="hisn-text" class="hisn-text">—</p>
+      <div id="hisn-source" class="hisn-source">—</div>
+      <div class="hisn-progress-track">
+        <div id="hisn-progress-fill" class="hisn-progress-fill"></div>
+      </div>
+      <div class="hisn-actions">
+        <button type="button" id="btn-hisn-next-item" class="overlay-exit-btn">الذِّكر التالي</button>
+        <button type="button" class="overlay-exit-btn" data-close-overlay>العودة للشاشة الرئيسية (Esc)</button>
+      </div>
     </div>
   </div>
 
@@ -734,6 +757,40 @@
               </select>
             </label>
 
+            <label class="form-field">
+              <span>لافتة حصن المسلم والآيات القرآنية الدورية (حسب الوقت والحدث)</span>
+              <select id="inp-hisn-enabled">
+                <option value="true">مفعّلة (تظهر تلقائياً بين الصلوات)</option>
+                <option value="false">معطّلة</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>تكرار ظهور لافتة حصن المسلم والآيات</span>
+              <select id="inp-hisn-interval">
+                <option value="2">كل دقيقتين</option>
+                <option value="3">كل 3 دقائق</option>
+                <option value="5">كل 5 دقائق (موصى به)</option>
+                <option value="10">كل 10 دقائق</option>
+                <option value="15">كل 15 دقيقة</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>مدة بقاء اللافتة على الشاشة</span>
+              <select id="inp-hisn-duration">
+                <option value="15">15 ثانية</option>
+                <option value="20">20 ثانية (موصى به)</option>
+                <option value="30">30 ثانية</option>
+                <option value="45">45 ثانية</option>
+              </select>
+            </label>
+
+            <div class="form-field">
+              <span>معاينة فورية (اختصار لوحة المفاتيح: H)</span>
+              <button type="button" id="btn-preview-hisn" class="btn-preview">عرض لافتة حصن المسلم والآيات الآن</button>
+            </div>
+
             <label class="form-field full-span">
               <span>إعلانات المسجد (كل سطر يظهر كتنبيه في الشريط السفلي)</span>
               <textarea id="inp-announcements" rows="3"></textarea>
@@ -876,6 +933,6 @@
     </div>
   </div>
 
-  <script type="module" src="./js/app.js?v=19"></script>
+  <script type="module" src="./js/app.js?v=20"></script>
 </body>
 </html>

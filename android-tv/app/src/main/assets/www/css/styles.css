@@ -4033,3 +4033,141 @@ html[data-theme^="white-"] .prayer-card.is-next .prayer-adhan {
     padding: 14px 14px !important;
   }
 }
+
+/* =====================================================================
+   v20 — شاشة ولافتة حصن المسلم والآيات القرآنية الدورية (وضوح تام 30م)
+   ===================================================================== */
+.overlay-hisn {
+  background: radial-gradient(circle at 50% 30%, #0b2444 0%, #040d1a 75%, #020810 100%) !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 4vw, 56px);
+}
+
+.hisn-topbar {
+  position: absolute;
+  top: clamp(16px, 2.6vh, 30px);
+  left: clamp(20px, 3vw, 44px);
+  right: clamp(20px, 3vw, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hisn-mini-clock {
+  font-size: clamp(1.35rem, 2.4vw, 2.2rem);
+  font-weight: 900;
+  color: #ffffff;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  padding: 6px 18px;
+  border-radius: 999px;
+}
+
+.hisn-mini-next {
+  font-size: clamp(0.95rem, 1.45vw, 1.35rem);
+  font-weight: 700;
+  color: #bae6fd;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 8px 18px;
+  border-radius: 999px;
+}
+
+.hisn-card {
+  width: min(1160px, 92vw);
+  background: rgba(7, 22, 40, 0.92);
+  border: 1.5px solid rgba(56, 189, 248, 0.38);
+  border-radius: 26px;
+  padding: clamp(26px, 4.2vh, 52px) clamp(24px, 4.5vw, 60px);
+  text-align: center;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.6vh, 28px);
+}
+
+.hisn-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.hisn-badge-primary {
+  background: rgba(56, 189, 248, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  color: #38bdf8;
+  font-size: clamp(0.95rem, 1.45vw, 1.3rem);
+  font-weight: 800;
+  padding: 6px 20px;
+  border-radius: 999px;
+}
+
+.hisn-badge-secondary {
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  color: #fde047;
+  font-size: clamp(0.92rem, 1.35vw, 1.2rem);
+  font-weight: 800;
+  padding: 6px 18px;
+  border-radius: 999px;
+}
+
+.hisn-text {
+  font-family: "Amiri", serif;
+  font-size: clamp(1.75rem, 3.6vw, 3.5rem);
+  line-height: 1.72;
+  font-weight: 700;
+  color: #ffffff;
+  max-width: 28ch;
+  margin: 0 auto;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+}
+
+.hisn-source {
+  font-size: clamp(1rem, 1.55vw, 1.4rem);
+  font-weight: 700;
+  color: #93c5fd;
+  letter-spacing: 0.01em;
+}
+
+.hisn-progress-track {
+  width: min(620px, 82%);
+  height: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hisn-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #38bdf8, #fde047);
+  border-radius: 999px;
+  transition: width 0.25s linear;
+}
+
+.hisn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+@media (max-width: 780px) {
+  .hisn-topbar {
+    position: static;
+    width: 100%;
+    margin-bottom: 14px;
+  }
+  .hisn-text {
+    font-size: clamp(1.35rem, 5.4vw, 2rem);
+    line-height: 1.65;
+  }
+}
