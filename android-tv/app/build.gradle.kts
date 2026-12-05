@@ -1,8 +1,8 @@
 import java.util.Properties
 
 plugins {
-    id("com.android.application") version "8.6.1"
-    id("org.jetbrains.kotlin.android") version "1.9.25"
+    id("com.android.application") version "8.9.1"
+    id("org.jetbrains.kotlin.android") version "2.1.0"
 }
 
 val keystorePropsFile = rootProject.file("keystore.properties")
@@ -14,14 +14,14 @@ val keystoreProps = Properties().apply {
 
 android {
     namespace = "dz.masjid.algeriatv"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "dz.masjid.algeriatv"
         minSdk = 24
-        targetSdk = 35
-        versionCode = 4
-        versionName = "1.2.1"
+        targetSdk = 36
+        versionCode = 5
+        versionName = "1.2.2"
     }
 
     signingConfigs {

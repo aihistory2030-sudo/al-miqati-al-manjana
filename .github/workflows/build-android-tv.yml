@@ -30,7 +30,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.9"
+          gradle-version: "8.11.1"
 
       - name: Decode Release Keystore (if configured in Secrets)
         env:
@@ -71,9 +71,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="v1.2.1-${GITHUB_RUN_NUMBER}"
+          TAG="v1.2.2-${GITHUB_RUN_NUMBER}"
           gh release create "$TAG" \
             android-tv/app/build/outputs/bundle/release/app-release.aab \
             android-tv/app/build/outputs/apk/release/app-release.apk \
-            --title "Al-Miqati Al-Manjana $TAG (minSdk 24)" \
-            --notes "Signed Google Play AAB and direct-install APK (minSdk 24, targetSdk 35)."
+            --title "Al-Miqati Al-Manjana $TAG (API 36)" \
+            --notes "Signed Google Play AAB and direct-install APK (minSdk 24, targetSdk 36)."
