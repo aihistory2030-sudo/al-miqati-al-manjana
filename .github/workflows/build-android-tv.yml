@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -64,3 +66,14 @@ jobs:
           path: |
             android-tv/app/build/outputs/apk/release/*.apk
             android-tv/app/build/outputs/apk/debug/*.apk
+
+      - name: Publish Signed Release Assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.2.1-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" \
+            android-tv/app/build/outputs/bundle/release/app-release.aab \
+            android-tv/app/build/outputs/apk/release/app-release.apk \
+            --title "Al-Miqati Al-Manjana $TAG (minSdk 24)" \
+            --notes "Signed Google Play AAB and direct-install APK (minSdk 24, targetSdk 35)."
